@@ -146,6 +146,7 @@
       setScreen(s) {
         s = s || {};
         if (s.img) { sImg.setAttribute("href", s.img); sImg.setAttribute("visibility", "visible"); scr.setAttribute("visibility", "hidden"); return; }
+        if (s.blank) { sImg.setAttribute("visibility", "hidden"); scr.setAttribute("visibility", "hidden"); return; }
         sImg.setAttribute("visibility", "hidden"); scr.removeAttribute("visibility");
         sHeader.textContent = s.header || "";
         sRight.textContent = s.right || "S1 120";
@@ -177,26 +178,7 @@
     return api;
   }
 
-  /* Screen mock-ups for the panel explorer, keyed by control id. Our own simplified drawing, not a screenshot. */
-  const SCREENS = {
-    seq: { header: "SEQ Steps", grid: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0], tag: "T1 kit › P1 › S1", knobs: ["P1", "16", "1/16", "grv 0"], help: "keys: steps  hold SEQ: play" },
-    edit: { header: "EDIT Engine", lines: ["knit", "wave detune voices width"], tag: "T3 knit › P1 › S1", knobs: ["wave", "detune", "voices", "width"], help: "PRESETS: sound  SEL: list" },
-    env: { header: "ENV Envelope", lines: ["A    D    S    R", "/\\___", "amp envelope"], tag: "T2 knit › P1 › S1", knobs: ["attack", "decay", "sustain", "release"], help: "SELECT: filter, mod envs" },
-    fx: { header: "FX Insert 1", lines: ["drive", "dirt group"], tag: "T2 knit › P1 › S1", knobs: ["amount", "tone", "", "mix"], help: "PRESETS: next effect" },
-    lfo: { header: "LFO", lines: ["wave  ~ sine", "target filter"], tag: "T4 rayon › P1 › S1", knobs: ["type", "rate", "amount", "target"], help: "SELECT: page 2" },
-    arp: { header: "ARP Players", lines: ["arp", "up · 1/16 · 2 oct"], tag: "T5 knit › P1 › S1", knobs: ["player", "rate", "pattern", "range"], help: "SELECT: more, Weave" },
-    glo: { header: "GLO Mix", lines: ["▮▮▯▮▮▯▮▮  meters", "T1 .. T8"], tag: "mix", knobs: ["FX I", "FX II", "pan", "level"], help: "black: mute/solo" },
-    home: { header: "HOME Arrange", lines: ["T1 P1 ▸", "T2 P2 ▸", "MD -"], tag: "S1 › song off", knobs: ["120.0", "swing", "0", "T1 P1"], help: "white: scenes  black: mutes" },
-    sel: { header: "SEL list", lines: ["▸ COPY PATTERN ↵", "  PASTE", "  DOUBLE PATTERN ↵", "  ROTATE R1 ↵"], tag: "T2 knit › P1 › S1", knobs: ["", "", "", ""], help: "SELECT: row  SEL: do" },
-    rec: { header: "REC setup", lines: ["CLICK rec only", "COUNT 1 bar", "QUANT 100%", "MODE auto"], tag: "hold REC while stopped", knobs: ["click", "count", "quant", "mode"], help: "release REC when done" },
-    save: { header: "✓ saved", lines: ["PROJ 1", "autosaves when stopped"], tag: "", knobs: ["", "", "", ""], help: "SAVE+white 1-3: slot" },
-    play: { header: "SEQ Steps", grid: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0], playing: 6, gridColor: "#c8643c", tag: "T2 knit › P1 › S1", knobs: ["P1", "16", "1/16", "grv 0"], help: "PLAY green while playing" },
-    algorithm: { header: "track", lines: ["T1 T2 T3 T4", "T5 T6 T7 T8", "COND THROW", "WEAVE MOD"], tag: "turn to choose", knobs: ["", "", "", ""], help: "" },
-    presets: { header: "EDIT Engine", lines: ["PAD 3/11", "next preset"], tag: "T4 knit › P1 › S1", knobs: ["wave", "detune", "voices", "width"], help: "" },
-    select: { header: "EDIT Notes", lines: ["page 2 of 5", "• • ○ ○ ○"], tag: "T3 knit › P1 › S1", knobs: ["mode", "porta", "bend", "octave"], help: "" }
-  };
-  Panel.SCREENS = SCREENS;
-  Panel.BLANK = { header: "", right: "", lines: [], tag: "", knobs: ["", "", "", ""], help: "" };
+  Panel.BLANK = { blank: true };
   /* the real LOOM-8 screen each control opens, where one was captured (assets/screens/x-*.png) */
   Panel.REAL = { seq: "x-steps", play: "x-steps", edit: "x-engine", presets: "x-engine", fx: "x-fx", glo: "x-mix",
     home: "x-arrange", sel: "x-list", rec: "x-rec" };
