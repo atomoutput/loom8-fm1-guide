@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2315110e'/%3E%3Crect x='2' y='2' width='5' height='5' rx='1' fill='%23e8b84a'/%3E%3Crect x='9' y='2' width='5' height='5' rx='1' fill='%23c8643c'/%3E%3Crect x='2' y='9' width='5' height='5' rx='1' fill='%233fa59a'/%3E%3Crect x='9' y='9' width='5' height='5' rx='1' fill='%235b8fd6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body data-depth="core">
+<body data-depth="novice">
 <header class="topbar">
   <button class="menu-btn" aria-label="Open the chapter list" aria-expanded="false">☰</button>
   <a class="brand" href="#home">
@@ -21,6 +21,7 @@
     <input id="search" type="search" placeholder="Search the guide… (press /)" aria-label="Search the guide" autocomplete="off">
     <div class="results" id="results" role="listbox"></div>
   </div>
+  <button class="emu-toggle" data-emu-toggle aria-pressed="false" title="Play LOOM-8 right here: the real firmware in your browser">🎹 <span>Live FM-1</span></button>
   <div class="level-pick" role="group" aria-label="How much detail">
     <button data-depth="novice" title="Only the essentials">Beginner</button>
     <button data-depth="core" title="Everything you need to make tracks">Core</button>
@@ -31,6 +32,7 @@
 <nav class="side" aria-label="Chapters">
   <h4>Start</h4>
   <a href="#home"><span class="dot" style="background:var(--t1)"></span>Welcome</a>
+  <a href="#learn"><span class="dot" style="background:var(--novice)"></span><b>Learn from scratch</b></a>
   <a href="#basics"><span class="dot" style="background:var(--novice)"></span>Sound &amp; music from zero</a>
   <a href="#coach-sec"><span class="dot" style="background:var(--novice)"></span>I want to… (step by step)</a>
   <a href="#install"><span class="dot" style="background:var(--t1)"></span>Install &amp; try it</a>
@@ -69,32 +71,45 @@
 <section class="chapter" id="home" data-title="Welcome">
   <div class="hero">
     <div>
-      <div class="kicker">An unofficial, visual field guide</div>
+      <div class="kicker">An unofficial, visual guide</div>
       <h1>LOOM-8 on the M-VAVE FM-1</h1>
-      <p class="lead">LOOM-8 is free firmware by Charles Vestal that turns the little FM-1 keyboard into an eight-track groovebox: nine synth engines, samples, a drum kit, a 256-step sequencer with step tricks and locks, a conductor that leads the band through chords, throws, weaves, scenes and a song.</p>
-      <p>This guide explains all of it with pictures you can click and labs you can play with. Pick how deep you want to go with the <b>Beginner / Core / Everything</b> switch at the top; you can change it at any time.</p>
+      <p class="lead">LOOM-8 is free software for the little FM-1 keyboard that turns it into a small music studio: drums, bass, chords and melodies on eight tracks, all playing together in time, with effects, so you can build whole songs on one tiny box.</p>
+      <p>No music experience needed. Start with the course below; it goes from "what is sound?" to your first song, one short lesson at a time.</p>
+      <div class="hero-cta"><a class="btn primary big" href="#learn" id="cta-learn">Start learning from scratch ▶</a><a class="btn big" href="#coach-sec">I want to do something specific</a><button class="btn big" data-emu-open>🎹 Play LOOM-8 right here</button></div>
+      <p class="small muted" id="cta-resume" hidden></p>
       <div class="trackbar" aria-hidden="true"><i style="background:var(--t1)"></i><i style="background:var(--t2)"></i><i style="background:var(--t3)"></i><i style="background:var(--t4)"></i><i style="background:var(--t5)"></i><i style="background:var(--t6)"></i><i style="background:var(--t7)"></i><i style="background:var(--t8)"></i></div>
     </div>
-    <div class="stats">
-      <div class="stat"><b>8</b><span>instrument tracks, plus COND, THROW, WEAVE and MOD</span></div>
-      <div class="stat"><b>14</b><span>engines: 9 synths, 3 sample engines, a kit, MIDI out</span></div>
-      <div class="stat"><b>256</b><span>steps per pattern, 8 patterns per track</span></div>
-      <div class="stat"><b>15</b><span>step tricks, two per step</span></div>
-      <div class="stat"><b>18</b><span>effects in one shared list</span></div>
-      <div class="stat"><b>32</b><span>scenes, chained into a song</span></div>
+    <div>
+      <div class="stats" data-level="core">
+        <div class="stat"><b>8</b><span>instrument tracks, plus COND, THROW, WEAVE and MOD</span></div>
+        <div class="stat"><b>14</b><span>engines: 9 synths, 3 sample engines, a kit, MIDI out</span></div>
+        <div class="stat"><b>256</b><span>steps per pattern, 8 patterns per track</span></div>
+        <div class="stat"><b>15</b><span>step tricks, two per step</span></div>
+        <div class="stat"><b>18</b><span>effects in one shared list</span></div>
+        <div class="stat"><b>32</b><span>scenes, chained into a song</span></div>
+      </div>
+      <div class="cards make-cards only-novice">
+        <div class="card"><h3>🥁 Beats</h3><p>Tap in a drum pattern and it loops.</p></div>
+        <div class="card"><h3>🎹 Sounds</h3><p>Hundreds of ready-made sounds to pick from and shape.</p></div>
+        <div class="card"><h3>🎶 Parts</h3><p>Bass, chords and melody, each on its own track.</p></div>
+        <div class="card"><h3>🎛️ Songs</h3><p>Chain parts into a song and add effects.</p></div>
+      </div>
     </div>
   </div>
+
+  <div class="callout tip only-novice"><b>Tip:</b> words with a dotted underline, like <span class="term-demo">sequencer</span>, explain themselves when you tap them. The switch at the top (<b>Beginner / Core / Everything</b>) shows more detail when you're ready; it starts at Beginner.</div>
 
   <h2 id="paths">Where to start</h2>
   <div class="path">
     <div class="card novice"><span class="badge novice">Beginner</span><h3>Never made music before?</h3>
-      <ul><li><a href="#basics">Sound and music from zero (with sound)</a></li><li><a href="#coach-sec">"I want to…": step-by-step goals</a></li><li><a href="#install">Install LOOM-8 (or try it in the browser)</a></li><li><a href="#panel">Learn the panel by clicking it</a></li><li><a href="#quickstart">Follow the guided first jam</a></li><li><a href="#concepts">How tracks, patterns and scenes fit</a></li></ul></div>
-    <div class="card core"><span class="badge core">Core</span><h3>Ready to make tracks</h3>
-      <ul><li><a href="#steps">Tricks, chance and locks</a></li><li><a href="#conductor">Chord progressions with the conductor</a></li><li><a href="#engines">Pick and shape sounds</a></li><li><a href="#arrange">Scenes, fills and the song</a></li></ul></div>
+      <ul><li><a href="#learn"><b>The course: learn from scratch</b></a> (18 short lessons)</li><li><a href="#basics">Sound and music from zero</a></li><li><a href="#coach-sec">"I want to…": step-by-step goals</a></li><li><a href="#install">Try LOOM-8 in your browser, or install it</a></li></ul></div>
+    <div class="card core"><span class="badge core">Core</span><h3>Know synths, new to LOOM-8</h3>
+      <ul><li><a href="#panel">Learn the panel by clicking it</a></li><li><a href="#quickstart">The guided first jam</a></li><li><a href="#concepts">How tracks, patterns and scenes fit</a></li><li><a href="#steps">Tricks, chance and locks</a></li><li><a href="#conductor">Chord progressions with the conductor</a></li></ul></div>
     <div class="card advanced"><span class="badge advanced">Everything</span><h3>Going deep</h3>
       <ul><li><a href="#weave">Weave patterns together</a></li><li><a href="#mod">MOD lanes over 32 bars</a></li><li><a href="#mix">The master chain, step by step</a></li><li><a href="#internals">Limits, memory and the DSP</a></li></ul></div>
   </div>
 
+  <div data-level="core">
   <h2 id="what-labs">What's interactive here</h2>
   <div class="cards">
     <div class="card"><h3>Panel map</h3><p>Click any knob, button or key of a drawn FM-1 to see what it does on each page.</p></div>
@@ -104,10 +119,19 @@
     <div class="card"><h3>FM &amp; unison labs</h3><p>Hear what rayon's bright, ratio and edge, or knit's voices and detune, do.</p></div>
     <div class="card"><h3>Signal flow</h3><p>Click through the path a note takes from engine to limiter.</p></div>
   </div>
+  </div>
 
   <div class="callout note"><b>Unofficial and independent</b>
     <p>This guide is written from LOOM-8's own manual and source code, in its own words and drawings. It is not made by Charles Vestal, M-VAVE or teenage engineering. When the guide is unsure, it says so with an <span class="badge unverified">unverified</span> badge. LOOM-8 changes fast; this guide follows <b>v0.34</b> (12 December 2026). The <a href="https://github.com/charlesvestal/fm1-loom/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">official manual</a> always wins.</p></div>
   <p class="small muted">Keyboard tips: press <span class="key-name">/</span> to search. Every chapter has Back/Next links at the bottom.</p>
+</section>
+
+<!-- ===================================================== LEARN PATH -->
+<section class="chapter" id="learn" data-title="Learn from scratch">
+  <div class="chapter-head"><div class="kicker">Start · the course</div><h1>Learn from scratch</h1>
+  <p class="lead">Eighteen short lessons, in order. Each one opens the right page; a bar at the bottom of the screen tells you which lesson you're on and takes you to the next. Tick a lesson off when you've done it, and the guide remembers where you are.</p></div>
+  <div id="learn-path"></div>
+  <div class="plain"><b>Don't have an FM-1 yet?</b><p>Lessons 1–3 need only this guide. From lesson 4 on, open the <b>Live FM-1</b>: LOOM-8's own emulator, the real firmware running in your browser, built into this guide. In every step-by-step lesson it lights the control to press and shows what the real screen says, so you can follow without the keyboard.</p><p><button class="btn primary" data-emu-open>🎹 Open the Live FM-1</button></p></div>
 </section>
 
 <!-- ===================================================== BASICS -->
@@ -199,7 +223,7 @@
 <!-- ===================================================== COACH -->
 <section class="chapter" id="coach-sec" data-title="I want to… (step-by-step)">
   <div class="chapter-head"><div class="kicker">Start</div><h1>I want to…</h1>
-  <p class="lead">Pick what you want to do. Each goal goes one step at a time: the controls to touch light up on the drawn FM-1, and the little screen shows roughly what you should see on yours. Each step says why it works.</p></div>
+  <p class="lead">Pick what you want to do. Each goal goes one step at a time: the controls to touch light up on the drawn FM-1, the screen shows the real LOOM-8 screen you should see after the step, and the <button class="btn small-btn" data-emu-open>🎹 Live FM-1</button> lets you do it on the real firmware right beside the steps, with the control to press lit up. Each step says why it works.</p></div>
   <div class="lab"><div class="lab-head"><h3>Goal coach</h3><span class="lab-tag">step by step</span></div><div id="coach"></div></div>
   <div class="plain"><b>If something doesn't match</b><p>Check the tag line on your screen: most surprises come from being on another track or page. Hold any button for a second to see LOOM-8's own help. Still lost? The <a href="#trouble">troubleshooting</a> table covers the usual surprises.</p></div>
 </section>
@@ -211,7 +235,7 @@
   <div class="plain" data-level="novice"><b>In plain words</b><p>Firmware is the software inside the FM-1. Installing LOOM-8 replaces M-VAVE's own software with this groovebox; you can put the original back later. No FM-1 yet? The emulator runs LOOM-8 in your browser.</p></div>
 
   <h2 id="try">Try it without an FM-1</h2>
-  <p>The LOOM-8 site has an <a href="https://charlesvestal.github.io/fm1-loom/emu/" target="_blank" rel="noopener">emulator</a> that runs the real firmware in your browser. It is the safest way to follow this guide before you flash anything. Projects you make there can be saved as a backup and exported to WAV on the export page.</p>
+  <p>The LOOM-8 site has an <a href="https://charlesvestal.github.io/fm1-loom/emu/" target="_blank" rel="noopener">emulator</a> that runs the real firmware in your browser. It is the safest way to follow this guide before you flash anything, and this guide has it built in: press <button class="btn small-btn" data-emu-open>🎹 Live FM-1</button> (top right) to play it beside any chapter. Projects you make there can be saved as a backup and exported to WAV on the export page.</p>
 
   <h2 id="which">Which build?</h2>
   <div class="grid2">
@@ -286,7 +310,7 @@
 <!-- ===================================================== QUICK START -->
 <section class="chapter" id="quickstart" data-title="First jam (guided)">
   <div class="chapter-head"><div class="kicker">Start</div><h1>Your first jam, one press at a time</h1>
-  <p class="lead">Eight short steps take you from an empty project to a song with chords, throws and two scenes. The drawing lights the control to use next. Do it on your FM-1 or in the emulator.</p></div>
+  <p class="lead">Eight short steps take you from an empty project to a song with chords, throws and two scenes. The drawing lights the control to use next, and its screen is the real LOOM-8 screen after that press. Do it on your FM-1 or on the <button class="btn small-btn" data-emu-open>🎹 Live FM-1</button>.</p></div>
   <div class="plain" data-level="novice"><b>Before you start</b><p>New to beats, bars and steps? Spend five minutes on <a href="#rhythm">beats, bars and steps</a> first; the tour will make much more sense.</p><p><a class="goal-link" href="#coach-sec" data-goal="beat">Make a drum beat</a><a class="goal-link" href="#coach-sec" data-goal="sound">Hear a sound and pick one I like</a></p></div>
   <div class="tour">
     <div><div class="tour-steps" id="tour-steps" aria-label="Tour steps"></div><div id="tour-panel" class="panel-svg"></div></div>
@@ -690,8 +714,8 @@
 
   <h2 id="fx-where">Where effects sit</h2>
   <div class="grid2">
-    <div class="card"><h3>Insert 1 &amp; 2</h3><p><b>FX</b>, then SELECT once. In series on the whole track, after the filter and before the sends. A chord passes through together, so a driven chord growls as one. Mix 0 = off.</p></div>
-    <div class="card"><h3>FX I &amp; FX II</h3><p>Shared send effects, set up on <b>GLO</b> after Mix. Each track's send amounts are on <b>FX › Sends</b>. A new project starts with a delay on FX I and the lush S reverb on FX II.</p></div>
+    <div class="card"><h3>Insert 1 &amp; 2</h3><p><b>FX</b> opens Insert 1; SELECT once more for Insert 2. In series on the whole track, after the filter and before the sends. A chord passes through together, so a driven chord growls as one. Each starts as <i>Off</i>: turn PRESETS to pick an effect, and KNOB 4 (mix, 100% to start) to blend it.</p></div>
+    <div class="card"><h3>FX I &amp; FX II</h3><p>Shared send effects, set up on <b>GLO</b> after Mix. Each track's send amounts are on <b>FX › Sends</b> (FX, then SELECT twice). A new project starts with a delay on FX I and the lush S reverb on FX II.</p></div>
     <div class="card"><h3>Master FX</h3><p><b>GLO</b>, SELECT four times. One effect on the whole mix, after the master EQ and before the compressor. Off in a new project.</p></div>
     <div class="card"><h3>Throws</h3><p>Momentary performance effects on drums or melodic tracks. See <a href="#throws">Throws</a>.</p></div>
   </div>
@@ -1043,6 +1067,8 @@
 <script src="assets/js/audio.js"></script>
 <script src="assets/js/basics.js"></script>
 <script src="assets/js/coach.js"></script>
+<script src="assets/js/learn.js"></script>
+<script src="assets/js/emu.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

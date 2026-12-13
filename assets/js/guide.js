@@ -86,7 +86,7 @@
     { title: "Tricks", goal: "Make steps do more than play once.", items: [
       { t: "Hold white key 7 and press ARP: the knob strip shows the step's two trick slots.", hl: ["w7", "arp"], ctx: "steps" },
       { t: "Turn KNOB 1 to ratchet and KNOB 2 to 3: step 7 now fires three quick hits.", hl: ["k1", "k2"], ctx: "steps" },
-      { t: "Hold white key 14, press ARP, set KNOB 1 to jump and KNOB 2 to 'fwd or back': the pattern starts to wander.", hl: ["w14", "arp", "k1", "k2"], ctx: "steps" },
+      { t: "Hold white key 14, press ARP, set KNOB 1 to jump and KNOB 2 to back: step 14 sends the pattern back. Try 'fwd or back' to make it wander.", hl: ["w14", "arp", "k1", "k2"], ctx: "steps" },
       { t: "Hold white key 1, press ARP, set KNOB 1 to cycle step: step 1 plays only every other time around.", hl: ["w1", "arp", "k1"], ctx: "steps" }] },
     { title: "Chords", goal: "Pad chords on T3, with a length bar.", items: [
       { t: "Turn ALGORITHM to T3, press EDIT and turn PRESETS until you like the pad.", hl: ["algorithm", "edit", "presets"], ctx: "notes" },
@@ -129,7 +129,9 @@
       stepsEl.querySelectorAll("button").forEach((b, n) => { b.className = n === s ? "on" : done.has(n) ? "done" : ""; });
       card.innerHTML = `<div class="kicker">Step ${s + 1} of ${TOUR.length}</div><h3>${esc(st.title)}</h3><p class="muted">${esc(st.goal)}</p>
         <ol>${st.items.map((it, n) => `<li data-n="${n}" class="${n === i ? "cur" : ""}">${BTN(esc(it.t))}</li>`).join("")}</ol>
-        <div class="tour-controls"><button class="btn" id="tour-prev">◀ Back</button><button class="btn primary" id="tour-next">Next ▶</button></div>`;
+        <div class="tour-controls"><button class="btn" id="tour-prev">◀ Back</button><button class="btn primary" id="tour-next">Next ▶</button>
+        <button class="btn small-btn" data-emu-open>Do it on the live FM-1 ▶</button></div>
+        <p class="small muted">The drawn screen shows the real LOOM-8 0.34 screen after this step.</p>`;
       card.querySelectorAll("li").forEach((li) => li.addEventListener("click", () => { i = +li.dataset.n; render(); }));
       $("#tour-prev").disabled = s === 0 && i === 0;
       $("#tour-prev").onclick = () => { if (i > 0) i--; else if (s > 0) { s--; i = TOUR[s].items.length - 1; } render(); };
@@ -141,8 +143,11 @@
       const it = st.items[i];
       panel.setContext(it.ctx);
       panel.highlight(it.hl);
-      const scrId = it.hl.find((x) => LOOM.Panel.SCREENS[x]);
-      panel.setScreen(LOOM.Panel.SCREENS[scrId] || LOOM.Panel.SCREENS.seq);
+      panel.setScreen({ img: `assets/screens/tour${s + 1}-${i + 1}.png` });
+      if (LOOM.emuGuide) LOOM.emuGuide({
+        goal: { title: "First jam: " + st.title, steps: st.items }, step: { do: it.t, hl: it.hl }, n: i,
+        first: s === 0 && i === 0, last: s === TOUR.length - 1 && i === st.items.length - 1,
+        prev: "tour-prev", next: "tour-next" }, "#quickstart");
     }
     render();
   }

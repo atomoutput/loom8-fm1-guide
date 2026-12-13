@@ -54,6 +54,7 @@
   function setDepth(d) {
     document.body.dataset.depth = d;
     $$("[data-level]").forEach((el) => el.classList.toggle("hide-level", ORDER[el.dataset.level] > ORDER[d]));
+    $$(".only-novice").forEach((el) => el.classList.toggle("off", d !== "novice"));
     $$(".level-pick button").forEach((b) => { b.setAttribute("aria-pressed", b.dataset.depth === d); b.classList.toggle("on", b.dataset.depth === d); });
     try { localStorage.setItem("loom8-depth", d); } catch (e) { /* private mode */ }
     $$(".level-note").forEach((n) => { const hidden = n.closest("section").querySelectorAll(".hide-level").length; n.classList.toggle("show", hidden > 0); n.querySelector("b").textContent = hidden; });
@@ -147,7 +148,10 @@
   LOOM.initAudioLabs();
   if (LOOM.initBasics) LOOM.initBasics();
   if (LOOM.initCoach) LOOM.initCoach();
-  let d = "core"; try { d = localStorage.getItem("loom8-depth") || "core"; } catch (e) { /* private mode */ }
+  if (LOOM.initLearn) LOOM.initLearn();
+  if (LOOM.initEmu) LOOM.initEmu();
+  // first-time visitors start at Beginner; the switch remembers any other choice
+  let d = "novice"; try { d = localStorage.getItem("loom8-depth") || "novice"; } catch (e) { /* private mode */ }
   setDepth(d);
   route();
 })();

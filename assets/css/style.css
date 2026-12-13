@@ -347,3 +347,79 @@ svg.anat { width: 100%; height: auto; max-width: 520px; }
 .basics-flow .bf { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; text-align: center; min-width: 110px; }
 .basics-flow .bf small { display: block; color: var(--muted); }
 .basics-flow .arr { color: var(--muted); font-size: 20px; }
+
+/* ---------- welcome & course ---------- */
+.only-novice.off { display: none !important; }
+.hero-cta { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 6px; }
+.btn.big { padding: 12px 18px; font-size: 16px; text-decoration: none; display: inline-block; }
+a.btn { text-decoration: none; }
+.make-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.make-cards .card h3 { margin: 0 0 4px; font-size: 16px; }
+.make-cards .card p { margin: 0; font-size: 14px; color: var(--muted); }
+.term-demo { border-bottom: 1.5px dotted var(--accent2); }
+.learn-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 8px 0 18px; }
+.progress-bar { flex: 1 1 200px; height: 10px; border-radius: 99px; background: #ffffff12; overflow: hidden; }
+.progress-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--novice), var(--accent)); border-radius: 99px; transition: width .3s; }
+.small-btn { padding: 5px 10px; font-size: 13px; }
+.learn-stage { margin: 10px 0 18px; }
+.learn-stage h3 { display: flex; align-items: center; gap: 10px; margin: 0; }
+.learn-stage > p { margin: 2px 0 8px 38px; }
+.stage-n { width: 28px; height: 28px; border-radius: 50%; background: var(--panel2); border: 1px solid var(--line); display: grid; place-items: center; font: 700 13px var(--mono); color: var(--accent); }
+ol.learn-list { list-style: none; padding: 0; margin: 0 0 0 38px; }
+.lesson { display: flex; align-items: stretch; gap: 8px; margin: 6px 0; }
+.lesson .tick { display: grid; place-items: center; width: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); cursor: pointer; flex: none; }
+.lesson .tick input { width: 20px; height: 20px; accent-color: var(--ok); cursor: pointer; }
+.lesson-open { flex: 1; text-align: left; background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 10px; padding: 9px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; font: inherit; }
+.lesson-open:hover, .lesson-open:focus-visible { border-color: var(--accent); outline: none; }
+.lesson.cur .lesson-open { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.lesson.done .lesson-open b { color: var(--muted); text-decoration: line-through; text-decoration-color: #ffffff44; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+#course-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 60; width: min(760px, calc(100vw - 20px));
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border-radius: 14px;
+  background: #1c1713f2; border: 1px solid var(--accent); box-shadow: 0 10px 30px #0008; backdrop-filter: blur(6px); }
+#course-bar[hidden] { display: none; }
+.cb-where { display: flex; flex-direction: column; min-width: 150px; }
+.cb-do { flex: 1 1 180px; color: var(--muted); }
+.cb-btns { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+.cb-x { background: none; border: 0; color: var(--muted); font-size: 22px; cursor: pointer; padding: 0 4px; }
+body:has(#course-bar:not([hidden])) main { padding-bottom: 110px; }
+
+/* ---------- tap-to-explain words ---------- */
+button.term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: help; border-bottom: 1.5px dotted var(--accent2); }
+button.term:hover, button.term:focus-visible { color: var(--accent2); outline: none; }
+#term-pop { position: absolute; z-index: 80; background: #231d18; border: 1px solid var(--accent2); border-radius: 12px; padding: 10px 12px; box-shadow: 0 10px 30px #0009; font-size: 14.5px; }
+#term-pop[hidden] { display: none; }
+#term-pop b { color: var(--accent2); text-transform: capitalize; }
+#term-pop p { margin: 4px 0 6px; }
+@media (max-width: 640px) { #course-bar { bottom: 6px; } .cb-do { display: none; } .make-cards { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- live FM-1 (the real emulator in a dock) ---------- */
+.emu-toggle { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px;
+  font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.emu-toggle[aria-pressed="true"] { background: var(--accent); color: #15110e; border-color: var(--accent); }
+#emu-dock { position: fixed; z-index: 40; right: 0; top: 0; bottom: 0; width: min(46vw, 760px); min-width: 400px;
+  display: flex; flex-direction: column; background: var(--bg); border-left: 1px solid var(--line); box-shadow: -10px 0 30px #0008; }
+#emu-dock[hidden] { display: none; }
+#emu-dock.big { width: min(70vw, 1200px); }
+.emu-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.emu-head-btns { margin-left: auto; display: flex; gap: 6px; }
+.emu-guide { padding: 10px 12px 4px; border-bottom: 1px solid var(--line); }
+.emu-guide p { margin: .2em 0 .5em; }
+.emu-step p { font-size: 1.02rem; }
+.emu-step-btns { display: flex; gap: 8px; margin-bottom: 6px; }
+.small-btn.primary { background: var(--accent); color: #15110e; border-color: var(--accent); }
+.emu-said { display: flex; gap: 8px; align-items: baseline; padding: 6px 12px; border-bottom: 1px solid var(--line); min-height: 2.2em; }
+.emu-said .coach-lbl { flex: none; }
+.emu-frame { flex: 1; min-height: 0; }
+.emu-frame iframe { width: 100%; height: 100%; border: 0; background: #f4f3f1; }
+@media (min-width: 1100px) { body.emu-open .wrap { margin-right: max(min(46vw, 760px), 400px); } body.emu-open.emu-big .wrap { margin-right: 0; } }
+@media (max-width: 1099px) {
+  #emu-dock { top: auto; left: 0; width: auto; min-width: 0; height: 58vh; border-left: 0; border-top: 1px solid var(--line); box-shadow: 0 -10px 30px #0008; }
+  #emu-dock.big { width: auto; height: 92vh; }
+  body.emu-open main { padding-bottom: 60vh; }
+  body.emu-open #course-bar { bottom: calc(58vh + 8px); }
+  .emu-toggle span { display: none; }
+}
+.real-shot { margin: .6em 0 0; display: inline-block; }
+.real-shot img { display: block; width: 240px; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+.real-shot figcaption { font-size: .8rem; color: var(--muted); margin-top: 4px; }

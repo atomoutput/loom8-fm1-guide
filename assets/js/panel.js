@@ -77,6 +77,7 @@
       sKnobs.push({ bar, t });
     }
     const sHelp = el("text", { x: 324, y: 255, "font-size": 8.5, fill: "#7d7061", "font-family": "ui-monospace, monospace" }, scr);
+    const sImg = el("image", { x: 316, y: 60, width: 204, height: 204, preserveAspectRatio: "xMidYMid meet", visibility: "hidden" }, sg);
 
     // button tray
     el("rect", { x: 568, y: 160, width: 400, height: 140, rx: 18, fill: "#cfc6b6" }, svg);
@@ -144,6 +145,8 @@
       },
       setScreen(s) {
         s = s || {};
+        if (s.img) { sImg.setAttribute("href", s.img); sImg.setAttribute("visibility", "visible"); scr.setAttribute("visibility", "hidden"); return; }
+        sImg.setAttribute("visibility", "hidden"); scr.removeAttribute("visibility");
         sHeader.textContent = s.header || "";
         sRight.textContent = s.right || "S1 120";
         while (sMid.firstChild) sMid.removeChild(sMid.firstChild);

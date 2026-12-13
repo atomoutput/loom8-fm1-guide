@@ -10,14 +10,20 @@ Written for LOOM-8 **v0.34** (12 December 2026).
 
 ## What's inside
 
+- **Learn from scratch**: an 18-lesson course in five stages (hear, meet the FM-1, make a loop, make it yours,
+  make a song) that you tick off as you go, with a bar that always shows the next lesson. New visitors start at Beginner.
+- **Live FM-1**: LOOM-8's own browser emulator (the real 0.34 firmware) built in, in a dock beside any chapter. During a
+  step-by-step goal it lights the real control to press and shows what the real screen says.
 - **Sound and music from zero**: for someone who has never made music. What sound, pitch, notes, scales, chords,
   beats and bars are, and what oscillators, filters, envelopes, LFOs and effects do, each with something to hear and play.
 - **"I want to…" coach**: 17 goals (make a beat, record, add reverb, save…) walked through step by step. The controls
-  to touch light up on a drawn FM-1, the little screen shows roughly what you should see, and each step says why.
+  to touch light up, and every step shows the real LOOM-8 screen you should see: each step was played on the real
+  firmware (the emulator, run headless) and its screen captured, which also checked the steps themselves.
+- **Tap-to-explain words**: the first use of a jargon word in each chapter opens a one-line explanation.
 - **Plain-words notes** at the top of every chapter for beginners, linked to the matching goals.
 - **Clickable FM-1 panel**: every knob, button and key, with what it does on each page (Notes, Steps, Drums, Arrange, Throws, Mix, Weave).
 - **Guided first-beat tour** that lights up the controls step by step.
-- **27 chapters**: basics, goal coach, install, panel, quick start, core concepts, steps and tricks, recording, players, conductor, weave,
+- **28 chapters**: learn-from-scratch course, basics, goal coach, install, panel, quick start, core concepts, steps and tricks, recording, players, conductor, weave,
   all 14 engines, drum kits, envelopes/filters/LFOs, effects, arrange and song, throws, MOD lanes, mixing and the master
   chain, MIDI/Bluetooth/USB audio, saving and files, recipes, internals, version history, troubleshooting, reference.
 - **Interactive labs**: trick simulator, groove and swing player, conductor (follow modes), weave, MOD lane drawer,
@@ -49,8 +55,17 @@ assets/js/labs.js     interactive labs
 assets/js/audio.js    Web Audio labs
 assets/js/basics.js   "from zero" sound labs (waves, keys, scales, rhythm, filter, envelope, LFO)
 assets/js/coach.js    "I want to…" goal coach and the screen map
+assets/js/learn.js    the learn-from-scratch course, the course bar and tap-to-explain words
+assets/js/emu.js      the Live FM-1 dock (lights controls in the real emulator)
+assets/screens/       real LOOM-8 screens, one per coach step
+emu/, words/          LOOM-8 0.34's browser emulator, unchanged (GPL-3.0-only; see emu/SOURCE.md)
 assets/js/app.js      routing, search, depth selector
 ```
+
+## Licence
+
+The guide is MIT (`LICENSE`). The `emu/` and `words/` folders are LOOM-8's emulator by Charles Vestal, copied
+unchanged and under its own licence, GPL-3.0-only as a whole: see `emu/SOURCE.md` for the source and details.
 
 ## Sources
 

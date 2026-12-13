@@ -46,10 +46,10 @@
   /* step: do (what to touch), hl (controls lit), ctx (what keys mean), scr (screen), see (what you'll notice), why */
   const GOALS = [
     { id: "sound", cat: "First steps", lvl: "novice", title: "Hear a sound and pick one I like", basics: "b-wave", steps: [
-      { do: "Switch the FM-1 on. LOOM-8 opens the last project and shows Arrange.", hl: [], ctx: "arrange", scr: S.start, see: "A row per track (T1, T2…) with its pattern.", why: "A track is one instrument. You have eight of them." },
-      { do: "Turn ALGORITHM until the tag line says T3.", hl: ["algorithm"], ctx: "notes", scr: S.track3, see: "The tag line (just above the knob names) reads T3 and the track's sound type, like knit.", why: "ALGORITHM always picks the track you're working on, on every page." },
-      { do: "Play some keys.", hl: ["w5", "w7", "w9"], ctx: "notes", scr: S.track3, see: "You hear T3's sound. Hold three keys together for a chord.", why: "When no page uses the keys for something else, they play the selected track." },
-      { do: "Press EDIT and turn PRESETS slowly, playing a key after each click.", hl: ["edit", "presets"], ctx: "notes", scr: S.preset, see: "A name like \"PAD 4/11\": the kind of sound and where you are in the list.", why: "A preset is a saved sound. PRESETS steps to the next one." },
+      { do: "Switch the FM-1 on (in the live emulator, press Switch on). LOOM-8 opens your last project.", hl: [], ctx: "arrange", scr: S.start, see: "A page with its name at the top and a tag line near the bottom, like T1 kit › P1 › S1: track 1, a drum kit.", why: "A track is one instrument. You have eight of them." },
+      { do: "Press EDIT, then turn ALGORITHM until the tag line says T3.", hl: ["edit", "algorithm"], ctx: "notes", scr: S.track3, see: "EDIT Engine at the top, and the tag line (just above the knob names) reads T3 and the track's engine, its kind of synth, like rayon.", why: "ALGORITHM always picks the track you're working on, on every page." },
+      { do: "Play some keys.", hl: ["w5", "w7", "w9"], ctx: "notes", scr: S.track3, see: "You hear T3's sound. Hold three keys together for a chord.", why: "On the EDIT page the keys play the selected track. On Steps (SEQ) they write steps instead, so play from EDIT." },
+      { do: "Turn PRESETS slowly, playing a key after each click.", hl: ["presets"], ctx: "notes", scr: S.preset, see: "A card like \"BASS 4/20 SLAP\": the kind of sound, where you are in that list, and the sound's name.", why: "A preset is a saved sound. PRESETS steps to the next one." },
       { do: "Stop on one you like. It stays on this track; nothing else to press.", hl: [], ctx: "notes", scr: S.preset, see: "The header may say \"unsaved\" for a moment.", why: "LOOM-8 saves by itself a few seconds after you stop playing." }] },
 
     { id: "beat", cat: "First steps", lvl: "novice", title: "Make a drum beat", basics: "b-rhythm", steps: [
@@ -84,7 +84,7 @@
       { do: "Press ENV and turn SELECT to the Filter page.", hl: ["env", "select"], ctx: "notes", scr: S.filter, see: "\"ENV Filter\" in the header; cutoff over KNOB 1.", why: "SELECT moves between the pages of a button." },
       { do: "Play and turn KNOB 1 (cutoff).", hl: ["k1"], ctx: "notes", scr: S.filter, see: "Left = darker and muffled, right = brighter.", why: "The filter removes high harmonics above the cutoff." },
       { do: "Turn KNOB 2 (resonance) up for a squelchy edge.", hl: ["k2"], ctx: "notes", scr: S.filter, see: "The value rises over KNOB 2.", why: "Resonance boosts the frequencies right at the cutoff." },
-      { do: "Want the move to repeat every bar? Hold REC while it plays and turn KNOB 1.", hl: ["rec", "k1"], ctx: "notes", scr: S.filter, see: "Values turn red on steps: those are locks.", why: "Your knob motion is stored on the steps and plays back each time." }] },
+      { do: "Want the move to repeat every bar? Hold REC while it plays and turn KNOB 1.", hl: ["rec", "k1"], ctx: "notes", scr: S.filter, see: "A red mark on the cutoff bar: that's a lock, the knob move stored on the steps.", why: "Your knob motion is stored on the steps and plays back each time." }] },
 
     { id: "length", cat: "Shape the sound", lvl: "novice", title: "Make notes short and punchy, or long and soft", basics: "b-env", steps: [
       { do: "Pick the track, then press ENV.", hl: ["algorithm", "env"], ctx: "notes", scr: S.env, see: "\"ENV Envelope\" and attack, decay, sustain, release over the knobs.", why: "The envelope shapes each note's volume over time." },
@@ -94,14 +94,14 @@
 
     { id: "space", cat: "Shape the sound", lvl: "novice", title: "Add echo or reverb", basics: "fx-words", steps: [
       { do: "Pick the track with ALGORITHM and press FX.", hl: ["algorithm", "fx"], ctx: "notes", scr: S.insert, see: "The track's first insert effect.", why: "FX holds this track's own effects and how much it sends to the shared ones." },
-      { do: "Turn SELECT to the Sends page.", hl: ["select"], ctx: "notes", scr: S.sends, see: "FX I and FX II over KNOB 1 and KNOB 2.", why: "A new project has a delay (echo) on FX I and a reverb on FX II." },
+      { do: "Turn SELECT twice, to the Sends page.", hl: ["select"], ctx: "notes", scr: S.sends, see: "\"T3 sends to\": FX I (delay) and FX II (reverb), over KNOB 1 and KNOB 2.", why: "A new project has a delay (echo) on FX I and a reverb on FX II." },
       { do: "Play and turn KNOB 1 up for echo, KNOB 2 up for reverb.", hl: ["k1", "k2"], ctx: "notes", scr: S.sends, see: "The values rise; you hear the space.", why: "Every track can send a bit to the same echo and reverb, which glues the mix together." },
-      { do: "To change the echo or reverb itself, press GLO and turn SELECT to FX I or FX II.", hl: ["glo", "select"], ctx: "mix", scr: S.mixMute, see: "The effect's three knobs and its return.", why: "Send effects are shared, so they're set on the global pages." }] },
+      { do: "To change the echo or reverb itself, press GLO and turn SELECT once for FX I (twice for FX II).", hl: ["glo", "select"], ctx: "mix", scr: S.mixMute, see: "The effect's three knobs and its return.", why: "Send effects are shared, so they're set on the global pages." }] },
 
     { id: "grit", cat: "Shape the sound", lvl: "core", title: "Add distortion or another effect to one track", basics: "fx-words", steps: [
       { do: "Pick the track, press FX.", hl: ["algorithm", "fx"], ctx: "notes", scr: S.insert, see: "Insert 1.", why: "Inserts change the whole track's sound." },
-      { do: "Turn PRESETS to step through effects.", hl: ["presets"], ctx: "notes", scr: S.insert, see: "Names like drive, chorus, delay.", why: "One list of 18 effects is used everywhere." },
-      { do: "Set KNOB 4 (mix) above 0; shape it with KNOB 1–3.", hl: ["k4", "k1"], ctx: "notes", scr: S.insert, see: "Mix 0 means the effect is off.", why: "Effects are level-matched, so you compare tone, not loudness." }] },
+      { do: "Turn PRESETS to step through effects.", hl: ["presets"], ctx: "notes", scr: S.insert, see: "A card with the effect's name, like EFFECT DRIVE, and a curve of what it does.", why: "One list of 18 effects is used everywhere." },
+      { do: "Shape it with KNOB 1 (for drive, the amount). KNOB 4, mix, starts at 100%; turn it down to blend in the dry sound.", hl: ["k1", "k4"], ctx: "notes", scr: S.insert, see: "The value rises over KNOB 1 and the curve bends more.", why: "Effects are level-matched, so you compare tone, not loudness." }] },
 
     { id: "mute", cat: "Perform", lvl: "novice", title: "Drop tracks out and bring them back while playing", basics: "b-rhythm", steps: [
       { do: "Press PLAY, then HOME.", hl: ["play", "home"], ctx: "arrange", scr: S.start, see: "Arrange, with a row per track.", why: "On this page the black keys are mutes." },
@@ -110,7 +110,7 @@
 
     { id: "scene", cat: "Arrange", lvl: "core", title: "Make a second part and switch between them", basics: "b-rhythm", steps: [
       { do: "Press HOME. Scene 1 is lit on white key 1.", hl: ["home", "w1"], ctx: "arrange", scr: S.start, see: "S1 in the header.", why: "A scene says which pattern each track plays." },
-      { do: "Press white key 2.", hl: ["w2"], ctx: "arrange", scr: S.scene2, see: "S2: a copy of scene 1.", why: "An empty scene key copies the playing scene, so you start from what you have." },
+      { do: "Press white key 2.", hl: ["w2"], ctx: "arrange", scr: S.scene2, see: "NEW SCENE S2: a copy of scene 1.", why: "An empty scene key copies the playing scene, so you start from what you have." },
       { do: "Turn ALGORITHM to T2 and KNOB 4 to P2.", hl: ["algorithm", "k4"], ctx: "arrange", scr: S.scene2, see: "T2 now shows P2 in this scene.", why: "Scene 2 plays T2's second pattern; scene 1 still plays P1." },
       { do: "Press SEQ and write a new bass on P2, then go back to HOME.", hl: ["seq", "home"], ctx: "steps", scr: S.p2, see: "An empty grid for P2.", why: "Each track has eight patterns." },
       { do: "While playing, press white key 1 or 2 to switch.", hl: ["w1", "w2", "play"], ctx: "arrange", scr: S.scene2, see: "The key blinks until the next bar, then the scene changes.", why: "Switching waits for the bar line so it stays in time." }] },
@@ -129,17 +129,17 @@
     { id: "chords", cat: "Make music", lvl: "core", title: "Make the whole band follow a chord change", basics: "b-scale", steps: [
       { do: "Turn ALGORITHM to COND and press EDIT.", hl: ["algorithm", "edit"], ctx: "notes", scr: S.cond, see: "Key, scale, keys to, snap.", why: "COND holds the song's key and chords; other tracks can follow it." },
       { do: "While playing, press F, then G, then C.", hl: ["w1", "w2", "w5"], ctx: "notes", scr: S.condF, see: "The lit key is the chord now sounding.", why: "Following tracks move their notes with the chord." },
-      { do: "On a track, press SEL and set FOLLOWS CONDUCTOR (diatonic is a good start).", hl: ["algorithm", "sel"], ctx: "notes", scr: S.condSel, see: "The setting in the list; turn ALGORITHM to change it.", why: "Drum tracks never follow." }] },
+      { do: "Turn ALGORITHM to a track, press EDIT, then SEL. Turn SELECT down to FOLLOWS CONDUCTOR.", hl: ["algorithm", "edit", "sel", "select"], ctx: "notes", scr: S.condSel, see: "FOLLOWS CONDUCTOR diatonic, picked out in the list. It starts on diatonic; ALGORITHM changes it.", why: "Drum tracks never follow." }] },
 
     { id: "save", cat: "Keep my work", lvl: "novice", title: "Save my work", basics: null, steps: [
       { do: "Stop playback.", hl: ["play"], ctx: "notes", scr: S.start, see: "\"unsaved\" in the header while there are changes.", why: "LOOM-8 saves three seconds after you stop, when it's silent (saving would cut the sound)." },
       { do: "Or press SAVE to save now.", hl: ["save"], ctx: "notes", scr: S.saved, see: "\"saved\".", why: "Handy before switching off." },
-      { do: "To use another slot, hold SAVE and press white key 1, 2 or 3.", hl: ["save", "w1", "w2", "w3"], ctx: "notes", scr: S.saved, see: "PROJ 1–3.", why: "There are three project slots. The Backup page copies them to your computer." }] },
+      { do: "To use another slot, hold SAVE and press white key 1, 2 or 3.", hl: ["save", "w1", "w2", "w3"], ctx: "notes", scr: S.saved, see: "SAVED SLOT 2 (for white key 2).", why: "There are three project slots. The Backup page copies them to your computer." }] },
 
     { id: "new", cat: "Keep my work", lvl: "novice", title: "Start a new project", basics: null, steps: [
       { do: "Save first if you want to keep the current one in another slot (SAVE + white 2 or 3).", hl: ["save", "w2"], ctx: "notes", scr: S.saved, see: "\"saved\".", why: "A new project replaces what's in the current slot once it saves." },
-      { do: "Press GLO, then SEL, and choose PROJECTS.", hl: ["glo", "sel"], ctx: "mix", scr: S.projects, see: "PROJ 1–3 with tempo and scenes, and NEW PROJECT.", why: "SEL opens the list of settings and actions for the page." },
-      { do: "Turn SELECT to NEW PROJECT and press SEL.", hl: ["select", "sel"], ctx: "mix", scr: S.projects, see: "A fresh project: a random band, T1 a kit.", why: "In questions, SEL means yes and HOME means no." }] },
+      { do: "Press GLO, then SEL. PROJECTS is first in the list, so press SEL again.", hl: ["glo", "sel"], ctx: "mix", scr: S.projects, see: "PROJ 1–3 with tempo and scenes, and NEW PROJECT.", why: "SEL opens the list of settings and actions for the page." },
+      { do: "Turn SELECT down to NEW PROJECT and press SEL, then SEL again to say yes.", hl: ["select", "sel"], ctx: "mix", scr: S.projects, see: "NEW PROJECT at the top: a fresh project, ready to fill.", why: "In questions, SEL means yes and HOME means no." }] },
 
     { id: "stuck", cat: "Keep my work", lvl: "novice", title: "I'm lost: what does this button do?", basics: null, steps: [
       { do: "Hold any button except HOME for a second.", hl: ["seq"], ctx: "notes", scr: S.help, see: "A help card for that button.", why: "Built-in help, on the device." },
@@ -179,22 +179,24 @@
     }
     function render() {
       const st = g.steps[i];
+      const shot = `assets/screens/${g.id}-${i + 1}.png`;
       $("#coach-title").textContent = g.title;
       $("#coach-prog").innerHTML = g.steps.map((_, n) => `<button class="${n === i ? "on" : n < i ? "done" : ""}" data-n="${n}" aria-label="Step ${n + 1}">${n + 1}</button>`).join("");
       $("#coach-prog").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { i = +b.dataset.n; render(); }));
       const last = i === g.steps.length - 1;
       $("#coach-card").innerHTML = `<div class="kicker">Step ${i + 1} of ${g.steps.length}</div>
         <div class="coach-do"><span class="coach-lbl">Do this</span><p>${fmt(st.do)}</p></div>
-        <div class="coach-see"><span class="coach-lbl">You should see</span><p>${fmt(st.see)}</p></div>
+        <div class="coach-see"><span class="coach-lbl">You should see</span><p>${fmt(st.see)}</p>
+          <figure class="real-shot"><img src="${shot}" width="240" height="240" alt="The real LOOM-8 screen after step ${i + 1}" loading="lazy"><figcaption>The real screen after this step</figcaption></figure></div>
         <div class="coach-why"><span class="coach-lbl">Why it works</span><p>${fmt(st.why)}</p></div>
         ${g.basics && i === 0 ? `<p class="small">New to this? Read <a href="#${g.basics}">${BASIC_NAMES[g.basics]}</a> first (2 minutes, with sound).</p>` : ""}
         <div class="tour-controls"><button class="btn" id="coach-prev"${i === 0 ? " disabled" : ""}>◀ Back</button>
         <button class="btn primary" id="coach-next">${last ? "Done ✓" : "Next ▶"}</button></div>
-        <p class="small muted">The lit controls on the drawing are the ones to touch. The little screen is a simplified drawing of what LOOM-8 shows.</p>`;
+        <p class="small muted">The lit controls are the ones to touch. The screens are real: LOOM-8 0.34 running in its emulator, after each step. ${LOOM.emuOpen ? `<button class="btn small-btn" data-emu-open>Do it on the live FM-1 ▶</button>` : ""}</p>`;
       $("#coach-prev").onclick = () => { if (i > 0) { i--; render(); } };
       $("#coach-next").onclick = () => {
         if (!last) { i++; render(); return; }
-        done.add(g.id); localStorage.setItem("loom8-goals", JSON.stringify([...done]));
+        done.add(g.id); localStorage.setItem("loom8-goals", JSON.stringify([...done])); if (LOOM.learnRefresh) LOOM.learnRefresh();
         const nextG = GOALS[(GOALS.indexOf(g) + 1) % GOALS.length];
         $("#coach-card").innerHTML = `<div class="kicker">Done</div><h3>Nice: ${esc(g.title.toLowerCase())}.</h3>
           <p>Up next, if you like: <b>${esc(nextG.title)}</b>.</p><div class="tour-controls"><button class="btn" id="coach-again">Do it again</button><button class="btn primary" id="coach-nextg">Next goal ▶</button><button class="btn" id="coach-all">All goals</button></div>`;
@@ -204,9 +206,10 @@
       };
       panel.setContext(st.ctx || "notes");
       panel.highlight(st.hl);
-      panel.setScreen(st.scr);
+      panel.setScreen({ img: shot });
+      if (LOOM.emuGuide) LOOM.emuGuide({ goal: g, step: st, n: i, shot });
     }
-    function back() { $("#coach-run").hidden = true; $(".coach-pick", host).hidden = false; list(); }
+    function back() { $("#coach-run").hidden = true; $(".coach-pick", host).hidden = false; list(); if (LOOM.emuGuide) LOOM.emuGuide(null); }
     $("#coach-back").addEventListener("click", back);
     $("#coach-filter").addEventListener("input", list);
     list();
