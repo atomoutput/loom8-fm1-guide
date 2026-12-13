@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOOM-8 FM-1 Field Guide</title>
+<meta name="description" content="An interactive, visual guide to LOOM-8, Charles Vestal's groovebox firmware for the M-VAVE FM-1: from first beat to DSP internals.">
+<meta name="theme-color" content="#15110e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2315110e'/%3E%3Crect x='2' y='2' width='5' height='5' rx='1' fill='%23e8b84a'/%3E%3Crect x='9' y='2' width='5' height='5' rx='1' fill='%23c8643c'/%3E%3Crect x='2' y='9' width='5' height='5' rx='1' fill='%233fa59a'/%3E%3Crect x='9' y='9' width='5' height='5' rx='1' fill='%235b8fd6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-depth="core">
+<header class="topbar">
+  <button class="menu-btn" aria-label="Open the chapter list" aria-expanded="false">☰</button>
+  <a class="brand" href="#home">
+    <span class="logo" aria-hidden="true"><i style="background:var(--t1)"></i><i style="background:var(--t2)"></i><i style="background:var(--t3)"></i><i style="background:var(--t4)"></i><i style="background:var(--t5)"></i><i style="background:var(--t6)"></i><i style="background:var(--t7)"></i><i style="background:var(--t8)"></i></span>
+    <span><b>LOOM-8 Field Guide</b><small>for the M-VAVE FM-1</small></span>
+  </a>
+  <div class="search" role="search">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" fill="none" stroke-width="2"/><line x1="11" y1="11" x2="15" y2="15" stroke="currentColor" stroke-width="2"/></svg>
+    <input id="search" type="search" placeholder="Search the guide… (press /)" aria-label="Search the guide" autocomplete="off">
+    <div class="results" id="results" role="listbox"></div>
+  </div>
+  <div class="level-pick" role="group" aria-label="How much detail">
+    <button data-depth="novice" title="Only the essentials">Beginner</button>
+    <button data-depth="core" title="Everything you need to make tracks">Core</button>
+    <button data-depth="advanced" title="Every detail and the internals">Everything</button>
+  </div>
+</header>
+<div class="wrap">
+<nav class="side" aria-label="Chapters">
+  <h4>Start</h4>
+  <a href="#home"><span class="dot" style="background:var(--t1)"></span>Welcome</a>
+  <a href="#install"><span class="dot" style="background:var(--t1)"></span>Install &amp; try it</a>
+  <a href="#panel"><span class="dot" style="background:var(--t1)"></span>Panel map</a>
+  <a href="#quickstart"><span class="dot" style="background:var(--t1)"></span>First jam (guided)</a>
+  <a href="#concepts"><span class="dot" style="background:var(--t1)"></span>How LOOM-8 thinks</a>
+  <h4>Making patterns</h4>
+  <a href="#steps"><span class="dot" style="background:var(--t2)"></span>Steps, tricks &amp; locks</a>
+  <a href="#record"><span class="dot" style="background:var(--t2)"></span>Recording</a>
+  <a href="#players"><span class="dot" style="background:var(--t2)"></span>Players: arp, strum, random</a>
+  <a href="#conductor"><span class="dot" style="background:var(--t2)"></span>The conductor</a>
+  <a href="#weave"><span class="dot" style="background:var(--t2)"></span>Weave</a>
+  <h4>Sound</h4>
+  <a href="#engines"><span class="dot" style="background:var(--t3)"></span>The engines</a>
+  <a href="#kit"><span class="dot" style="background:var(--t3)"></span>The drum kit</a>
+  <a href="#shaping"><span class="dot" style="background:var(--t3)"></span>Envelopes, filter, LFO</a>
+  <a href="#fx"><span class="dot" style="background:var(--t3)"></span>Effects</a>
+  <h4>Song</h4>
+  <a href="#arrange"><span class="dot" style="background:var(--t4)"></span>Scenes &amp; the song</a>
+  <a href="#mod"><span class="dot" style="background:var(--t4)"></span>MOD lanes</a>
+  <a href="#mix"><span class="dot" style="background:var(--t4)"></span>Mix &amp; master</a>
+  <h4>Connect</h4>
+  <a href="#midi"><span class="dot" style="background:var(--t5)"></span>MIDI, Bluetooth, USB</a>
+  <a href="#files"><span class="dot" style="background:var(--t5)"></span>Saving, samples, backup</a>
+  <h4>Deeper</h4>
+  <a href="#recipes"><span class="dot" style="background:var(--t6)"></span>Recipes</a>
+  <a href="#internals"><span class="dot" style="background:var(--t6)"></span>Under the hood</a>
+  <a href="#versions"><span class="dot" style="background:var(--t6)"></span>Version history</a>
+  <a href="#trouble"><span class="dot" style="background:var(--t6)"></span>Troubleshooting</a>
+  <h4>Reference</h4>
+  <a href="#reference"><span class="dot" style="background:var(--t7)"></span>How do I… &amp; glossary</a>
+  <a href="#sources"><span class="dot" style="background:var(--t7)"></span>Sources &amp; credits</a>
+</nav>
+<main id="main">
+<!-- ===================================================== WELCOME -->
+<section class="chapter" id="home" data-title="Welcome">
+  <div class="hero">
+    <div>
+      <div class="kicker">An unofficial, visual field guide</div>
+      <h1>LOOM-8 on the M-VAVE FM-1</h1>
+      <p class="lead">LOOM-8 is free firmware by Charles Vestal that turns the little FM-1 keyboard into an eight-track groovebox: nine synth engines, samples, a drum kit, a 256-step sequencer with step tricks and locks, a conductor that leads the band through chords, throws, weaves, scenes and a song.</p>
+      <p>This guide explains all of it with pictures you can click and labs you can play with. Pick how deep you want to go with the <b>Beginner / Core / Everything</b> switch at the top; you can change it at any time.</p>
+      <div class="trackbar" aria-hidden="true"><i style="background:var(--t1)"></i><i style="background:var(--t2)"></i><i style="background:var(--t3)"></i><i style="background:var(--t4)"></i><i style="background:var(--t5)"></i><i style="background:var(--t6)"></i><i style="background:var(--t7)"></i><i style="background:var(--t8)"></i></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>instrument tracks, plus COND, THROW, WEAVE and MOD</span></div>
+      <div class="stat"><b>14</b><span>engines: 9 synths, 3 sample engines, a kit, MIDI out</span></div>
+      <div class="stat"><b>256</b><span>steps per pattern, 8 patterns per track</span></div>
+      <div class="stat"><b>15</b><span>step tricks, two per step</span></div>
+      <div class="stat"><b>18</b><span>effects in one shared list</span></div>
+      <div class="stat"><b>32</b><span>scenes, chained into a song</span></div>
+    </div>
+  </div>
+
+  <h2 id="paths">Where to start</h2>
+  <div class="path">
+    <div class="card novice"><span class="badge novice">Beginner</span><h3>Never used a groovebox?</h3>
+      <ul><li><a href="#install">Install LOOM-8 (or try it in the browser)</a></li><li><a href="#panel">Learn the panel by clicking it</a></li><li><a href="#quickstart">Follow the guided first jam</a></li><li><a href="#concepts">How tracks, patterns and scenes fit</a></li></ul></div>
+    <div class="card core"><span class="badge core">Core</span><h3>Ready to make tracks</h3>
+      <ul><li><a href="#steps">Tricks, chance and locks</a></li><li><a href="#conductor">Chord progressions with the conductor</a></li><li><a href="#engines">Pick and shape sounds</a></li><li><a href="#arrange">Scenes, fills and the song</a></li></ul></div>
+    <div class="card advanced"><span class="badge advanced">Everything</span><h3>Going deep</h3>
+      <ul><li><a href="#weave">Weave patterns together</a></li><li><a href="#mod">MOD lanes over 32 bars</a></li><li><a href="#mix">The master chain, step by step</a></li><li><a href="#internals">Limits, memory and the DSP</a></li></ul></div>
+  </div>
+
+  <h2 id="what-labs">What's interactive here</h2>
+  <div class="cards">
+    <div class="card"><h3>Panel map</h3><p>Click any knob, button or key of a drawn FM-1 to see what it does on each page.</p></div>
+    <div class="card"><h3>Conductor lab</h3><p>Play notes, pick a chord, and see how each follow mode moves them.</p></div>
+    <div class="card"><h3>Tricks lab</h3><p>Put a ratchet, jump, cycle or FILL on a step and watch four bars unfold.</p></div>
+    <div class="card"><h3>Groove lab</h3><p>See and hear the 11 groove types, from swing to drunk.</p></div>
+    <div class="card"><h3>FM &amp; unison labs</h3><p>Hear what rayon's bright, ratio and edge, or knit's voices and detune, do.</p></div>
+    <div class="card"><h3>Signal flow</h3><p>Click through the path a note takes from engine to limiter.</p></div>
+  </div>
+
+  <div class="callout note"><b>Unofficial and independent</b>
+    <p>This guide is written from LOOM-8's own manual and source code, in its own words and drawings. It is not made by Charles Vestal, M-VAVE or teenage engineering. When the guide is unsure, it says so with an <span class="badge unverified">unverified</span> badge. LOOM-8 changes fast; this guide follows <b>v0.34</b> (12 December 2026). The <a href="https://github.com/charlesvestal/fm1-loom/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">official manual</a> always wins.</p></div>
+  <p class="small muted">Keyboard tips: press <span class="key-name">/</span> to search. Every chapter has Back/Next links at the bottom.</p>
+</section>
+
+<!-- ===================================================== INSTALL -->
+<section class="chapter" id="install" data-title="Install & try it">
+  <div class="chapter-head"><div class="kicker">Start</div><h1>Install LOOM-8, or try it first</h1>
+  <p class="lead">You install LOOM-8 from a web page, with the FM-1 on a USB cable. You can also play it in the browser with no FM-1 at all.</p></div>
+
+  <h2 id="try">Try it without an FM-1</h2>
+  <p>The LOOM-8 site has an <a href="https://charlesvestal.github.io/fm1-loom/emu/" target="_blank" rel="noopener">emulator</a> that runs the real firmware in your browser. It is the safest way to follow this guide before you flash anything. Projects you make there can be saved as a backup and exported to WAV on the export page.</p>
+
+  <h2 id="which">Which build?</h2>
+  <div class="grid2">
+    <div class="card"><h3>LOOM-8</h3><p>The standard build. Samples live in the FM-1's own flash (a 200 KB bank). This is the one for almost everyone.</p>
+      <p><a href="https://charlesvestal.github.io/fm1-loom/install/" target="_blank" rel="noopener">Install page</a></p></div>
+    <div class="card"><h3>LOOM-8 SD</h3><p>Plays samples of any length, and multisampled instruments (the <b>multi</b> engine), from a microSD card in the <b>m-card</b> mod or from a USB drive. Needs a FAT32 card or drive of 32 GB or less.</p>
+      <p><a href="https://charlesvestal.github.io/fm1-loom/install/card/" target="_blank" rel="noopener">SD install page</a> (use this page, not other flashing tools, because it also copies LOOM-8's sounds to the card).</p></div>
+  </div>
+
+  <h2 id="install-steps">Installing, step by step</h2>
+  <ol class="steps">
+    <li>Use <b>Chrome or Edge</b> on a computer. The installer talks to the FM-1 over USB from the browser, which Firefox and Safari can't do.</li>
+    <li>Connect the FM-1 with a USB-C <b>data</b> cable (a charge-only cable won't show up).</li>
+    <li>Open the install page and follow it. It can also install <b>m-bootloader</b>, a small recovery loader, and it can put M-VAVE's original firmware back later.</li>
+    <li>When the FM-1 restarts, LOOM-8 opens a new project with a random band of sounds. Press <b>PLAY</b> &mdash; nothing plays yet, because the patterns are empty. Head to the <a href="#quickstart">first jam</a>.</li>
+  </ol>
+  <div class="callout warn"><b>Before you flash</b><p>Installing is at your own risk, as with any custom firmware. The author notes it's hard to get stuck: the installer can restore the stock firmware, and a LOOM-8 that keeps crashing starts in a safe mode. See <a href="#trouble">Troubleshooting</a> for the recovery paths.</p></div>
+
+  <h2 id="updating" data-level="core">Updating</h2>
+  <p data-level="core">Updates install the same way. Back up first on the <a href="https://charlesvestal.github.io/fm1-loom/backup/" target="_blank" rel="noopener">backup page</a> (see <a href="#files">Saving</a>). Newer versions load older projects and convert them, but a project saved by a newer version may not open in an older one.</p>
+  <p data-level="core">To put the FM-1 into update mode by hand, hold <b>REC</b> while you switch it on.</p>
+
+  <h2 id="companions" data-level="core">The companion pages</h2>
+  <div class="cards" data-level="core">
+    <div class="card"><h3>Samples</h3><p>Add, rename and reorder your own samples and wavetables, add the breaks, and build kits from samples.</p></div>
+    <div class="card"><h3>Presets</h3><p>Load preset packs, and turn Juno-106 or Prophet-5 SysEx banks into knit sounds.</p></div>
+    <div class="card"><h3>Backup</h3><p>Copy your three projects, user presets and kits to a file and put them back.</p></div>
+    <div class="card"><h3>Export</h3><p>Render a song or scene to WAV, stems (one WAV per track) or a MIDI file.</p></div>
+    <div class="card"><h3>Screen reader</h3><p>The FM-1 speaks every page through your computer: <a href="https://charlesvestal.github.io/fm1-reader/" target="_blank" rel="noopener">fm1-reader</a>.</p></div>
+    <div class="card"><h3>Video</h3><p>See it played: <a href="https://www.youtube.com/watch?v=d84QXnfulRE" target="_blank" rel="noopener">the LOOM-8 video</a>.</p></div>
+  </div>
+</section>
+
+<!-- ===================================================== PANEL -->
+<section class="chapter" id="panel" data-title="Panel map">
+  <div class="chapter-head"><div class="kicker">Start</div><h1>The panel, control by control</h1>
+  <p class="lead">Click any knob, button or key. The right side explains it; the little screen shows roughly what LOOM-8 shows. Change what the keys mean with the chips under the drawing.</p></div>
+  <div class="filterbar"><input id="panel-find" type="search" placeholder="Find a control by what it does (e.g. tempo, undo, mute)" aria-label="Find a control"></div>
+  <div class="panel-layout">
+    <div><div id="panel-explorer" class="panel-svg"></div>
+      <div class="ctxbar" id="panel-ctx" aria-label="What the keys do"><span class="small muted">The keys right now:</span></div>
+      <p class="small muted" id="panel-ctx-desc"></p></div>
+    <aside class="info card" id="panel-info" aria-live="polite"><h3>Pick a control</h3><p>Start with <b>ALGORITHM</b> (it picks the track) or <b>SEQ</b> (it opens the steps).</p></aside>
+  </div>
+
+  <h2 id="counting">Counting the keys</h2>
+  <p>LOOM-8 numbers the <b>16 white keys 1 to 16</b> from the left and the <b>11 black keys 1 to 11</b>. On the Steps page the white keys are the 16 steps of a bar; on a drum track the black keys are the 11 drum sounds; on Arrange they are scenes and mutes. The keyboard runs from F3 to G5 when it plays notes.</p>
+  <h2 id="universal">Rules that work everywhere</h2>
+  <div class="cards">
+    <div class="card"><h3>Hold for help</h3><p>Hold any button except HOME for a second to see a card that explains it. The two bottom lines of the screen always say what the controls do on this page.</p></div>
+    <div class="card"><h3>SELECT = next page</h3><p>Each button opens a set of pages. Turn SELECT to move through them; dots on the tag line show which page you're on.</p></div>
+    <div class="card"><h3>SEL = the list</h3><p>SEL opens the page's list of settings and actions. In a question, SEL means yes and HOME means no.</p></div>
+    <div class="card"><h3>HOME is shift</h3><p>Hold HOME: REC undoes, PLAY redoes, a knob goes back to its default, SELECT sets the tempo.</p></div>
+    <div class="card"><h3>ALGORITHM = track</h3><p>Turn it on any page to choose T1–T8, then COND, THROW, WEAVE and MOD. In a list it changes the row's value.</p></div>
+    <div class="card"><h3>PRESETS = next thing</h3><p>Steps to the next preset, drum key, effect, pattern or scene, whatever the page shows.</p></div>
+  </div>
+  <h2 id="screen" data-level="core">Reading the screen</h2>
+  <ol class="steps" data-level="core">
+    <li><b>Header:</b> the page, the scene playing ("S3"), tempo and battery. A red dot while recording; "unsaved" when there are changes.</li>
+    <li><b>Middle:</b> the page itself (steps grid, envelope curve, mixer…).</li>
+    <li><b>Tag line:</b> where you are, like "T3 knit › P2 › S1", and page dots.</li>
+    <li><b>Knob strip:</b> the four knobs' names and values, in the track's color. Red values are step locks.</li>
+    <li><b>Two help lines:</b> what the encoders and keys do here.</li>
+  </ol>
+  <p data-level="core">The screen has three themes (SETTINGS › SCREEN › THEME): <b>b/w</b> (a new FM-1's default), <b>tape deck</b> (warm brown, the look this guide borrows) and <b>blueprint</b>. Each track keeps its own color in every theme.</p>
+  <h2 id="lights" data-level="advanced">The lights</h2>
+  <p data-level="advanced">PLAY is green while playing and red while recording. REC lights while recording or armed. SAVE lights when there's something to save. On Steps, steps with notes glow and the playing step is bright; on Arrange, used scenes glow and the playing one is bright; on Arrange and Mix a track's black key lights while it plays.</p>
+</section>
+
+<!-- ===================================================== QUICK START -->
+<section class="chapter" id="quickstart" data-title="First jam (guided)">
+  <div class="chapter-head"><div class="kicker">Start</div><h1>Your first jam, one press at a time</h1>
+  <p class="lead">Eight short steps take you from an empty project to a song with chords, throws and two scenes. The drawing lights the control to use next. Do it on your FM-1 or in the emulator.</p></div>
+  <div class="tour">
+    <div><div class="tour-steps" id="tour-steps" aria-label="Tour steps"></div><div id="tour-panel" class="panel-svg"></div></div>
+    <div class="tour-card card" id="tour-card" aria-live="polite"></div>
+  </div>
+  <div class="callout tip"><b>Lost?</b><p>Hold <b>HOME</b> and press <b>REC</b> to undo the last change (one level). Hold <b>SEL</b> and press <b>PLAY</b> to stop every sound at once.</p></div>
+</section>
+
+<!-- ===================================================== CONCEPTS -->
+<section class="chapter" id="concepts" data-title="How LOOM-8 thinks">
+  <div class="chapter-head"><div class="kicker">Start</div><h1>How LOOM-8 thinks</h1>
+  <p class="lead">One picture explains most of LOOM-8: a project holds a song, the song is a chain of scenes, a scene picks one pattern per track, and a pattern is a row of steps.</p></div>
+  <div class="lab"><div class="lab-head"><h3>From project to step</h3><span class="lab-tag">diagram</span></div><div id="lab-hier"></div></div>
+
+  <h2 id="words">The words, in one line each</h2>
+  <div class="cards">
+    <div class="card"><h3>Track</h3><p>One sound and its patterns: T1–T8. After them come the aux tracks COND, THROW, WEAVE, MOD and the two send effects FX I and FX II.</p></div>
+    <div class="card"><h3>Pattern</h3><p>P1–P8 per track, up to 256 steps (16 bars). All patterns in a project share room for 320 bars; when it's full you see NO ROOM.</p></div>
+    <div class="card"><h3>Step</h3><p>Up to 4 notes, a velocity, length, pitch, a chance, two tricks and locks. A drum step can hold any of the 11 sounds.</p></div>
+    <div class="card"><h3>Trick</h3><p>Something a step does as it plays: pulse, ratchet, flam, jump… 15 of them, two per step.</p></div>
+    <div class="card"><h3>Lock</h3><p>A knob value that one step sets as it plays (a "parameter lock").</p></div>
+    <div class="card"><h3>Scene</h3><p>S1–S32: which pattern each track plays, the mutes, the conductor's key and the weaves.</p></div>
+    <div class="card"><h3>Song</h3><p>A chain of scenes, each played for 1–64 bars, with optional risers.</p></div>
+    <div class="card"><h3>Engine &amp; preset</h3><p>How a track makes sound, and a saved sound for it. 176 factory presets, 64 of your own.</p></div>
+    <div class="card"><h3>Player</h3><p>What the keys do on a track: arp, strum, hold or random.</p></div>
+    <div class="card"><h3>Conductor</h3><p>The COND track: key, scale and chords that the other tracks follow.</p></div>
+    <div class="card"><h3>Throw</h3><p>A momentary effect on the drums or the melodic tracks: stutter, echo, build…</p></div>
+    <div class="card"><h3>Weave &amp; lane</h3><p>Weave crosses two patterns as they play; a MOD lane moves one knob over many bars.</p></div>
+  </div>
+
+  <h2 id="pages">Buttons open pages</h2>
+  <p>Every button opens a small stack of pages. Turn <b>SELECT</b> to walk through them. The table is the map you'll use most.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Button</th><th>Pages (turn SELECT)</th><th>Think of it as</th></tr></thead>
+    <tbody>
+      <tr><td>SEQ</td><td>Steps · Feel</td><td>Writing the pattern</td></tr>
+      <tr><td>EDIT</td><td>Engine · (engine extras, e.g. rayon's Sub and Ops) · Notes · Output</td><td>The sound itself</td></tr>
+      <tr><td>ENV</td><td>Envelope · Filter · Filter env · Mod env 1 · Mod env 2</td><td>Shape and tone</td></tr>
+      <tr><td>FX</td><td>Insert 1 · Insert 2 · Sends · Throws</td><td>The track's effects</td></tr>
+      <tr><td>LFO</td><td>LFO · LFO page 2</td><td>Movement</td></tr>
+      <tr><td>ARP</td><td>Players · Players 2 / Hold · Weave</td><td>How the keys play</td></tr>
+      <tr><td>GLO</td><td>Mix · FX I · FX II · Master EQ · Master FX · Master filter · Master out · LFO (shared) · Voices (SD)</td><td>The whole project</td></tr>
+      <tr><td>HOME</td><td>Arrange · Song</td><td>Scenes and song</td></tr>
+    </tbody></table></div>
+
+  <h2 id="aux" data-level="core">The aux tracks</h2>
+  <p data-level="core">Turn ALGORITHM past T8 for the tracks that don't make sound themselves:</p>
+  <div class="cards" data-level="core">
+    <div class="card"><h3>COND</h3><p>Key, scale and chord progression. See <a href="#conductor">The conductor</a>.</p></div>
+    <div class="card"><h3>THROW</h3><p>Recorded throws that play back with the song.</p></div>
+    <div class="card"><h3>WEAVE</h3><p>When weaves happen, held live or written on steps. See <a href="#weave">Weave</a>.</p></div>
+    <div class="card"><h3>MOD</h3><p>Lanes that move knobs across bars. See <a href="#mod">MOD lanes</a>.</p></div>
+  </div>
+
+  <h2 id="two-mutes" data-level="core">Two kinds of mute</h2>
+  <div class="grid2" data-level="core">
+    <div class="card"><h3>Arrange mutes (notes)</h3><p>Black keys on <b>HOME</b>. They stop a track's <i>notes</i>, and each scene keeps its own. Part of the arrangement.</p></div>
+    <div class="card"><h3>Mix mutes (sound)</h3><p>Black keys on <b>GLO</b> › Mix. They silence the <i>sound</i> at the mixer while notes keep running, so reverb tails ring out. Scenes don't change them.</p></div>
+  </div>
+</section>
+<!-- ===================================================== STEPS -->
+<section class="chapter" id="steps" data-title="Steps, tricks & locks">
+  <div class="chapter-head"><div class="kicker">Making patterns</div><h1>Steps, tricks and locks</h1>
+  <p class="lead">Press <b>SEQ</b> and the 16 white keys become the 16 steps of a bar. Everything else in this chapter is what you can hide inside a step.</p></div>
+
+  <h2 id="write">Writing steps</h2>
+  <div class="grid2">
+    <div class="card"><h3>On a drum track</h3><ol><li>Press a <b>black key</b> to pick the sound (1 = kick, 2 = snare, 3 = hat…).</li><li>Tap <b>white keys</b> to put it on those steps; tap again to clear.</li><li>Pick another sound and repeat. Every sound on a step shows a tick.</li></ol></div>
+    <div class="card"><h3>On a synth track</h3><ol><li><b>Hold SEQ</b> and play a note or chord; LOOM-8 remembers it.</li><li>Let go, then tap white keys to place it.</li><li>Or tap <b>REC</b> while stopped and play notes one after another: each lands on the next step.</li></ol></div>
+  </div>
+  <h3 id="step-gestures">Gestures on a step</h3>
+  <div class="tablewrap"><table><thead><tr><th>Do this</th><th>And you get</th></tr></thead><tbody>
+    <tr><td>Hold a step</td><td>Its knobs: <b>KNOB 1</b> velocity, <b>KNOB 2</b> length, <b>KNOB 3</b> chance, <b>KNOB 4</b> pitch</td></tr>
+    <tr><td>Hold a step, tap a later step</td><td>The note lasts until there (a bar under the cells shows it)</td></tr>
+    <tr><td>Hold a step + OCT− / OCT+</td><td>Nudge it earlier or later</td></tr>
+    <tr><td>Hold a step + ARP</td><td>Its two tricks</td></tr>
+    <tr><td>Hold a step + EDIT / ENV / FX / LFO</td><td>Lock knobs on that step</td></tr>
+    <tr><td>Hold a step + SEL</td><td>Its notes (remove one), CLEAR STEP, COPY / PASTE STEP</td></tr>
+    <tr><td>Hold a step, tap SEQ</td><td>Play a new chord into it (keeps its length, tricks and locks)</td></tr>
+    <tr><td>Hold one step, then others</td><td>Edit them all together</td></tr>
+    <tr><td>Hold a drum step + black key</td><td>Add or remove that sound</td></tr>
+  </tbody></table></div>
+  <p data-level="core">Length moves in quarter steps up to 16 steps, whole steps up to 64, then beats up to 256. A note held past the end of the pattern wraps to the start.</p>
+
+  <h2 id="steps-knobs">The Steps knobs (nothing held)</h2>
+  <div class="tablewrap"><table><thead><tr><th>Page</th><th>KNOB 1</th><th>KNOB 2</th><th>KNOB 3</th><th>KNOB 4</th></tr></thead><tbody>
+    <tr><td>Steps</td><td>pattern P1–P8</td><td>length (1–64 by steps, then by bars to 256)</td><td>track scale: 1/2 to 16 sixteenths per step</td><td>groove amount</td></tr>
+    <tr><td>Feel (SELECT)</td><td>QUANT for live recording</td><td>GATE: default note length</td><td>GROOVE amount</td><td>SHAPE: turn locks into ramps</td></tr>
+  </tbody></table></div>
+  <p>A pattern change waits for the next bar line while playing (the knob reads "NEXT 1&gt;2"). Different tracks can have different lengths and scales: a 12-step bass against a 16-step beat is the classic way to make a short loop feel long.</p>
+
+  <h2 id="tricks">Tricks</h2>
+  <p>Hold a step and press <b>ARP</b>. <b>KNOB 1</b> picks the first trick and <b>KNOB 2</b> its value; <b>KNOB 3</b> and <b>KNOB 4</b> do the same for the second. Turn a trick back to "-" to remove it.</p>
+  <div class="lab"><div class="lab-head"><h3>Tricks lab: watch four bars play</h3><span class="lab-tag">interactive model</span></div><div id="lab-tricks"></div></div>
+  <h3 id="tricks-table-h">All fifteen tricks</h3>
+  <div id="tricks-table"></div>
+  <div data-level="core">
+  <h3 id="tricks-rules">The rules that make tricks predictable</h3>
+  <ul>
+    <li><b>Pulse and hold keep time.</b> The playhead keeps moving under them, and the steps they cover give way. On a kit, only the sound with the trick gives way, so a pulsed kick doesn't stop the hats.</li>
+    <li><b>Chance comes first.</b> If a step doesn't play (chance or cycle step), its tricks don't happen either, jump included. A jump with 25 % chance jumps about one time in four.</li>
+    <li><b>A jump back starts a new pass.</b> So A:B cycles, cycle tricks and ramps keep counting inside the loop it makes.</li>
+    <li><b>Three cycles, three flavours.</b> Keep turning a cycle's value past "random": the same cycles come back as "every time except the last pass", then "only the first pass".</li>
+    <li><b>Note tricks skip drums.</b> Ramp up/down, random, glide and tonality change notes, so they do nothing on a kit. Jump, bend and cycle lock affect the whole kit when their sound plays.</li>
+    <li><b>Per-sound on kits.</b> Each drum sound on a step has its own velocity, chance, tricks and pitch. Turn PRESETS while holding the step to pick which sound you're editing.</li>
+  </ul>
+  </div>
+
+  <h2 id="chance">Chance, A:B and scene conditions</h2>
+  <p>Hold a step and turn <b>KNOB 3</b>. It goes from <i>always</i> through percentages, then the <b>A:B</b> cycles (play on the A-th of every B passes), then three conditions tied to scene changes:</p>
+  <div class="cards">
+    <div class="card"><h3>FILL <span class="small muted">F</span></h3><p>Plays only in the bar before a scene changes: write the snare roll into the next scene.</p></div>
+    <div class="card"><h3>LAST <span class="small muted">L</span></h3><p>Plays on the pattern's last pass before the change (on a 4-bar pattern, all four bars).</p></div>
+    <div class="card"><h3>NOT FILL <span class="small muted">crossed F</span></h3><p>Plays in every bar except the one before the change: drop the kick before the drop.</p></div>
+  </div>
+  <p data-level="core">FILL and LAST also come at 75 %, 50 % and 25 %, so every transition differs a little. A "change" is the song moving to a different scene, a scene you cue on Arrange, or the end of a song that doesn't loop. With no change coming, FILL and LAST steps stay silent and NOT FILL always plays. To hear a fill again and again while writing it, <a href="#loop-change">loop the change</a>.</p>
+
+  <h2 id="locks">Locks (parameter locks)</h2>
+  <ol class="steps">
+    <li>Hold a step.</li>
+    <li>Press <b>EDIT</b>, <b>ENV</b>, <b>FX</b> or <b>LFO</b>. The knob strip shows that module's knobs for the step ("–" = not locked).</li>
+    <li>Turn a knob. Its value is locked on the step and shows in red. Turn SELECT for the module's other pages.</li>
+    <li>Let go. A lock lasts until the next step that plays <i>without</i> one; that step goes back to the knob's own value.</li>
+  </ol>
+  <div class="callout tip"><b>Clearing locks</b><p>Hold <b>SEL</b> and turn a knob: it clears that knob's locks on the held steps, or in the whole pattern if no step is held (motion too). CLEAR LOCKS on a step's SEL list clears all of them.</p></div>
+  <p data-level="core"><b>SHAPE</b> on the Feel page turns locks from steps into lines. At 0 each lock jumps; as you turn it up, the value holds for part of the gap and then glides straight to the next lock (at 100 it glides all the way). <span class="badge unverified">from source</span> In the firmware the value stays flat for (100 − shape) % of the gap, then moves in a straight line.</p>
+
+  <h2 id="groove">Groove</h2>
+  <p>The groove <b>type</b> belongs to the project (Arrange, KNOB 2). The <b>amount</b> belongs to each track's pattern (Steps KNOB 4, Feel KNOB 3 or Arrange KNOB 3), from −99 to 99, so the hats can swing while the kick stays straight.</p>
+  <div class="lab"><div class="lab-head"><h3>Groove lab</h3><span class="lab-tag">from LOOM-8's tables</span></div><div id="lab-groove"></div></div>
+  <p data-level="advanced"><b>How it's computed</b> (from <code>seq.c</code>): LOOM-8 runs 24 ticks per sixteenth. Each groove type has a 16-entry table of timing offsets (in ticks) and of velocity changes. A step's offset is table × amount ÷ 99; a negative amount flips the timing so notes come early, while the velocity change uses the size of the amount either way. Drunk, jitter and sway roll the timing at random inside ± the table value; lilt, drunk, jitter, push pull and sway do the same for velocity. Velocity is clamped to 1–127, starting from 100 when the step has none of its own.</p>
+
+  <h2 id="pattern-actions" data-level="core">Pattern actions (SEL on Steps)</h2>
+  <div class="tablewrap" data-level="core"><table><thead><tr><th>Action</th><th>What it does</th></tr></thead><tbody>
+    <tr><td>COPY TO EMPTY</td><td>Copies the pattern (with locks) into the track's first empty pattern and switches the scene to it: the fastest way to make a variation.</td></tr>
+    <tr><td>COPY PATTERN / PASTE</td><td>Paste the whole pattern, or only its locks. A kit pastes only onto a kit.</td></tr>
+    <tr><td>CLEAR</td><td>Notes, locks or both.</td></tr>
+    <tr><td>ROTATE</td><td>Moves every step L16…R16 (turn ALGORITHM, press SEL).</td></tr>
+    <tr><td>SHIFT NOTES</td><td>Transposes −24…+24 semitones (not on a kit or THROW).</td></tr>
+    <tr><td>DOUBLE PATTERN</td><td>Doubles the length with a copy, so you can vary the second half.</td></tr>
+    <tr><td>COPY / PASTE / CLEAR / DUPLICATE / DELETE BAR</td><td>The same for the bar on screen. DELETE BAR closes the gap.</td></tr>
+  </tbody></table></div>
+  <p data-level="core">Hold <b>SEQ</b> and press OCT−/OCT+ to move a whole pattern an octave. Every SEL list reopens on the row you used last, so repeating an action is SEL, SEL.</p>
+</section>
+
+<!-- ===================================================== RECORDING -->
+<section class="chapter" id="record" data-title="Recording">
+  <div class="chapter-head"><div class="kicker">Making patterns</div><h1>Recording</h1>
+  <p class="lead">Play it in live, step it in, or record knob moves as locks. There's one level of undo: hold HOME, press REC.</p></div>
+  <div class="cards">
+    <div class="card"><h3>Live from the top</h3><p>Hold <b>REC</b>, press <b>PLAY</b>. Every track starts at step 1 (after a count-in if set). Chords land together on one step.</p></div>
+    <div class="card"><h3>Overdub while playing</h3><p>Tap <b>REC</b> to toggle recording, or hold it to record only while held (punch-in).</p></div>
+    <div class="card"><h3>Step by step</h3><p>While stopped, tap <b>REC</b>. A red cursor marks the step; play a note or chord to write it. OCT+ skips, OCT− goes back; hold REC + OCT± to clear.</p></div>
+    <div class="card"><h3>Knob motion</h3><p>While playing, hold <b>REC</b> on a sound page and turn a knob: its motion becomes locks on the steps.</p></div>
+  </div>
+  <h2 id="rec-settings">Record settings</h2>
+  <p>While stopped, hold <b>REC</b> and turn the knobs:</p>
+  <div class="tablewrap"><table><thead><tr><th>Knob</th><th>Setting</th><th>Values</th></tr></thead><tbody>
+    <tr><td>KNOB 1</td><td>CLICK</td><td>off, rec only, on</td></tr>
+    <tr><td>KNOB 2</td><td>COUNT</td><td>off, 1 bar, 2 bars, first note (waits for you; your first note becomes step 1)</td></tr>
+    <tr><td>KNOB 3</td><td>QUANT</td><td>0–100 %: how far notes are pulled onto steps</td></tr>
+    <tr><td>KNOB 4</td><td>MODE</td><td>auto, overdub, replace, extend</td></tr>
+  </tbody></table></div>
+  <p data-level="core"><b>auto</b> is clever: on an empty pattern it loops at its length until you play, then grows a bar each time the playhead reaches the end (up to 256 steps), so what you play sets the length. On a pattern with notes it adds to them.</p>
+  <ul data-level="core">
+    <li>Record chords on <b>COND</b> the same way (set its track scale to 4 so a step is a beat).</li>
+    <li>Throws held while recording go into the THROW track; weaves played on WEAVE go into its steps.</li>
+    <li>A MIDI keyboard (USB, Bluetooth or the TRS jack) records exactly like the FM-1's keys.</li>
+  </ul>
+  <div class="callout note" data-level="core"><b>Undo covers one thing</b><p>Undo (HOME + REC) and redo (HOME + PLAY) cover whatever changed last: a pattern and its locks, a sound (or all of T2–T8 after RANDOMIZE), the master, or the song, scenes and weaves.</p></div>
+</section>
+
+<!-- ===================================================== PLAYERS -->
+<section class="chapter" id="players" data-title="Players">
+  <div class="chapter-head"><div class="kicker">Making patterns</div><h1>Players: arp, strum, hold, random</h1>
+  <p class="lead">Press <b>ARP</b> and turn <b>KNOB 1</b> to choose what the keys do on this track. Players also play the track's steps, so a step with a chord can be arpeggiated or strummed.</p></div>
+  <div class="cards">
+    <div class="card"><h3>arp</h3><p><b>Page 1:</b> rate (1/4D to 1/64, with triplets and dotted), pattern (up, down, bounce, bounce+, played, random), range.<br><b>Page 2:</b> gate (1–100 %), style, glide, stereo. <b>Page 3:</b> hold.</p><p>A step's notes are arpeggiated for as long as the step lasts: give it a longer length for more notes.</p></div>
+    <div class="card"><h3>strum</h3><p>One key plays a chord built in the conductor's key and scale (C major: C, Dm, Em, F, G, Am, Bdim). Hold up to 8 keys to define your own chord; then one key moves it along the scale (C7 → Dm7 on D, G7 on G). Roll strums it, up to a note per step.</p></div>
+    <div class="card"><h3>hold</h3><p>Keeps the notes you play until you play the next ones. Great for droning pads while you tweak.</p></div>
+    <div class="card"><h3>random</h3><p>Invents each step's note from a pool. Steps become slots you switch on; the pool is chosen like a chord (hold a step + SEQ). No pool = all 12 notes in the conductor's scale.</p></div>
+  </div>
+  <h2 id="random" data-level="core">The random player, knob by knob</h2>
+  <div class="tablewrap" data-level="core"><table><thead><tr><th>Knob</th><th>What it does</th></tr></thead><tbody>
+    <tr><td>density</td><td>Chance a step sounds.</td></tr>
+    <tr><td>new note</td><td>Chance the notes change at the end of a cycle. 0 % repeats the phrase exactly; 100 % changes it every cycle.</td></tr>
+    <tr><td>new beat</td><td>The same for rhythm: which steps sound, timing, velocity and length.</td></tr>
+    <tr><td>late %</td><td>Chance a step comes late, by up to half a step.</td></tr>
+    <tr><td>length</td><td>Cycle length in steps (1–64), independent of the pattern. Pattern 16 + length 32 = a phrase that spans two passes.</td></tr>
+    <tr><td>vel % / gate %</td><td>Chance a step's velocity (½×–1½×) or note length (0.1×–2×) changes.</td></tr>
+    <tr><td>oct down / oct up</td><td>Page 3: how many octaves below/above the step's own octave notes may wander (0–3 each).</td></tr>
+  </tbody></table></div>
+  <div class="callout tip" data-level="core"><b>Generative but repeatable</b><p>Set new note and new beat low (10–20 %): the phrase repeats long enough to feel like a riff, then mutates now and then. At 0 % you can freeze a phrase you like.</p></div>
+</section>
+
+<!-- ===================================================== CONDUCTOR -->
+<section class="chapter" id="conductor" data-title="The conductor">
+  <div class="chapter-head"><div class="kicker">Making patterns</div><h1>The conductor</h1>
+  <p class="lead">COND is an aux track that holds the song's key, scale and chords. Tracks that follow it move their notes when the chord changes, so you can write one bass line and let the progression carry it.</p></div>
+  <h2 id="cond-basics">Using it</h2>
+  <ol class="steps">
+    <li>Turn <b>ALGORITHM</b> to COND and press <b>EDIT</b>. Knobs: <b>key</b>, <b>scale</b>, <b>keys to</b> (a track that also plays the conductor's keys) and <b>snap</b>.</li>
+    <li>While a pattern plays, play F, then G, then C: every following track moves with you. The lit key is the root of the chord sounding now.</li>
+    <li>To write the progression: press <b>SEQ</b>, set the track scale (KNOB 3) to 4 so each step is a beat, hold SEQ + play a chord, let go and tap a step. Four steps make a bar.</li>
+    <li>On each track, press <b>SEL</b> and set <b>FOLLOWS CONDUCTOR</b>: no, diatonic, transpose, harmony or degree. Drum tracks never follow.</li>
+  </ol>
+  <div class="lab"><div class="lab-head"><h3>Conductor lab: same notes, five rules</h3><span class="lab-tag">interactive model</span></div><div id="lab-conductor"></div></div>
+  <h2 id="follow-modes">The five follow modes</h2>
+  <div class="tablewrap"><table><thead><tr><th>Mode</th><th>What happens to each note</th><th>Use it for</th></tr></thead><tbody>
+    <tr><td>no</td><td>Nothing.</td><td>Drones, samples, FX tracks.</td></tr>
+    <tr><td>diatonic</td><td>Moves up by the chord's scale degree, staying in the scale. A note outside the scale keeps its sharp or flat (unless <b>snap</b> is on).</td><td>Basses and melodies that should stay "in key".</td></tr>
+    <tr><td>transpose</td><td>Moves by the same number of semitones, like a transpose button.</td><td>Keeping a riff's exact intervals.</td></tr>
+    <tr><td>harmony</td><td>Moves to the nearest note of the chord itself.</td><td>Pads and arps that must never clash.</td></tr>
+    <tr><td>degree</td><td>Its place in the scale picks a chord note: root, third, fifth, then around again, in its own octave.</td><td>Melodies that keep their contour but land on chord tones.</td></tr>
+  </tbody></table></div>
+  <p class="small muted">Example from the manual, C E G under a D minor chord in C major: diatonic → D F A, transpose → D F♯ A, harmony → D F F, degree → D A F. Try it in the lab.</p>
+
+  <h2 id="cond-follow" data-level="core">Letting a track lead</h2>
+  <p data-level="core">On COND's EDIT pages, turn SELECT to page 3, <b>Follow</b>, and press a track's black key. From then on that track's notes set the chord: a whole chord on a step, or a single note that's taken as the root of its diatonic triad (in C major, G gives G B D). The other tracks move the nearer way: a G takes them down a fourth rather than up a fifth. The leader plays as written, follows nothing and still leads when muted. A kit can't lead. Page 2 of COND switches each track's routing on or off with the black keys.</p>
+  <h2 id="tonality" data-level="core">Per-step exceptions</h2>
+  <p data-level="core">The <b>tonality</b> trick overrides the follow mode for one step: ignore, transpose, octave up, fifth up, third up, semitone up/down, or snap 33/66/100 %. A step set to <i>ignore</i> keeps its notes whatever the chord, even in harmony mode.</p>
+  <div class="callout tip"><b>Chords without theory</b><p>The <a href="#players">strum player</a> and tartan's "in key" chords follow the conductor's scale, so one key always gives a chord that fits.</p></div>
+  <p data-level="advanced"><b>How the lab computes it.</b> A note is split into its scale index (the scale note at or below it) and a leftover offset in semitones. Diatonic adds the chord's degree to the index and re-adds the offset (snap drops it, rounding to the nearest scale note, ties down). Transpose adds the chord root's distance in semitones. Harmony picks the closest of the chord's three notes in any octave, ties going down. Degree maps scale index <i>i</i> to chord note <i>i</i> mod 3 in the nearest octave. These rules reproduce every example in the manual; behaviour with pentatonic scales is our extrapolation <span class="badge unverified">unverified</span>.</p>
+</section>
+
+<!-- ===================================================== WEAVE -->
+<section class="chapter" id="weave" data-title="Weave">
+  <div class="chapter-head"><div class="kicker">Making patterns</div><h1>Weave</h1>
+  <p class="lead">A weave crosses what a track plays with another pattern, live, without writing anything. Take the rhythm of a drum part and the notes of a melody, and you have a riff nobody wrote.</p></div>
+  <h2 id="weave-setup">Setting one up</h2>
+  <ol class="steps">
+    <li>Go to the track that should change, press <b>ARP</b> and turn <b>SELECT</b> to the last page, <b>Weave</b>.</li>
+    <li>Press a <b>black key</b> for the track to weave in (1–8 tracks, 9 COND, 10 THROW) and a <b>white key</b> 1–8 for its pattern.</li>
+    <li>Turn <b>KNOB 3 (KEEP)</b> to the rule. The page spells it out, e.g. "by rhythm: T2 P1's rhythm, T1 P1's pitch".</li>
+    <li><b>KNOB 4 (PLAYS)</b>: <i>always</i> (default) or <i>on WEAVE</i>, to bring it in by hand from the WEAVE track.</li>
+  </ol>
+  <div class="lab"><div class="lab-head"><h3>Weave lab</h3><span class="lab-tag">interactive model</span></div><div id="lab-weave"></div></div>
+  <div data-level="core">
+  <h2 id="weave-play">Playing weaves live</h2>
+  <p>Turn ALGORITHM to <b>WEAVE</b>. White keys 1–10 are T1–T8, COND and THROW: hold one and that track weaves while held. <b>KNOB 1</b> latches. Hold <b>REC</b> while playing to write your weaves onto WEAVE's steps, where each scene keeps its own pattern.</p>
+  <h2 id="weave-tips">Good to know</h2>
+  <ul>
+    <li>Each pattern loops at its own length; turns count from the start.</li>
+    <li>Drums woven into a melodic track become notes on a ladder from C3 (kick C3, snare E♭3, hat F3…). A melody woven into a kit becomes kit sounds.</li>
+    <li>The conductor can weave one progression with another; THROW weaves only with throws.</li>
+    <li>If some steps don't play, check the line above the knobs: "P1 &gt; woven T2 P5" means a weave is on.</li>
+    <li><b>KEEP AS PATTERN</b> (SEL on the Weave page) writes the result into the first empty pattern so you can edit it.</li>
+    <li>Variation trick: copy a pattern, ROTATE the copy, then weave the two by steps.</li>
+  </ul></div>
+</section>
+<!-- ===================================================== ENGINES -->
+<section class="chapter" id="engines" data-title="The engines">
+  <div class="chapter-head"><div class="kicker">Sound</div><h1>The engines</h1>
+  <p class="lead">Each track plays one engine: nine synths, three sample engines, the drum kit and MIDI out (LOOM-8 SD adds <b>multi</b>). Click an engine to see its knobs and what each one does.</p></div>
+  <div class="filterbar" id="engine-filter" aria-label="Filter engines">
+    <button class="chip on" data-fam="all">All</button><button class="chip" data-fam="synth">Synths</button><button class="chip" data-fam="sample">Samples</button><button class="chip" data-fam="drums">Drums</button><button class="chip" data-fam="external">External</button>
+  </div>
+  <div class="tabs" id="engine-tabs" role="tablist"></div>
+  <div id="engine-view" class="engine-view"></div>
+
+  <h2 id="engine-basics">Changing sound and engine</h2>
+  <div class="cards">
+    <div class="card"><h3>Next preset</h3><p>Press <b>EDIT</b>, turn <b>PRESETS</b>. Names like "BASS 3/11" say what it's for and where you are in the list.</p></div>
+    <div class="card"><h3>Another engine</h3><p>Hold <b>EDIT</b> and turn <b>ALGORITHM</b>, or SEL › ENGINE. The track loads that engine's first sound.</p></div>
+    <div class="card"><h3>Keep a sound</h3><p>Hold <b>SAVE</b> + a white key for U1–U16; SEL › SAVE AS PRESET for up to U64.</p></div>
+    <div class="card"><h3>Copy between tracks</h3><p>SEL › COPY SOUND, then PASTE SOUND on another track. Level, pan, player and MIDI OUT stay.</p></div>
+    <div class="card"><h3>Surprise me</h3><p>SEL › RANDOMIZE SOUND, or on HOME › SEL › RANDOMIZE T2 TO T8 for a whole new band (patterns kept).</p></div>
+    <div class="card"><h3>Back to default</h3><p>Hold <b>HOME</b> and turn a knob: it jumps to the engine's default value.</p></div>
+  </div>
+
+  <h2 id="fm-lab-h" data-level="core">Hear it: FM, the rayon way</h2>
+  <p data-level="core">Rayon is DX-style FM: a <b>modulator</b> sine wobbles the pitch of a <b>carrier</b> sine so fast that you hear new harmonics instead of vibrato. The lab is a two-operator sketch of rayon's first page and its Sub page.</p>
+  <div class="lab" data-level="core"><div class="lab-head"><h3>FM lab</h3><span class="lab-tag">browser model · sound</span></div><div id="lab-fm"></div></div>
+  <h2 id="unison-lab-h" data-level="core">Hear it: unison, the knit way</h2>
+  <p data-level="core">Knit stacks 1–7 copies of its wave. <b>detune</b> spreads their pitch (fine at first, wide at the end of the knob) and <b>width</b> spreads them across the stereo field.</p>
+  <div class="lab" data-level="core"><div class="lab-head"><h3>Unison lab</h3><span class="lab-tag">browser model · sound</span></div><div id="lab-unison"></div></div>
+
+  <h2 id="notes-page" data-level="core">The Notes and Output pages (every synth)</h2>
+  <div class="tablewrap" data-level="core"><table><thead><tr><th>Page</th><th>KNOB 1</th><th>KNOB 2</th><th>KNOB 3</th><th>KNOB 4</th></tr></thead><tbody>
+    <tr><td>Notes</td><td>mode: poly, mono, legato, retrig</td><td>portamento</td><td>bend range (off, 1–7 st, octave)</td><td>octave −2…+2</td></tr>
+    <tr><td>Output</td><td>group: drums or melodic</td><td>–</td><td>low cut</td><td>volume</td></tr>
+  </tbody></table></div>
+  <p data-level="advanced"><b>mono vs retrig:</b> mono restarts envelopes from where they are (a slow release means the next note starts partway up); retrig restarts both from zero every note, so every note gets the same attack and filter sweep.</p>
+
+  <h2 id="samples" data-level="core">Sample engines</h2>
+  <div class="cards" data-level="core">
+    <div class="card"><h3>sample</h3><p>Plays one sample across the keys, with start, length and a play mode (one-shot, loop…). A Loop page appears when the sample loops.</p></div>
+    <div class="card"><h3>slice</h3><p>Chops a break: each key plays a slice, starting from F3. Write slices on steps in any order to rearrange the break. Slice tracks count as drums for throws unless their group is melodic.</p></div>
+    <div class="card"><h3>tulle</h3><p>Granular: a cloud of tiny grains read from a sample. Position, spray and scan move through it; the Sub and Grain pages shape the grains.</p></div>
+  </div>
+  <p data-level="core">Your own samples load from the <a href="https://charlesvestal.github.io/fm1-loom/samples/" target="_blank" rel="noopener">samples page</a>; see <a href="#bank">the sample bank calculator</a>. Jacquard also takes your own Serum/Vital-style wavetables (U1–U16).</p>
+
+  <h2 id="multi" data-level="advanced">LOOM-8 SD: multi and samples from the card</h2>
+  <p data-level="advanced">The SD build streams samples of any length from a FAT32 card (m-card mod) or a USB drive on a powered OTG cable. The <b>multi</b> engine plays multisampled instruments (SFZ, or SF2 converted on the card samples page), with loops, round robins and release samples. Knobs: <b>inst</b>, <b>vel</b> (0 = play as played, higher = fixed velocity), <b>tune</b> (±50 cents) and <b>mod</b> (like CC 1). A project holds up to 8 instruments sharing 48 samples in memory; a multi track plays up to 10 notes.</p>
+  <ul data-level="advanced">
+    <li>Short sounds play from the FM-1's own memory and cost the card nothing.</li>
+    <li>Long ones stream: roughly 7 stereo or 14 mono notes at once; a note pitched up reads faster and counts for more.</li>
+    <li>When a limit is reached, a new note steals the quietest or oldest. The <b>Voices</b> page (last on GLO) shows why notes were cut.</li>
+  </ul>
+
+  <h2 id="midi-engine" data-level="core">midi: play another synth</h2>
+  <p data-level="core">The midi engine makes no sound on the FM-1. Its notes (keys, steps, arp, strum) go out over USB and Bluetooth on the track's MIDI CHANNEL. Eight knobs (Engine and Engine 2) each send a CC; set which one in SEL. Locks and recorded motion send CCs too. ENV and LFO take you to its knobs, and FX shows only Throws.</p>
+</section>
+
+<!-- ===================================================== KIT -->
+<section class="chapter" id="kit" data-title="The drum kit">
+  <div class="chapter-head"><div class="kicker">Sound</div><h1>The drum kit</h1>
+  <p class="lead">A kit is eleven drum keys on the black keys. Each key has its own model (kick, snare, 909 hat, FM blip…), envelope, filter and sends. Eleven factory kits share one layout, so a beat plays the same parts on every kit.</p></div>
+  <h2 id="kit-layout">The layout</h2>
+  <div class="tablewrap"><table><thead><tr><th>Black key</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr></thead>
+  <tbody><tr><td>Sound</td><td>kick</td><td>snare</td><td>closed hat</td><td>open hat</td><td>clap</td><td>low tom</td><td>high tom</td><td>conga</td><td>shaker</td><td>string</td><td>fm blip</td></tr></tbody></table></div>
+  <p>The two hats share choke group 1, so the closed hat cuts the open one.</p>
+
+  <h2 id="kit-edit">Shaping one drum</h2>
+  <ol class="steps">
+    <li>Press <b>EDIT</b> and press the drum's black key (or turn PRESETS). The four knobs are that model's own.</li>
+    <li>Turn SELECT: model knobs page 2 (some models) · <b>Sound</b> (model, random, pan, volume; play mode in SEL) · <b>Sends</b>.</li>
+    <li>Press <b>ENV</b> for the key's <b>Envelope</b> (attack, hold, decay, delay) and <b>Filter</b> (cutoff, reso, env, drive; PRESETS = type).</li>
+    <li>On any EDIT page, white keys place the shown drum on steps, so you can shape and write without leaving.</li>
+  </ol>
+  <h2 id="kit-models">Every drum model</h2>
+  <div class="filterbar"><input id="kit-filter" type="search" placeholder="Filter models (e.g. 909, fm, sweep)" aria-label="Filter drum models"></div>
+  <div id="kit-table"></div>
+  <p data-level="core">x models come from MACHINEDRUM (pitch is a note number, 60 = middle C), <b>sophie</b> is Matt Estela's metallic FM percussion, <b>clang</b> is its coarser two-operator Digitakt version with a wavefolder, and the <b>909</b> models are 9W9's circuit models; the 909 cymbals play the 909's own cymbal samples.</p>
+  <h2 id="kits">The eleven factory kits</h2>
+  <div class="cards" id="kits-cards"></div>
+  <div data-level="core">
+  <h2 id="whole-kit">The whole kit</h2>
+  <ul>
+    <li><b>Kit env</b> (ENV page 3): delay, attack, random (varies every key's knobs each hit), length (scales every model's length).</li>
+    <li><b>Kit filter</b> (ENV page 4): a bus processor after the keys are mixed: low cut, compression, drive, high cut. PRESETS switches it on or off.</li>
+    <li><b>Sends are per key</b>: the clap can go to the reverb while kick and hats stay dry. A kit's inserts come after its bus filter, but key sends are taken <i>before</i> the inserts, so a driven kit still sends clean hits.</li>
+    <li><b>SAVE KIT</b> stores up to 8 user kits (K1–K8); <b>KIT</b> loads any kit. The samples page's "Make a kit" builds one from your own samples.</li>
+  </ul></div>
+  <div class="callout warn" data-level="core"><b>Three kits at a time</b><p>Each kit reserves its own share of memory, so only three kit tracks can play at once. A fourth shows "SILENT, only 3 kits play" until you change one of the others.</p></div>
+  <p data-level="advanced">CPU cost: x models and clang can take up to twice the time of a simple model per voice; sophie and the 909 models up to three times. The manual says even an all-heavy kit stays within the FM-1's budget in the busiest demo.</p>
+</section>
+
+<!-- ===================================================== SHAPING -->
+<section class="chapter" id="shaping" data-title="Envelopes, filter, LFO">
+  <div class="chapter-head"><div class="kicker">Sound</div><h1>Envelopes, filter and LFO</h1>
+  <p class="lead">Every synth track shares the same shaping pages, so once you know them you know all nine synths.</p></div>
+  <h2 id="env">ENV: the pages</h2>
+  <div class="tablewrap"><table><thead><tr><th>Page</th><th>KNOB 1</th><th>KNOB 2</th><th>KNOB 3</th><th>KNOB 4</th></tr></thead><tbody>
+    <tr><td>Envelope (amp)</td><td>attack</td><td>decay</td><td>sustain</td><td>release</td></tr>
+    <tr><td>Filter</td><td>cutoff (Hz)</td><td>resonance</td><td>env amount</td><td>key tracking</td></tr>
+    <tr><td>Filter env</td><td>attack</td><td>decay</td><td>sustain</td><td>release</td></tr>
+    <tr><td>Mod env 1 / 2</td><td>attack</td><td>decay</td><td>release</td><td>amount (0 in the middle)</td></tr>
+  </tbody></table></div>
+  <p>On the Filter page, turn <b>PRESETS</b> for the type: <b>lp24, ladder, lp12, hp12, bp12, off</b>. Envelope times run from 1 ms to 10 s over most of the knob and up to about 40 s at the end (MIDI CCs only reach 10 s). Acid has no Filter env page (it has its own 303 envelope); a MIDI track has no ENV pages.</p>
+  <svg viewBox="0 0 640 170" class="svgbox" role="img" aria-label="An ADSR envelope: attack rises, decay falls to sustain, release falls after the key is let go">
+    <polyline points="30,150 110,20 200,80 430,80 560,150" fill="none" stroke="#e6b432" stroke-width="3"/>
+    <line x1="430" y1="12" x2="430" y2="158" stroke="#6b5e50" stroke-dasharray="4 4"/>
+    <text x="60" y="40" fill="#f1e6d2" font-size="14">attack</text><text x="150" y="44" fill="#f1e6d2" font-size="14">decay</text>
+    <text x="280" y="72" fill="#f1e6d2" font-size="14">sustain (level)</text><text x="480" y="104" fill="#f1e6d2" font-size="14">release</text>
+    <text x="436" y="24" fill="#b9aa92" font-size="12">key let go</text>
+  </svg>
+
+  <h2 id="modenv" data-level="core">Mod envelopes</h2>
+  <p data-level="core">Two extra envelopes per note, each aimed at one knob: a wavetable scan per note, a pitch blip on a pluck, a falling FM index, a slowly opening pad filter. In SEL (under knobs › MOD ENV 1/2):</p>
+  <ul data-level="core">
+    <li><b>TARGET</b>: pitch (±12 st at full), the engine's knobs and second page, knit's Osc 2/Mod knobs, rayon's Ops depth and feedback, cutoff, resonance, filter env, key tracking, pan, low cut.</li>
+    <li><b>SUSTAIN</b>: 0 at first (rise, fall, done); higher holds while the key is held.</li>
+    <li><b>LOOP</b>: repeats attack + decay while the key is held: a per-note wobble.</li>
+  </ul>
+  <p data-level="core">Envelopes add to the knob and to any lock, like the LFO. The LFO and both envelopes can move the same knob together.</p>
+
+  <h2 id="lfo">The track LFO</h2>
+  <p>Press <b>LFO</b>. <b>KNOB 1</b> picks the type; each type has its own knobs:</p>
+  <div class="tablewrap"><table><thead><tr><th>Type</th><th>Page 1</th><th>Page 2</th><th>Think of it as</th></tr></thead><tbody>
+    <tr><td>wave</td><td>rate, amount, target</td><td>control, shape</td><td>A classic LFO: square, sine, ramp, saw or random (sample &amp; hold)</td></tr>
+    <tr><td>drift</td><td>rate, amount, target</td><td>control, envelope</td><td>Slow, wandering, analog-style movement</td></tr>
+    <tr><td>wobble</td><td>rate, vibrato, volume</td><td>envelope, shape</td><td>Vibrato and tremolo together</td></tr>
+    <tr><td>pump</td><td>source, amount, hold</td><td>release</td><td>Sidechain-style ducking of this track</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li><b>rate</b>: left of center = synced (2/1 to 1/64), right = free Hz.</li>
+    <li><b>target</b> picks a module, <b>control</b> its knob: synth (the engine's knobs), envelope, filter (cutoff, reso, env, key tracking, low cut) or voice (volume, pitch, pan, insert 1). A target marked "free" keeps running instead of restarting each note.</li>
+    <li><b>pump</b> sources: a track, the conductor, the throws, the metronome, or <b>kicks</b> (any kit's kicks, even muted). Give bass, chords and pad each a pump on kicks with its own depth.</li>
+  </ul>
+  <div class="callout tip"><b>Stepped bleeps</b><p>wave › shape random, target filter › cutoff, synced rate 1/16: an SH-101 style sample-and-hold sequence for free.</p></div>
+  <p data-level="core">There's also one <b>shared LFO</b> on GLO for sweeping several tracks at once; see <a href="#shared-lfo">Mix &amp; master</a>. SHOW MODULATION (SETTINGS › SCREEN) draws a tick on each knob bar where modulation has it right now.</p>
+</section>
+
+<!-- ===================================================== EFFECTS -->
+<section class="chapter" id="fx" data-title="Effects">
+  <div class="chapter-head"><div class="kicker">Sound</div><h1>Effects</h1>
+  <p class="lead">One list of 18 effects, used everywhere: each track's two inserts, the two send effects FX I and FX II, and Master FX. An effect has the same three knobs everywhere; <b>KNOB 4</b> is always the mix (or the return on a send).</p></div>
+  <div class="filterbar" id="fx-filter" aria-label="Filter effects"><button class="chip on" data-g="all">All</button><button class="chip" data-g="dirt">Dirt</button><button class="chip" data-g="color">Color</button><button class="chip" data-g="movement">Movement</button><button class="chip" data-g="space">Space</button></div>
+  <div class="cards" id="fx-cards"></div>
+
+  <h2 id="fx-where">Where effects sit</h2>
+  <div class="grid2">
+    <div class="card"><h3>Insert 1 &amp; 2</h3><p><b>FX</b>, then SELECT once. In series on the whole track, after the filter and before the sends. A chord passes through together, so a driven chord growls as one. Mix 0 = off.</p></div>
+    <div class="card"><h3>FX I &amp; FX II</h3><p>Shared send effects, set up on <b>GLO</b> after Mix. Each track's send amounts are on <b>FX › Sends</b>. A new project starts with a delay on FX I and the lush S reverb on FX II.</p></div>
+    <div class="card"><h3>Master FX</h3><p><b>GLO</b>, SELECT four times. One effect on the whole mix, after the master EQ and before the compressor. Off in a new project.</p></div>
+    <div class="card"><h3>Throws</h3><p>Momentary performance effects on drums or melodic tracks. See <a href="#throws">Throws</a>.</p></div>
+  </div>
+  <p data-level="core">Effects are level-matched: at their starting values each sounds within about 1.5 dB of the dry sound, so scrolling compares tone, not loudness. Rumble is the exception (its tail fills the gaps between kicks).</p>
+  <p data-level="core">The sends are high-passed so the lows stay dry: about 130 Hz on FX I (echoes) and 230 Hz on FX II (reverb). FX I can feed FX II (SEND TO FX II) for echoes that wash into the reverb.</p>
+
+  <h2 id="reverbs" data-level="core">The reverb's thirteen types</h2>
+  <p data-level="core">Choose by name in SEL (TYPE). It starts as <b>lush S</b>, a small wide Dattorro-style plate that needs little memory. Nine types recreate the PlayStation's reverbs (PSX…).</p>
+  <div id="reverb-list" data-level="core"></div>
+
+  <h2 id="fx-memory" data-level="advanced">Effect memory</h2>
+  <p data-level="advanced">Delays, reverbs, chorus, juno, lofi, rumble and tape's wow (on sends and master) draw from one shared pool of memory with FX I, FX II and Master FX. A slot only offers effects that fit now (PRESETS skips the rest; SEL shows them dimmed "no memory"). A delay takes only what its time needs and holds at most one second, so below 60 BPM a 1/4 plays at half its time and the knob says "max". If an effect ends up with no room (from a preset or lock), it passes the sound through and its page says "memory full, so it's silent". On load, memory is handed out in a fixed order: FX I, FX II, Master FX, then tracks in order, Insert 1 before Insert 2.</p>
+</section>
+<!-- ===================================================== ARRANGE -->
+<section class="chapter" id="arrange" data-title="Scenes & the song">
+  <div class="chapter-head"><div class="kicker">Song</div><h1>Scenes, throws and the song</h1>
+  <p class="lead">Press <b>HOME</b> for Arrange: one row per track with its pattern and playhead. The white keys are scenes, the black keys mute notes. Turn SELECT for the Song page.</p></div>
+  <h2 id="scenes">Scenes</h2>
+  <div class="cards">
+    <div class="card"><h3>New scene</h3><p>Press an empty white key: it becomes a copy of the playing scene. OCT+ shows scenes 17–32.</p></div>
+    <div class="card"><h3>Switch</h3><p>Stopped: instant. Playing: it starts at the next bar line (its key blinks with the beats left). Press again to switch at once; press the playing scene to cancel.</p></div>
+    <div class="card"><h3>Change one track</h3><p>Turn ALGORITHM to the track and KNOB 4 to its pattern for this scene, or use COPY TO EMPTY on Steps for a variation.</p></div>
+    <div class="card"><h3>Clear</h3><p>Hold a scene's white key for a second (it asks first).</p></div>
+  </div>
+  <div class="tablewrap"><table><thead><tr><th>Arrange knob</th><th>Sets</th></tr></thead><tbody>
+    <tr><td>KNOB 1</td><td>tempo (hold HOME for tenths)</td></tr>
+    <tr><td>KNOB 2</td><td>groove type for the project</td></tr>
+    <tr><td>KNOB 3</td><td>groove amount of the selected track's pattern (−99…99)</td></tr>
+    <tr><td>KNOB 4</td><td>the selected track's pattern in this scene (or the scene's MOD pattern)</td></tr>
+  </tbody></table></div>
+  <p data-level="core">Black keys 1–8 mute tracks' notes in this scene, 9 the conductor, 10 the throws, 11 the MOD track. Hold a kit's black key and press white 1–11 to mute single drums in this scene. PRESETS cues the next existing scene. SEL has SWITCH SCENES AT (next bar or "T1 end"), COPY/PASTE SCENE, RANDOMIZE T2 TO T8 and ALL NOTES OFF.</p>
+
+  <h2 id="song">The song</h2>
+  <ol class="steps">
+    <li>On Arrange, turn <b>SELECT</b> to the Song page.</li>
+    <li>Press a scene's white key to add it after the selected slot (the first slot plays 4 bars; new slots copy the previous length).</li>
+    <li>KNOB 1 slot · KNOB 2 its scene · KNOB 3 bars (1–64) · KNOB 4 loop or stop at the end.</li>
+    <li>Press <b>PLAY</b> to play from the selected slot, or SEL › PLAY SONG for the top.</li>
+  </ol>
+  <p class="small muted">A bar is always 16 sixteenths, whatever the patterns' lengths: a 64-step pattern takes four bars of a slot.</p>
+
+  <h2 id="loop-change" data-level="core">Loop the change</h2>
+  <p data-level="core">The best way to write transitions. Select the slot the change goes into, hold <b>SEQ</b> and press <b>PLAY</b>: LOOM-8 plays the 4 bars before the slot and its first 2 bars, over and over, with every track where it would be in the song. FILL, LAST, throws and risers play exactly as they will. LOOP LEAD-IN (SEL) sets 2, 4 or 8 bars before.</p>
+  <h2 id="risers" data-level="core">Risers</h2>
+  <p data-level="core">A slot can have a <b>RISER</b> (SEL): noise rising in pitch and level over 1, 2 or 4 bars into its first beat, feeding FX II more and more as it rises (put a reverb there). <b>RISER TAIL</b> cuts it at the change or lets it fall away over a beat, a bar or 2 bars.</p>
+
+  <h2 id="throws">Throws</h2>
+  <p>Press <b>FX</b> and turn SELECT to <b>Throws</b> (or turn ALGORITHM to THROW). The lower octave throws on the drums, the upper octave on the melodic tracks. Hold a key; let go and the pattern comes back in time.</p>
+  <div class="lab"><div class="lab-head"><h3>The throw keys</h3><span class="lab-tag">click a key</span></div><div id="throw-map"></div></div>
+  <p data-level="core">KNOB 1 latches throws. Hold REC while playing to record throws into the THROW track. With LOOP THROWS set to "where it left" (SETTINGS › PLAYING), a track stays where a loop throw left it instead of snapping back. Slice tracks count as drums: their downbeat slice acts as the kick, the backbeat as the snare.</p>
+</section>
+
+<!-- ===================================================== MOD -->
+<section class="chapter" id="mod" data-title="MOD lanes">
+  <div class="chapter-head"><div class="kicker">Song</div><h1>MOD lanes</h1>
+  <p class="lead">The MOD track moves knobs while the song plays: open a filter over 32 bars, push a send for one bar, close the drums' master filter before a drop. It has no sound and no notes, only lanes.</p></div>
+  <div class="lab"><div class="lab-head"><h3>Lane shapes</h3><span class="lab-tag">interactive model</span></div><div id="lab-lanes"></div></div>
+  <h2 id="mod-how">Open a filter over 32 bars</h2>
+  <ol class="steps">
+    <li>Turn ALGORITHM to <b>MOD</b> and press <b>SEQ</b> (the Lanes page). KNOB 1 to P1 so the scene plays it.</li>
+    <li>Press <b>SEL</b>, under "new lane" choose TRACK T2, PAGE Filter, KNOB cutoff, then ADD LANE. (Or choose LEARN and just turn the knob you mean on any page.)</li>
+    <li>KNOB 3 (scale) to 16 so a step lasts a bar, KNOB 2 (length) to 32.</li>
+    <li>Tap step 1 to store the current value. Press OCT+ to reach later bars, hold step 29 and turn KNOB 4 up.</li>
+  </ol>
+  <div data-level="core">
+  <h2 id="mod-rules">How lanes behave</h2>
+  <ul>
+    <li>Each MOD pattern (8 of them) has up to 8 lanes, a length (1–256 steps) and a scale (a sixteenth, an eighth, a beat or a bar per step), so a lane can span 256 bars.</li>
+    <li>Shapes: <b>step</b>, <b>ramp</b>, <b>slow start</b>, <b>slow end</b>, <b>smooth</b> (new lanes start smooth). PRESETS cycles them.</li>
+    <li>Turning the knob by hand wins until the lane's next value. While a lane holds a knob, that knob's locks and motion wait.</li>
+    <li>Scenes or song slots with the <i>same</i> MOD pattern carry on (a sweep can cross scenes); a different one restarts from step 1.</li>
+    <li>When MOD lets go (scene set to "-", MOD muted, lane removed), the knob glides back to its own value.</li>
+    <li>Hold REC on Lanes while playing and turn KNOB 4 to record a lane.</li>
+    <li>Lanes share room with locks and recorded motion: 96 in a project.</li>
+  </ul></div>
+</section>
+
+<!-- ===================================================== MIX -->
+<section class="chapter" id="mix" data-title="Mix & master">
+  <div class="chapter-head"><div class="kicker">Song</div><h1>Mix and master</h1>
+  <p class="lead">Press <b>GLO</b> for the mixer. Turn SELECT for the send effects and the master chain: EQ, Master FX, DJ filters, compressor, pump and limiter.</p></div>
+  <h2 id="mixer">The mixer</h2>
+  <div class="tablewrap"><table><thead><tr><th>On Mix</th><th>Does</th></tr></thead><tbody>
+    <tr><td>KNOB 1 / 2</td><td>send to FX I / FX II</td></tr><tr><td>KNOB 3 / 4</td><td>pan / level</td></tr>
+    <tr><td>Tap a black key</td><td>mute the sound (sends fade too; notes keep running)</td></tr>
+    <tr><td>Hold SEL + tap</td><td><b>wet only</b>: hear just its reverb and echoes</td></tr>
+    <tr><td>Hold a black key</td><td>solo while held (hold several to solo several); double-tap to latch</td></tr>
+    <tr><td>Hold a kit's key + white 1–11</td><td>mute single drums at the mixer</td></tr>
+  </tbody></table></div>
+
+  <h2 id="flow">Signal flow</h2>
+  <div class="lab"><div class="lab-head"><h3>Where a note goes</h3><span class="lab-tag">click a block</span></div><div id="lab-flow"></div></div>
+
+  <h2 id="master-filter">The master DJ filters</h2>
+  <p><b>GLO › Master filter</b> has three one-knob filters: <b>KNOB 1</b> drums (and what they send), <b>KNOB 2</b> melodic tracks (and their sends), <b>KNOB 3</b> the whole mix after the compressor and pump. Left of centre = low-pass, right = high-pass, middle = off. <b>KNOB 4</b> is resonance.</p>
+  <div class="lab"><div class="lab-head"><h3>Master filter lab</h3><span class="lab-tag">approximate curve</span></div><div id="lab-mfilter"></div></div>
+
+  <h2 id="pump">Pump (the sidechain)</h2>
+  <p><b>GLO › Master out › KNOB 4</b>. Every kick ducks the mix by up to 24 dB and lets it swell back: house and French-touch breathing. When a kit drives it, only the melodic tracks duck, so the kick keeps its punch. It works with comp at 0 and even with the kick muted (a silent kick can drive it).</p>
+  <ul data-level="core"><li><b>PUMP SOURCE</b>: kick (any kit's kick), T1–T8, or metronome.</li><li><b>release</b>: 10 ms to 1.5 s (107 ms to start). Long breathes across the beat, short only nicks the tail.</li><li><b>accent</b>: soft hits pump about half as deep.</li><li><b>master level</b>: output level into the limiter (100 = unity).</li></ul>
+
+  <h2 id="master-eq" data-level="core">Master EQ and drive</h2>
+  <p data-level="core">Low, mid, high (64 = flat) and <b>drive</b>: up to +8 dB into a soft clipper just before the limiter. Nothing happens until about 6 dB under the ceiling; above that, peaks are rounded off, so the mix gets louder and denser with the tips of kick and snare shaved.</p>
+  <h2 id="shared-lfo" data-level="core">The shared LFO</h2>
+  <p data-level="core">The last GLO page holds one LFO for the project. KNOB 1 shape (sine, triangle, saw up/down, square, random), KNOB 2 rate (16 bars to 1/16 synced, or 0.02–10 Hz), KNOB 3 amount (±), KNOB 4 target (cutoff, resonance, pitch, pan, volume, FX I/II send, insert 1). Black keys choose which tracks it moves; on a kit, white keys pick one drum (12 = all). It restarts on PLAY, so long sweeps line up with the bars.</p>
+</section>
+
+<!-- ===================================================== MIDI -->
+<section class="chapter" id="midi" data-title="MIDI, Bluetooth, USB">
+  <div class="chapter-head"><div class="kicker">Connect</div><h1>MIDI, Bluetooth and USB audio</h1>
+  <p class="lead">LOOM-8 speaks MIDI over USB, Bluetooth and the TRS input jack, records into a computer as a 10-channel audio interface, and plays through Bluetooth headphones.</p></div>
+  <h2 id="channels">Channels</h2>
+  <div class="tablewrap"><table><thead><tr><th>Channel</th><th>What listens there</th></tr></thead><tbody>
+    <tr><td>1–8</td><td>T1–T8 (change with MIDI CHANNEL on each track's EDIT › SEL list)</td></tr>
+    <tr><td>9</td><td>FX I</td></tr><tr><td>10</td><td>FX II</td></tr>
+    <tr><td>11</td><td>Master and scenes: Program Change 0–31 or notes 36–67 pick scenes 1–32</td></tr>
+    <tr><td>any</td><td>CC 113–116 turn KNOB 1–4 on the page on screen</td></tr>
+  </tbody></table></div>
+  <p>Notes on a channel no track uses play the selected track. A sustain pedal (CC 64) holds notes on its channel's tracks. The TRS jack is <b>input only</b>; LOOM-8 sends over USB and Bluetooth.</p>
+  <h2 id="clock">Clock</h2>
+  <div class="cards"><div class="card"><h3>receive</h3><p>Default. Follows incoming clock and Start/Stop; with none, uses its own tempo (half a second after the clock stops).</p></div><div class="card"><h3>send</h3><p>LOOM-8 is the master and sends clock and Start/Stop over USB and Bluetooth.</p></div><div class="card"><h3>internal</h3><p>Keeps its own time, neither following nor sending.</p></div></div>
+  <h2 id="cc" data-level="core">CC maps</h2>
+  <div id="cc-synth" data-level="core"></div>
+  <div id="cc-master" data-level="core" style="margin-top:12px"></div>
+  <ul data-level="core">
+    <li><b>CC IN</b>: absolute (pots, faders) or relative (endless encoders, both common codings).</li>
+    <li><b>CC OUT</b> (on): turning a mapped knob sends its CC on the track's channel. LOOM-8 never echoes back what came in and never sends locks, automation or presets.</li>
+    <li>Mutes: CC 9 (or 16–26 for a kit's sounds) mutes notes like Arrange; LOOM-8 sends CC 9 when a mute changes, so controller pads stay in sync.</li>
+    <li><b>PROGRAM CHANGE OUT</b> (off by default) sends the scene's program on channel 11.</li>
+    <li>Incoming notes play and record but aren't sent back out, so a DAW can't make a loop.</li>
+  </ul>
+  <h2 id="bt">Bluetooth</h2>
+  <p>GLO › SEL › SETTINGS › BLUETOOTH. <b>BT MIDI</b> (on by default) shows the FM-1 as "FM-1 xxxx"; on a Mac connect it in Audio MIDI Setup › MIDI Studio › Bluetooth. <b>MIDI DEVICE</b> connects a BLE keyboard. <b>BT AUDIO</b> and <b>AUDIO DEVICE</b> play through headphones or a speaker (pairing mode first). Bluetooth audio adds noticeable delay, so play along by ear, not for tight live sync.</p>
+  <h2 id="usb-audio" data-level="core">USB audio</h2>
+  <p data-level="core">Over USB the FM-1 is a <b>10-channel, 44.1 kHz</b> audio input: 1–2 are the master as you hear it; 3–10 are T1–T8 dry-ish (at level, before pan, with filter and inserts, without sends or master processing). On Windows set your output device to 44.1 kHz for WASAPI/ASIO, or use DirectSound.</p>
+  <p data-level="advanced"><b>LOOM-8 SD</b> can also host a USB MIDI keyboard or a USB drive (USB PORT › host) through a powered OTG cable or hub; then a computer can't see the FM-1 until you set USB PORT back to standard.</p>
+</section>
+
+<!-- ===================================================== FILES -->
+<section class="chapter" id="files" data-title="Saving, samples, backup">
+  <div class="chapter-head"><div class="kicker">Connect</div><h1>Saving, samples and backup</h1>
+  <p class="lead">Three project slots, 64 user presets, 8 user kits and a 200 KB sample bank live on the FM-1. The companion web pages move them to and from your computer.</p></div>
+  <h2 id="saving">Saving</h2>
+  <ul>
+    <li>LOOM-8 <b>autosaves</b> three seconds after your last change, but only when stopped and silent (writing flash would cut the sound). Until then the header says "unsaved" and SAVE lights.</li>
+    <li>Press <b>SAVE</b> to save now; hold SAVE + white 1–3 to save to that slot.</li>
+    <li>GLO › SEL › PROJECTS lists PROJ 1–3 with tempo and scenes; load one, SAVE TO, or NEW PROJECT (a random band, T1 a kit, every track following the conductor).</li>
+    <li>Projects have no names: each project is its slot.</li>
+  </ul>
+  <h2 id="backup" data-level="core">Backup, presets, export</h2>
+  <div class="cards" data-level="core">
+    <div class="card"><h3>Backup page</h3><p>Saves all three projects (as last saved), presets and kits to a file; restoring replaces them all (the FM-1 asks first).</p></div>
+    <div class="card"><h3>Presets page</h3><p>A library beside your 64 user presets and 8 kits: open packs, backups, or Juno-106 / Prophet-5 .syx banks (converted to knit) and drag them onto slots.</p></div>
+    <div class="card"><h3>Export page</h3><p>Render a song (or a scene up to 16 times) to WAV, a zip of stems (master + T1–T8 mono), or a MIDI file of the notes.</p></div>
+  </div>
+  <h2 id="bank" data-level="core">The sample bank</h2>
+  <p data-level="core">The standard build has a 200 KB bank of 4-bit ADPCM shared by LOOM-8's own sounds and up to 32 of yours. The samples page picks a rate per sample: lower rates last longer but lose highs. Plan your bank here:</p>
+  <div class="lab" data-level="core"><div class="lab-head"><h3>Sample bank calculator</h3><span class="lab-tag">based on the manual's figures</span></div><div id="lab-bank"></div></div>
+  <p data-level="advanced">The breaks were taken out of the default bank in 0.7 to make room; "Add the breaks" on the samples page puts them back. Command-line equivalents exist in the LOOM-8 repo (<code>tools/loom_samples.py</code>, <code>base/tools/fm1_backup.py</code>) for scripted backups.</p>
+</section>
+<!-- ===================================================== RECIPES -->
+<section class="chapter" id="recipes" data-title="Recipes">
+  <div class="chapter-head"><div class="kicker">Deeper</div><h1>Recipes</h1>
+  <p class="lead">Short, tested-on-paper routes to sounds and moves people ask for. They use only features described in the manual; the exact values are starting points, not rules.</p></div>
+  <div class="cards">
+    <details class="card" open><summary><b>Squelchy acid line</b> <span class="badge novice">Beginner</span></summary><ol>
+      <li>T2: hold EDIT, turn ALGORITHM to <b>acid</b>.</li><li>Write 16th notes; give some steps a higher velocity (accent) and a <b>glide</b> trick for slides.</li>
+      <li>Add a <b>random</b> trick on two steps so the line changes each pass.</li><li>Record KNOB moves on the filter while playing (hold REC on the sound page) for a living cutoff.</li></ol></details>
+    <details class="card"><summary><b>House pump</b> <span class="badge novice">Beginner</span></summary><ol>
+      <li>Kick on 1, 5, 9, 13; pad chord held across the bar.</li><li>GLO › Master out › KNOB 4 (pump) to taste; SEL › release ~150–250 ms.</li>
+      <li>For one track only, use its LFO type <b>pump</b> with source <b>kicks</b>.</li></ol></details>
+    <details class="card"><summary><b>Chopped break</b> <span class="badge core">Core</span></summary><ol>
+      <li>Samples page › Add the breaks › Send (if they're not on the FM-1).</li><li>T4: ENGINE <b>slice</b>; each key from F3 is one slice.</li>
+      <li>Write slices out of order; add <b>ratchet</b> 2–3 on a snare slice and <b>chance</b> 50 % on ghost slices.</li><li>Throw <b>stutter</b> on the drums for edits.</li></ol></details>
+    <details class="card"><summary><b>A riff from nothing</b> <span class="badge core">Core</span></summary><ol>
+      <li>T5 random player, conductor in A minor, pool of 5 notes.</li><li>new note 15 %, new beat 10 %, density 70 %.</li>
+      <li>When you hear a phrase you like, set both to 0 % to freeze it; KEEP AS PATTERN via a weave, or just record it.</li></ol></details>
+    <details class="card"><summary><b>Evolving pad over 32 bars</b> <span class="badge core">Core</span></summary><ol>
+      <li>T3 <b>jacquard</b> or <b>knit</b> with 5–7 voices; long attack and release.</li><li>MOD › add a lane on T3 Filter cutoff, scale 1 bar, length 32, shape smooth.</li>
+      <li>Add a second lane on jacquard's scan, offset so they peak at different bars.</li></ol></details>
+    <details class="card"><summary><b>Four chords, whole band follows</b> <span class="badge core">Core</span></summary><ol>
+      <li>COND › SEQ, track scale 4 (a step is a beat), length 16: chords on steps 1, 5, 9, 13 (e.g. Am F C G).</li>
+      <li>Bass: diatonic. Pad: harmony. Lead: degree. Drums ignore it.</li><li>Change the progression per scene by giving COND a second pattern.</li></ol></details>
+    <details class="card"><summary><b>A fill before every drop</b> <span class="badge core">Core</span></summary><ol>
+      <li>Snare steps 13–16 with chance <b>FILL</b>, a ratchet on 16.</li><li>Kick on 13–16 set to <b>NOT FILL</b> so it drops out.</li>
+      <li>Song slot after it gets a 2-bar <b>riser</b>; loop the change (SEQ + PLAY on Song) to polish.</li></ol></details>
+    <details class="card"><summary><b>Dub delay throws</b> <span class="badge core">Core</span></summary><ol>
+      <li>FX I delay 1/8D with high repeats; FX I › SEND TO FX II for washes into the reverb.</li>
+      <li>Keep a stab's FX I send at 0 and lock it high on the one step you want echoed.</li><li>Use the <b>echo</b> throw on the melodic octave for a whole-band dub-out.</li></ol></details>
+    <details class="card"><summary><b>Polyrhythm in one scene</b> <span class="badge advanced">Everything</span></summary><ol>
+      <li>Drums 16 steps; bass 12 steps; arp track 10 steps with track scale 1.</li><li>Set SWITCH SCENES AT to "T1 end" so scene changes stay aligned to the drums.</li>
+      <li>Use <b>jump</b> "fwd or back" on one step of the arp for a wandering line that never quite repeats.</li></ol></details>
+    <details class="card"><summary><b>FM e-piano</b> <span class="badge advanced">Everything</span></summary><ol>
+      <li><b>rayon</b>: ratio 1:1, bright around 40, tine 50–60 for the bark.</li><li>Sub: fm decay mid, fm hold low, so the brightness falls after the strike.</li>
+      <li>Insert: <b>tremolo</b> with pan up for an auto-pan, or <b>chorus</b>. Try it in the <a href="#fm-lab-h">FM lab</a> first.</li></ol></details>
+  </div>
+</section>
+
+<!-- ===================================================== INTERNALS -->
+<section class="chapter" id="internals" data-title="Under the hood">
+  <div class="chapter-head"><div class="kicker">Deeper</div><h1>Under the hood</h1>
+  <p class="lead">Numbers and design choices that explain LOOM-8's limits. Facts come from the manual and the open source code; where a figure is our reading of the code, it is marked.</p></div>
+  <h2 id="limits">Limits at a glance</h2>
+  <div class="tablewrap"><table><thead><tr><th>Thing</th><th>Limit</th><th>Why it matters</th></tr></thead><tbody>
+    <tr><td>Sample rate</td><td>44.1 kHz</td><td>Also the USB audio rate.</td></tr>
+    <tr><td>Notes at once</td><td>16 across all tracks (multi: 10 of them)</td><td>Dense chords on several tracks steal voices.</td></tr>
+    <tr><td>Patterns</td><td>8 per track, up to 256 steps; 320 bars shared per project</td><td>Long patterns eat room from others ("NO ROOM").</td></tr>
+    <tr><td>Locks, motion and lanes</td><td>96 per project</td><td>Clear what you don't use.</td></tr>
+    <tr><td>Scenes</td><td>32</td><td>Song slots each play 1–64 bars.</td></tr>
+    <tr><td>Projects / presets / kits</td><td>3 / 64 user (+176 factory) / 8 user (+11 factory)</td><td>Back up to keep more.</td></tr>
+    <tr><td>Kit tracks playing</td><td>3</td><td>Each kit reserves memory.</td></tr>
+    <tr><td>Sample bank</td><td>200 KB, 4-bit ADPCM, 32 user samples</td><td>About 17 s at 22 kHz in total.</td></tr>
+    <tr><td>Delay time</td><td>1 second max</td><td>Long note values halve at slow tempos.</td></tr>
+    <tr><td>Undo</td><td>1 level</td><td>Covers the last change only.</td></tr>
+    <tr><td>Sequencer resolution</td><td>24 ticks per sixteenth (96 per beat) <span class="badge unverified">from source</span></td><td>Groove offsets, flams and nudges are tick-accurate.</td></tr>
+  </tbody></table></div>
+  <h2 id="hardware" data-level="core">The hardware</h2>
+  <p data-level="core">The M-VAVE FM-1 is a 27-key (F3–G5) mini keyboard with a colour TFT screen, 8 encoders (MASTER, SELECT, PRESETS, ALGORITHM, KNOB 1–4), 14 buttons, USB-C (audio, MIDI, power), Bluetooth (MIDI and audio) and a TRS MIDI input. Its chip is a JieLi part with a pi32v2 CPU core. LOOM-8 replaces the whole stock firmware; the FM-1's own sounds are gone until you put M-VAVE's firmware back.</p>
+  <h2 id="architecture" data-level="advanced">How LOOM-8 is built</h2>
+  <ul data-level="advanced">
+    <li>LOOM-8 is an app on <b>fm1-base</b>, which sits on <b>felucca-bsp</b>, the board support package from Leo Kuroshita's Felucca project. These give the audio loop, screen, keys, USB and flash.</li>
+    <li>The sequencer (<code>app/seq</code>) runs on ticks; groove, flam and nudge offsets are applied in ticks, and tricks are resolved as each step fires.</li>
+    <li>Engines reuse proven open code: Mutable Instruments Braids (cane, voile), Open303 with Devilfish ranges (acid), NuSaw-style unison (knit), Chordism (tartan), MACHINEDRUM (x models), Sophie / digisophie, 9W9 (909 circuits).</li>
+    <li>Effects share one memory pool, allotted in a fixed order on load, so a project plays the same every time it opens.</li>
+    <li>Flash writes pause audio, which is why autosave waits until playback stops and the sound is silent.</li>
+    <li>Recovery is layered: SAFE MODE after two crashed boots, m-bootloader's menu (hold PLAY), the chip's own update mode (hold REC), and a host-side rescue script.</li>
+  </ul>
+  <h2 id="dsp-notes" data-level="advanced">DSP notes for the curious</h2>
+  <ul data-level="advanced">
+    <li><b>FM (rayon):</b> two operators, optional second pair stacked or layered; "edge" is operator self-feedback (sine → saw); "tine" is a short, velocity-scaled high partial. Index falls with fm decay toward fm hold, and keyscale tames high notes.</li>
+    <li><b>Filters:</b> lp24, ladder, lp12, hp12, bp12 per voice; acid has its own 303 filter; kits have per-key multimode filters plus a bus processor.</li>
+    <li><b>Master chain:</b> mix → EQ → Master FX → compressor → pump → mix DJ filter → drive into a soft clipper → limiter.</li>
+    <li><b>Reverbs:</b> Dattorro-style plates (lush, lush S), PSX models, shimmer and a 9W9-derived plate.</li>
+    <li><b>Groove:</b> table-driven per sixteenth, scaled by amount/99; see <a href="#groove">Groove</a>.</li>
+  </ul>
+  <p class="small muted" data-level="advanced">The labs on this site are small browser models written for teaching. They borrow LOOM-8's documented behaviour, not its DSP code.</p>
+</section>
+
+<!-- ===================================================== VERSIONS -->
+<section class="chapter" id="versions" data-title="Version history">
+  <div class="chapter-head"><div class="kicker">Deeper</div><h1>Version history</h1>
+  <p class="lead">LOOM-8 moved from a first beta in October 2026 to v0.34 in December 2026. Highlights by release tag, in our words; see the <a href="https://github.com/charlesvestal/fm1-loom/releases" target="_blank" rel="noopener">releases page</a> for full notes.</p></div>
+  <div class="timeline" id="versions-timeline"></div>
+</section>
+
+<!-- ===================================================== TROUBLE -->
+<section class="chapter" id="trouble" data-title="Troubleshooting">
+  <div class="chapter-head"><div class="kicker">Deeper</div><h1>Troubleshooting</h1>
+  <p class="lead">Most problems are a setting. For the rare crash, LOOM-8 has several ways back.</p></div>
+  <h2 id="faq">Common surprises</h2>
+  <div class="tablewrap"><table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody>
+    <tr><td>Some steps don't play</td><td>A weave is on, a chance/condition, or cycle step</td><td>Look for "woven" on the line above the knobs; check KNOB 3 on the step.</td></tr>
+    <tr><td>A track is silent</td><td>Muted on Mix (sound) or Arrange (notes); fourth kit</td><td>Check both mute kinds; only 3 kits play.</td></tr>
+    <tr><td>Notes change by themselves</td><td>FOLLOWS CONDUCTOR is on</td><td>Set it to <i>no</i>, or a step's tonality to <i>ignore</i>.</td></tr>
+    <tr><td>An effect is silent</td><td>Effect memory is full</td><td>Turn off a delay or reverb elsewhere.</td></tr>
+    <tr><td>Delay says "max"</td><td>Delay time over 1 second at this tempo</td><td>Shorter note value or faster tempo.</td></tr>
+    <tr><td>Tempo won't change</td><td>CLOCK is <i>receive</i> and a clock is coming in</td><td>Stop the external clock or set CLOCK to internal.</td></tr>
+    <tr><td>Can't see the FM-1 on the computer</td><td>Charge-only cable, browser, or (SD) USB PORT on host</td><td>Data cable, Chrome/Edge, USB PORT standard.</td></tr>
+    <tr><td>FILL never plays</td><td>No scene change is coming</td><td>Cue a scene or use the song; loop the change to hear it.</td></tr>
+  </tbody></table></div>
+  <h2 id="recovery">When it won't start</h2>
+  <ol class="steps">
+    <li><b>CRASH screen:</b> it restarts by itself. If you report it, photograph the numbers.</li>
+    <li><b>SAFE MODE:</b> after two crashed starts. No sound, but USB works: reinstall from the install page, or press PLAY to try a normal start.</li>
+    <li><b>Hold REC at power-on:</b> update mode. With m-bootloader installed, <b>hold PLAY</b> instead for its recovery menu.</li>
+    <li><b>Blank screen, invisible to the installer:</b> the chip's own update mode. M-VAVE's M-FLASHER, or (Mac) the Felucca rescue script, can write the stock firmware back. The script backs up first and asks before writing.</li>
+  </ol>
+  <pre>bash -c "$(curl -fsSL https://raw.githubusercontent.com/hugelton/felucca-bsp/main/tools/fm1_rescue.sh)"</pre>
+  <p class="small muted">That command comes from the LOOM-8 manual and downloads and runs a script from the felucca-bsp repository. Read it first if you can, and run it only for an FM-1 that won't start. If it fails, the manual asks you to copy the Terminal output into an issue on the LOOM-8 repository. FM-1-transporter (an RP2040 board wired to the USB lines) is the last resort.</p>
+</section>
+
+<!-- ===================================================== REFERENCE -->
+<section class="chapter" id="reference" data-title="How do I… & glossary">
+  <div class="chapter-head"><div class="kicker">Reference</div><h1>How do I… and glossary</h1>
+  <p class="lead">Type a few words to filter. White keys count 1–16 from the left, black keys 1–11.</p></div>
+  <h2 id="howto-sec">How do I…</h2>
+  <div class="filterbar"><input id="howto-filter" type="search" placeholder="Filter (e.g. chord, tempo, mute)" aria-label="Filter the how-to list"></div>
+  <div id="howto-table"></div>
+  <h2 id="page-by-page" data-level="core">Page by page: what the four knobs do</h2>
+  <div class="tablewrap" data-level="core"><table><thead><tr><th>Button › page</th><th>KNOB 1</th><th>KNOB 2</th><th>KNOB 3</th><th>KNOB 4</th></tr></thead><tbody>
+    <tr><td>HOME › Arrange</td><td>tempo</td><td>groove type</td><td>groove amount</td><td>track's pattern</td></tr>
+    <tr><td>HOME › Song</td><td>slot</td><td>scene</td><td>bars</td><td>at end</td></tr>
+    <tr><td>SEQ › Steps</td><td>pattern</td><td>length</td><td>scale</td><td>groove</td></tr>
+    <tr><td>SEQ, step held</td><td>velocity</td><td>length</td><td>chance</td><td>pitch</td></tr>
+    <tr><td>SEQ, step held + ARP</td><td>trick 1</td><td>value</td><td>trick 2</td><td>value</td></tr>
+    <tr><td>SEQ › Feel</td><td>quant</td><td>gate</td><td>groove</td><td>shape</td></tr>
+    <tr><td>EDIT › Notes</td><td>mode</td><td>porta</td><td>bend</td><td>octave</td></tr>
+    <tr><td>EDIT › Output</td><td>group</td><td>–</td><td>low cut</td><td>volume</td></tr>
+    <tr><td>ENV › Envelope / Filter env</td><td>attack</td><td>decay</td><td>sustain</td><td>release</td></tr>
+    <tr><td>ENV › Filter</td><td>cutoff</td><td>reso</td><td>env</td><td>keytrack</td></tr>
+    <tr><td>ENV › Mod env 1/2</td><td>attack</td><td>decay</td><td>release</td><td>amount</td></tr>
+    <tr><td>ENV (kit) › Envelope</td><td>attack</td><td>hold</td><td>decay</td><td>delay</td></tr>
+    <tr><td>ENV (kit) › Filter</td><td>cutoff</td><td>reso</td><td>env</td><td>drive</td></tr>
+    <tr><td>ENV (kit) › Kit env</td><td>delay</td><td>attack</td><td>random</td><td>length</td></tr>
+    <tr><td>ENV (kit) › Kit filter</td><td>low cut</td><td>comp</td><td>drive</td><td>hi cut</td></tr>
+    <tr><td>FX › Insert 1/2</td><td>effect 1st</td><td>2nd</td><td>3rd</td><td>mix</td></tr>
+    <tr><td>FX › Sends</td><td>FX I</td><td>FX II</td><td>pan</td><td>level</td></tr>
+    <tr><td>ARP › Weave</td><td>from</td><td>pattern</td><td>keep</td><td>plays</td></tr>
+    <tr><td>GLO › Mix</td><td>FX I</td><td>FX II</td><td>pan</td><td>level</td></tr>
+    <tr><td>GLO › FX I / FX II</td><td>effect 1st</td><td>2nd</td><td>3rd</td><td>return</td></tr>
+    <tr><td>GLO › Master EQ</td><td>low</td><td>mid</td><td>high</td><td>drive</td></tr>
+    <tr><td>GLO › Master filter</td><td>drums</td><td>melodic</td><td>mix</td><td>res</td></tr>
+    <tr><td>GLO › Master out</td><td>drums</td><td>melodic</td><td>comp</td><td>pump</td></tr>
+    <tr><td>GLO › LFO (shared)</td><td>shape</td><td>rate</td><td>amount</td><td>target</td></tr>
+  </tbody></table></div>
+  <h2 id="glossary-sec">Glossary</h2>
+  <div class="filterbar"><input id="glossary-filter" type="search" placeholder="Filter the glossary" aria-label="Filter the glossary"></div>
+  <div id="glossary-table"></div>
+</section>
+
+<!-- ===================================================== SOURCES -->
+<section class="chapter" id="sources" data-title="Sources & credits">
+  <div class="chapter-head"><div class="kicker">Reference</div><h1>Sources and credits</h1>
+  <p class="lead">Everything here was checked against these sources. All drawings and labs are original to this guide; no images from the LOOM-8 manual are copied.</p></div>
+  <h2 id="primary">Primary sources</h2>
+  <ul>
+    <li><a href="https://github.com/charlesvestal/fm1-loom" target="_blank" rel="noopener">charlesvestal/fm1-loom</a>: LOOM-8's source code and <a href="https://github.com/charlesvestal/fm1-loom/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">manual</a> (v0.34).</li>
+    <li><a href="https://charlesvestal.github.io/fm1-loom/" target="_blank" rel="noopener">LOOM-8 site</a>: install, emulator, samples, presets, backup, export.</li>
+    <li><a href="https://github.com/charlesvestal/fm1-loom/releases" target="_blank" rel="noopener">Release notes</a> for the version history.</li>
+    <li><a href="https://www.youtube.com/watch?v=d84QXnfulRE" target="_blank" rel="noopener">The LOOM-8 video</a>.</li>
+    <li><a href="https://github.com/charlesvestal/fm1-base" target="_blank" rel="noopener">fm1-base</a> and <a href="https://github.com/hugelton/felucca-bsp" target="_blank" rel="noopener">felucca-bsp</a> for the hardware layer and the panel geometry this guide's drawing follows.</li>
+  </ul>
+  <h2 id="licenses">Licences</h2>
+  <p>LOOM-8 is free software. Most of its files are under MPL-2.0, while the acid engine and the 909 models carry GPL-3.0, which makes the firmware as a whole GPL-3.0. The manual is MPL-2.0. This guide only summarises and links to it; its own text, drawings and code are released under the MIT licence (see the repository's LICENSE).</p>
+  <h2 id="credits">Credits LOOM-8 itself gives</h2>
+  <p>Charles Vestal (LOOM-8) · Leo Kuroshita / Hügelton Instruments (Felucca, felucca-bsp, the rescue script) · teenage engineering's OP-XY (inspiration; not affiliated) · Émilie Gillet (Braids) · Robin Schmidt (Open303), midilab (jc303 Devilfish ranges), Dave Mollen (RAT) · athousanddetails (9W9) · Matthew Cieplak (ER-99) · Omodaka9375 (MACHINEDRUM) · Matt Estela (Sophie) · PSXVerb · Jon Dattorro (plate) · u/FCTRYBEATS (breaks) · Versilian Studios (CC0 instruments) · Henri David (Optimist Bluetooth) · Julius Vitkauskas (m-bootloader) · kurogedelic (FM-1-transporter) · forks Bloomy (gfcalvi) and HeiaH-Shroom (Lucien Kreiser).</p>
+  <h2 id="caveats">What this guide could not check</h2>
+  <ul>
+    <li>The exact curve of the master filter knob between its documented ends (the lab uses an exponential sketch). <span class="badge unverified">unverified</span></li>
+    <li>How the conductor's degree and harmony modes behave on pentatonic or chromatic scales (the lab extrapolates from the manual's C-major examples). <span class="badge unverified">unverified</span></li>
+    <li>In the tricks lab, which pass a cycle step plays on first (the model plays on passes 1, 1+N…). <span class="badge unverified">unverified</span></li>
+    <li>The sounds in the FM and unison labs are browser models, not LOOM-8's DSP.</li>
+    <li>"Loom FM-1" is a different firmware by another author, not covered here.</li>
+  </ul>
+  <p class="small muted">Found a mistake? Open an issue on this guide's repository. For LOOM-8 bugs, use the LOOM-8 repository.</p>
+</section>
+</main>
+</div>
+<footer class="footer"><p>An unofficial guide to <a href="https://github.com/charlesvestal/fm1-loom">LOOM-8</a> by Charles Vestal, for the M-VAVE FM-1. Not affiliated with M-VAVE, teenage engineering or the LOOM-8 author. Written for LOOM-8 v0.34.</p></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/panel.js"></script>
+<script src="assets/js/guide.js"></script>
+<script src="assets/js/labs.js"></script>
+<script src="assets/js/audio.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
