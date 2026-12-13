@@ -25,6 +25,16 @@
       <p class="emu-rotate small">Turn your phone sideways for bigger knobs and keys.</p>
       <div class="emu-guide" id="emu-guide" aria-live="polite"></div>
       <div class="emu-said"><span class="coach-lbl">The real screen says</span><span id="emu-said" class="small">Press Switch on below to start it.</span></div>
+      <div class="emu-pad" id="emu-pad" role="group" aria-label="Turn a knob">
+        <span class="coach-lbl">Turn</span>
+        <select id="emu-pad-knob" aria-label="Knob to turn">
+          <option value="SELECT">SELECT</option><option value="PRESETS">PRESETS</option><option value="ALGORITHM">ALGORITHM</option>
+          <option value="KNOB1">KNOB 1</option><option value="KNOB2">KNOB 2</option><option value="KNOB3">KNOB 3</option><option value="KNOB4">KNOB 4</option>
+          <option value="MASTER">MASTER (volume)</option></select>
+        <button type="button" class="emu-pad-btn" data-n="-1" aria-label="Turn it left">−</button>
+        <button type="button" class="emu-pad-btn" data-n="1" aria-label="Turn it right">+</button>
+        <span class="small muted emu-pad-tip">hold to keep turning, or drag a knob up and down</span>
+      </div>
       <div class="emu-frame"><iframe id="emu-frame" title="LOOM-8 running in the browser" allow="autoplay; midi"></iframe></div>`;
     document.body.appendChild(dock);
     frame = $("#emu-frame", dock);
@@ -34,6 +44,32 @@
     document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && dock.classList.contains("big") && phone()) setBig(false); });
     sizeLabel();
     window.addEventListener("resize", sizeLabel);
+    initPad();
+  }
+  /* the knob pad: on a touch screen a knob is small and a drag can turn into a scroll, so − and + turn the chosen
+     knob (hold to keep turning). The other hand can hold a button on the FM-1 at the same time, for combos. */
+  function turnKnob(name, n) {
+    const P = parts(), w = frame.contentWindow; if (!P || !P.knobs[name]) return;
+    try { w.eval("turn")(P.knobs[name], n); } catch (e) { return; }
+    const h = P.knobs[name].hit; if (!h) return;
+    h.classList.add("g-turn"); clearTimeout(h._gTurn); h._gTurn = setTimeout(() => h.classList.remove("g-turn"), 400);
+  }
+  function initPad() {
+    const sel = $("#emu-pad-knob", dock);
+    dock.querySelectorAll(".emu-pad-btn").forEach((b) => {
+      const n = +b.dataset.n; let t = null, iv = null;
+      const step = () => turnKnob(sel.value, n);
+      const stop = () => { clearTimeout(t); clearInterval(iv); t = iv = null; b.classList.remove("on"); };
+      b.addEventListener("pointerdown", (e) => {
+        if (e.button > 0) return;
+        e.preventDefault(); stop(); b.classList.add("on");
+        try { b.setPointerCapture(e.pointerId); } catch (x) { /* fine without */ }
+        step(); t = setTimeout(() => { iv = setInterval(step, 70); }, 380);
+      });
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach((ev) => b.addEventListener(ev, stop));
+      b.addEventListener("contextmenu", (e) => e.preventDefault());
+      b.addEventListener("click", (e) => { if (e.detail === 0) step(); });     // Enter or Space: one detent
+    });
   }
   /* on a phone, "bigger" means the whole screen, sideways where the browser allows it */
   const phone = () => window.matchMedia("(max-width: 1099px) and (pointer: coarse), (max-width: 700px)").matches;
@@ -94,8 +130,18 @@
       .hit.g-hl { outline: 3px solid #ff4fa3 !important; outline-offset: 2px; box-shadow: 0 0 0 6px #ff4fa355, 0 0 18px #ff4fa3aa;
         animation: g-hl 1.1s ease-in-out infinite; z-index: 5; }
       @keyframes g-hl { 50% { box-shadow: 0 0 0 10px #ff4fa322, 0 0 26px #ff4fa3; } }
-      @media (prefers-reduced-motion: reduce) { .hit.g-hl { animation: none; } }`;
+      @media (prefers-reduced-motion: reduce) { .hit.g-hl { animation: none; } }
+      .hit { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      .hit.knob::before { content: ""; position: absolute; inset: -30%; border-radius: 50%; }
+      .hit.g-turn { outline: 3px solid #f2b33d !important; outline-offset: 2px; border-radius: 50%; }`;
     d.head.appendChild(st);
+    /* belt and braces for phones: a finger that went down on a control never scrolls the page, even where the
+       browser ignores touch-action inside a frame */
+    let held = 0;
+    d.addEventListener("touchstart", (e) => { if (e.target.closest && e.target.closest(".hit")) held = e.touches.length; }, { passive: true, capture: true });
+    d.addEventListener("touchmove", (e) => { if (held && e.cancelable) e.preventDefault(); }, { passive: false, capture: true });
+    const up = (e) => { if (!e.touches.length) held = 0; };
+    d.addEventListener("touchend", up, true); d.addEventListener("touchcancel", up, true);
     light();
   }
 
@@ -126,6 +172,8 @@
     if (!cur || !cur.step) return;
     const P = parts(); if (!P) return;
     (cur.step.hl || []).forEach((id) => { const h = hitFor(P, id); if (h) h.classList.add("g-hl"); });
+    const enc = (cur.step.hl || []).find((id) => ENC[id]), sel = dock && $("#emu-pad-knob", dock);
+    if (enc && sel) sel.value = ENC[enc];
   }
 
   function readSaid() {

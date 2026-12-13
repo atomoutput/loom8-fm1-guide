@@ -274,7 +274,7 @@
       svg.innerHTML = parts.map((p) => `<rect class="hot" tabindex="0" role="button" data-p="${p.id}" x="${p.r[0]}" y="${p.r[1]}" width="${p.r[2]}" height="${p.r[3]}" rx="2"><title>${esc(p.name)}</title></rect>`).join("");
       svg.querySelectorAll(".hot").forEach((r) => {
         const go = () => pick(r.dataset.p);
-        r.addEventListener("mouseenter", () => { if (LOOM.hoverOk()) go(); }); r.addEventListener("focus", go);
+        r.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && LOOM.hoverOk()) go(); }); r.addEventListener("focus", go);
         r.addEventListener("click", () => { go(); narrowShow(info); });
         r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
       });
@@ -348,7 +348,7 @@
         <div class="combo-what"><b>${esc(c.does)}</b><span class="combo-place">${esc(c.place)}</span><p class="small muted">When: ${esc(c.when)}</p></div></li>`).join("") || `<li class="muted">No combo matches. Try another word.</li>`;
       list.querySelectorAll("li[data-i]").forEach((li) => {
         const go = () => pick(+li.dataset.i, li);
-        li.addEventListener("mouseenter", () => { if (LOOM.hoverOk()) go(); }); li.addEventListener("focus", go);
+        li.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && LOOM.hoverOk()) go(); }); li.addEventListener("focus", go);
         li.addEventListener("click", () => { go(); narrowShow(side.closest(".combo-side") || side); });
       });
     }
