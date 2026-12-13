@@ -150,6 +150,7 @@
     nodes.forEach((n) => { const span = document.createElement("span"); span.innerHTML = LOOM.fmtButtons(esc(n.nodeValue)); n.replaceWith(...span.childNodes); });
   });
   LOOM.initGuide();
+  if (LOOM.initIdm) LOOM.initIdm();
   LOOM.initLabs();
   LOOM.initAudioLabs();
   if (LOOM.initBasics) LOOM.initBasics();

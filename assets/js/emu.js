@@ -249,7 +249,7 @@
     const g = $("#emu-guide", dock);
     const cur = current();
     if (!cur) {
-      g.innerHTML = `<p class="small">Press <b>Switch on</b>, then pick a goal in <a href="#coach-sec">I want to…</a> or follow <a href="#quickstart">First jam</a>: each step lights the control to touch, right here on the real FM-1.
+      g.innerHTML = `<p class="small">Press <b>Switch on</b>, then pick a goal in <a href="#coach-sec">I want to…</a> or follow <a href="#quickstart">First jam</a> or the <a href="#idm-jam">Advanced jam</a>: each step lights the control to touch, right here on the real FM-1.
         <span class="emu-keys">Its keys: white keys <kbd>Q</kbd>–<kbd>I</kbd> and <kbd>A</kbd>–<kbd>K</kbd>, black keys <kbd>1</kbd>–<kbd>-</kbd>, <kbd>Esc</kbd> HOME, <kbd>Space</kbd> PLAY (click the FM-1 first).</span></p>`;
       light();
       return;
@@ -276,7 +276,7 @@
 
   LOOM.emuOpen = open;
   LOOM._emuHit = hitFor;
-  /* one guide per chapter: the coach (#coach-sec) and the First jam tour (#quickstart) */
+  /* one guide per chapter: the coach (#coach-sec), the First jam (#quickstart) and the Advanced jam (#idm-jam) */
   LOOM.emuGuide = function (state, where) {
     where = where || "#coach-sec";
     if (state) {
