@@ -87,8 +87,10 @@
     let b = $("#course-bar");
     let inCourse = false; try { inCourse = sessionStorage.getItem("loom8-in-course") === "1"; } catch (e) { /* ignore */ }
     const l = LESSONS.find((x) => x.id === store.get("loom8-lesson", null));
-    const onPath = location.hash === "#learn" || location.hash === "#home" || !location.hash;
-    if (!inCourse || !l || onPath) { if (b) b.hidden = true; return; }
+    /* show it only on the lesson's own page, so it never talks about a lesson you aren't looking at */
+    const chapterOf = (h) => { const el = h && h.length > 1 ? document.getElementById(h.slice(1)) : null; const c = el && (el.matches("section.chapter") ? el : el.closest("section.chapter")); return c ? c.id : ""; };
+    const here = chapterOf(location.hash), lessonPage = l ? (l.goal ? "coach-sec" : chapterOf(l.href)) : "";
+    if (!inCourse || !l || !here || here !== lessonPage) { if (b) b.hidden = true; return; }
     if (!b) { b = document.createElement("div"); b.id = "course-bar"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Course progress"); document.body.appendChild(b); }
     const i = LESSONS.indexOf(l), next = LESSONS[i + 1];
     b.hidden = false;

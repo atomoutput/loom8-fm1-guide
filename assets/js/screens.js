@@ -261,6 +261,7 @@
       tabs.appendChild(b);
     });
     function show(id) {
+      LOOM.hoverQuiet();
       scr = SCREENS.find((s) => s.id === id) || SCREENS[0];
       tabs.querySelectorAll(".chip").forEach((b) => { const on = b.dataset.id === scr.id; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
       img.src = `assets/screens/${scr.img}.png`;
@@ -273,7 +274,7 @@
       svg.innerHTML = parts.map((p) => `<rect class="hot" tabindex="0" role="button" data-p="${p.id}" x="${p.r[0]}" y="${p.r[1]}" width="${p.r[2]}" height="${p.r[3]}" rx="2"><title>${esc(p.name)}</title></rect>`).join("");
       svg.querySelectorAll(".hot").forEach((r) => {
         const go = () => pick(r.dataset.p);
-        r.addEventListener("mouseenter", go); r.addEventListener("focus", go);
+        r.addEventListener("mouseenter", () => { if (LOOM.hoverOk()) go(); }); r.addEventListener("focus", go);
         r.addEventListener("click", () => { go(); narrowShow(info); });
         r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
       });
@@ -287,7 +288,9 @@
       });
       if (!part) {
         info.innerHTML = `<div class="kicker">${esc(scr.title)}</div><p>Point at any part of the screen, or tap it, to see what it is and which control changes it. <b>Tab</b> moves through the parts with the keyboard.</p>
-          <p class="small muted">${scr.parts.length} parts on this screen.</p>`;
+          <p class="small muted">${scr.parts.length} parts on this screen. Good places to start:</p>
+          <p>${scr.parts.slice(0, 3).map((p) => `<button class="linkish" data-go="${p.id}">${esc(p.name)}</button>`).join(" · ")}</p>`;
+        info.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => pick(b.dataset.go)));
         panel.highlight([]);
         if (LOOM.emuGuide) LOOM.emuGuide(null, "#screens");
         return;
@@ -316,9 +319,19 @@
   function initCombos() {
     const host = $("#combo-finder");
     if (!host) return;
-    const places = [...new Set(COMBOS.map((c) => c.place))];
+    /* six plain groups for the filter; each combo still shows its exact place */
+    const GROUPS = [
+      ["Anywhere", /^(Anywhere|A question|A SEL list)$/],
+      ["Steps", /^(Steps|A step held)$/],
+      ["Recording", /^Recording$/],
+      ["Sounds & effects", /^(Sound pages|A sound page|Sound, effect and mix pages|Throws|Slices)/],
+      ["Song & scenes", /^(Arrange|Song)/],
+      ["Mix", /^Mix/],
+    ];
+    const groupOf = (c) => (GROUPS.find((g) => g[1].test(c.place)) || ["Anywhere"])[0];
+    const count = (g) => COMBOS.filter((c) => groupOf(c) === g).length;
     host.innerHTML = `<div class="combo-tools"><input type="search" class="filter" placeholder="Search: undo, solo, chord, tempo…" aria-label="Search combos">
-        <div class="chips combo-places"><button class="chip on" data-place="">All (${COMBOS.length})</button>${places.map((p) => `<button class="chip" data-place="${esc(p)}">${esc(p)}</button>`).join("")}</div></div>
+        <div class="chips combo-places"><button class="chip on" data-place="">All (${COMBOS.length})</button>${GROUPS.map(([g]) => `<button class="chip" data-place="${esc(g)}">${esc(g)} (${count(g)})</button>`).join("")}</div></div>
       <div class="combo-body"><ol class="combo-list"></ol>
         <div class="combo-side"><div class="combo-panel panel-svg"></div><div class="combo-info card small" aria-live="polite">Point at a combo to light its controls.</div>
           <button class="btn small-btn" data-emu-open>Try it on the live FM-1 ▶</button></div></div>`;
@@ -330,12 +343,12 @@
     const keysHtml = (c) => c.keys.map((k, i) => `${i ? '<span class="combo-then">→</span>' : ""}<span class="combo-k combo-${k[0]}"><small>${esc(i ? VERB[k[0]] : VERB[k[0]].replace(/^./, (m) => m.toUpperCase()))}</small><b>${esc(k[1])}</b></span>`).join("");
     function render() {
       const q = inp.value.trim().toLowerCase();
-      const rows = COMBOS.filter((c) => (!place || c.place === place) && (!q || (c.does + " " + c.when + " " + c.place + " " + c.keys.map((k) => k[1]).join(" ")).toLowerCase().includes(q)));
+      const rows = COMBOS.filter((c) => (!place || groupOf(c) === place) && (!q || (c.does + " " + c.when + " " + c.place + " " + c.keys.map((k) => k[1]).join(" ")).toLowerCase().includes(q)));
       list.innerHTML = rows.map((c) => `<li tabindex="0" data-i="${COMBOS.indexOf(c)}"><div class="combo-keys">${keysHtml(c)}</div>
         <div class="combo-what"><b>${esc(c.does)}</b><span class="combo-place">${esc(c.place)}</span><p class="small muted">When: ${esc(c.when)}</p></div></li>`).join("") || `<li class="muted">No combo matches. Try another word.</li>`;
       list.querySelectorAll("li[data-i]").forEach((li) => {
         const go = () => pick(+li.dataset.i, li);
-        li.addEventListener("mouseenter", go); li.addEventListener("focus", go);
+        li.addEventListener("mouseenter", () => { if (LOOM.hoverOk()) go(); }); li.addEventListener("focus", go);
         li.addEventListener("click", () => { go(); narrowShow(side.closest(".combo-side") || side); });
       });
     }

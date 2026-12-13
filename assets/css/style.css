@@ -212,6 +212,16 @@ input[type=range] { accent-color: var(--accent); width: 160px; }
 .minikb .k.b.on { background: #b98d1e; color: #15110e; }
 .minikb .k.chord { box-shadow: inset 0 -6px 0 var(--accent2); }
 .minikb .k.inscale { outline: 1px dashed #46aaa0aa; outline-offset: -3px; }
+/* piano layout (set by pianoLayout in labs.js) */
+.minikb.piano { display: block; position: relative; height: 118px; max-width: calc(var(--nw, 16) * 42px); overflow: visible; padding: 0; margin: 8px 0 10px; }
+.minikb.piano .k { position: absolute; top: 0; height: 100%; width: auto; border: 1px solid #15110e; border-top: 0; border-radius: 0 0 6px 6px;
+  overflow: hidden; padding-bottom: 6px; font-size: 10px; box-shadow: inset 0 -5px 0 #0000001f; }
+.minikb.piano .k.b { height: 62%; z-index: 2; border-radius: 0 0 4px 4px; background: #2a231d; color: #cdbfa8; font-size: 8.5px;
+  box-shadow: inset 0 -4px 0 #000a, 0 2px 3px #0008; }
+.minikb.piano .k.on { background: var(--accent); color: #15110e; }
+.minikb.piano .k.b.on { background: #b98d1e; color: #15110e; }
+.minikb.piano .k.chord { box-shadow: inset 0 -7px 0 var(--accent2); }
+@media (max-width: 600px) { .minikb.piano { height: 96px; } .minikb.piano .k { font-size: 8.5px; } .minikb.piano .k.b span, .minikb.piano .k.b { font-size: 7px; } }
 .rowlabel { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
 .seqrow { display: grid; grid-template-columns: 80px repeat(16, minmax(0, 1fr)); gap: 3px; align-items: stretch; margin: 3px 0; }
 .seqrow .lbl { font-size: 12px; color: var(--muted); display: flex; align-items: center; }
@@ -424,10 +434,24 @@ button.term:hover, button.term:focus-visible { color: var(--accent2); outline: n
   body.emu-open.emu-big #course-bar { display: none; } }
 @media (max-width: 1099px) {
   #emu-dock { top: auto; left: 0; width: auto; min-width: 0; height: 58vh; border-left: 0; border-top: 1px solid var(--line); box-shadow: 0 -10px 30px #0008; }
-  #emu-dock.big { width: auto; height: 92vh; }
+  #emu-dock.big { width: auto; top: 0; height: 100vh; height: 100dvh; z-index: 70; border-top: 0; }
+  body.emu-big #course-bar { display: none; }
   body.emu-open main { padding-bottom: 60vh; }
   body.emu-open #course-bar { bottom: calc(58vh + 8px); }
   .emu-toggle span { display: none; }
+}
+.emu-rotate { display: none; margin: 0; padding: 6px 12px; color: var(--accent); border-bottom: 1px solid var(--line); }
+@media (max-width: 700px) and (orientation: portrait) { #emu-dock.big .emu-rotate { display: block; } }
+#emu-dock:fullscreen { width: 100%; height: 100%; }
+/* a phone held sideways in full screen: steps on the left, the FM-1 on the right */
+@media (orientation: landscape) and (max-height: 560px) {
+  #emu-dock.big { display: grid; grid-template-columns: minmax(190px, 30%) 1fr; grid-template-rows: auto auto 1fr; }
+  #emu-dock.big .emu-head, #emu-dock.big .emu-said { grid-column: 1; }
+  #emu-dock.big .emu-guide { grid-column: 1; overflow: auto; min-height: 0; font-size: 14px; }
+  #emu-dock.big .emu-head .muted { display: none; }
+  #emu-dock.big .emu-said { grid-row: 2; flex-wrap: wrap; font-size: 13px; }
+  #emu-dock.big .emu-guide { grid-row: 3; }
+  #emu-dock.big .emu-frame { grid-column: 2; grid-row: 1 / span 3; border-left: 1px solid var(--line); }
 }
 .real-shot { margin: .6em 0 0; display: inline-block; }
 .real-shot img { display: block; width: 240px; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #000; }

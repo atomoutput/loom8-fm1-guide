@@ -142,6 +142,7 @@
       k.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onKey(m, k); } });
       host.appendChild(k);
     }
+    if (window.pianoLayout) window.pianoLayout(host);
     return (fn) => host.querySelectorAll(".k").forEach((k) => fn(k, +k.dataset.m));
   }
   const flash = (k) => { k.classList.add("on"); setTimeout(() => k.classList.remove("on"), 250); };

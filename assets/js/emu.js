@@ -22,6 +22,7 @@
           <button class="small-btn" id="emu-close" aria-label="Close the live FM-1" title="Close">×</button>
         </span>
       </div>
+      <p class="emu-rotate small">Turn your phone sideways for bigger knobs and keys.</p>
       <div class="emu-guide" id="emu-guide" aria-live="polite"></div>
       <div class="emu-said"><span class="coach-lbl">The real screen says</span><span id="emu-said" class="small">Press Switch on below to start it.</span></div>
       <div class="emu-frame"><iframe id="emu-frame" title="LOOM-8 running in the browser" allow="autoplay; midi"></iframe></div>`;
@@ -29,7 +30,32 @@
     frame = $("#emu-frame", dock);
     frame.addEventListener("load", onLoad);
     $("#emu-close", dock).addEventListener("click", close);
-    $("#emu-size", dock).addEventListener("click", () => { const on = dock.classList.toggle("big"); document.body.classList.toggle("emu-big", on); });
+    $("#emu-size", dock).addEventListener("click", () => setBig(!dock.classList.contains("big")));
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && dock.classList.contains("big") && phone()) setBig(false); });
+    sizeLabel();
+    window.addEventListener("resize", sizeLabel);
+  }
+  /* on a phone, "bigger" means the whole screen, sideways where the browser allows it */
+  const phone = () => window.matchMedia("(max-width: 1099px) and (pointer: coarse), (max-width: 700px)").matches;
+  function sizeLabel() {
+    const b = $("#emu-size", dock); if (!b) return;
+    const big = dock.classList.contains("big");
+    const lbl = phone() ? (big ? "Leave full screen" : "Fill the screen with the live FM-1") : (big ? "Make the live FM-1 smaller" : "Make the live FM-1 bigger");
+    b.setAttribute("aria-label", lbl); b.title = lbl;
+  }
+  function setBig(on) {
+    dock.classList.toggle("big", on); document.body.classList.toggle("emu-big", on);
+    if (phone()) {
+      try {
+        if (on && dock.requestFullscreen && !document.fullscreenElement) {
+          dock.requestFullscreen().then(() => { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); }).catch(() => {});
+        } else if (!on && document.fullscreenElement) {
+          if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (e) { /* the browser said no: the dock still fills the window */ }
+    }
+    sizeLabel();
   }
 
   function open() {
@@ -44,6 +70,7 @@
   }
   function close() {
     if (!dock) return;
+    if (dock.classList.contains("big")) setBig(false);
     dock.hidden = true;
     document.body.classList.remove("emu-open");
     document.querySelectorAll("[data-emu-toggle]").forEach((b) => b.setAttribute("aria-pressed", "false"));

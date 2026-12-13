@@ -76,6 +76,18 @@
     const q = t === 4 && f === 7 ? "" : t === 3 && f === 7 ? "m" : t === 3 && f === 6 ? "°" : t === 4 && f === 8 ? "+" : "(" + t + "," + f + ")";
     return PC(key + r) + q;
   }
+  /* lay out a row of .k keys like a real piano: black keys sit between and above the white ones */
+  function pianoLayout(host) {
+    const kids = [...host.children].filter((k) => k.classList.contains("k"));
+    const nW = kids.filter((k) => !k.classList.contains("b")).length; if (!nW) return;
+    const w = 100 / nW; let wi = 0;
+    host.classList.add("piano"); host.style.setProperty("--nw", nW);
+    kids.forEach((k) => {
+      if (k.classList.contains("b")) { k.style.left = Math.max(0, wi * w - w * 0.31) + "%"; k.style.width = w * 0.62 + "%"; }
+      else { k.style.left = wi * w + "%"; k.style.width = w + "%"; wi++; }
+    });
+  }
+  window.pianoLayout = pianoLayout;
   function miniKb(host, lo, hi, marks, onClick) {
     host.innerHTML = "";
     for (let m = lo; m <= hi; m++) {
@@ -87,6 +99,7 @@
       if (onClick) { d.style.cursor = "pointer"; d.tabIndex = 0; d.setAttribute("role", "button"); d.setAttribute("aria-pressed", marks.on.has(m)); d.addEventListener("click", () => onClick(m)); d.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(m); } }); }
       host.appendChild(d);
     }
+    pianoLayout(host);
   }
   function initConductor() {
     const host = $("#lab-conductor");

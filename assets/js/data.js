@@ -5,6 +5,15 @@
 
 window.LOOM = window.LOOM || {};
 
+/* hover explanations: after a page change the browser may report the still pointer as a fresh hover, so
+   hovers are ignored for a moment after the page changes (taps and keyboard focus always work) */
+(function () {
+  let quietUntil = 0;
+  LOOM.hoverQuiet = function () { quietUntil = Date.now() + 900; };
+  LOOM.hoverOk = function () { return Date.now() > quietUntil; };
+  window.addEventListener("hashchange", LOOM.hoverQuiet);
+})();
+
 /* ---------- note helpers ---------- */
 LOOM.NOTE_NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
 LOOM.noteName = function (midi) {
