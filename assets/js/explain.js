@@ -256,6 +256,38 @@
   }
 
   /* a message from the firmware: what kind it is, and what changed */
+  /* short messages LOOM-8 flashes over the screen ("STEP RECORD play to add notes"): the title, what it means */
+  const MSGS = {
+    "STEP RECORD": "Step record is on (REC tapped while stopped). Each note or chord you play lands on the next step. Tap REC again to stop.",
+    "RECORDING": "Live recording is on: what you play is written into the pattern as it loops. Press REC to stop.",
+    "RECORD OFF": "Recording stopped. What you played stays in the pattern.",
+    "LOOPING": "The song now loops this scene instead of moving on.",
+    "SOLO": "Only this track plays now. Tap again to end the solo.",
+    "SOLO OFF": "Every track plays again.",
+    "LEARN": "Turn any knob on any page: it becomes this MOD lane's target.",
+    "NUDGE": "The held step moved earlier (minus) or later (plus) inside its slot.",
+    "PLAY FROM BAR": "Playback started from the bar on screen (SEQ held + PLAY).",
+    "OCTAVE": "The keys now play this many octaves up or down.",
+    "ALL NOTES OFF": "Every sound was cut at once (SEL held + PLAY). The song keeps playing.",
+    "WOVEN IN": "This pattern now borrows its rhythm from the pattern named here.",
+    "WEAVE OFF": "This track plays its own rhythm again.",
+    "LOOKING": "Bluetooth is searching for headphones or speakers.",
+    "SAVED": "The project is stored on the FM-1.",
+    "NOT SAVED": "Saving failed; the number says why. Try SAVE again.",
+    "CAN'T": "LOOM-8 refused that action; the rest of the line says why."
+  };
+  const DONE = ["LOCKS CLEARED", "STEP CLEARED", "STEPS CLEARED", "PRESET SAVED", "NEW PROJECT", "COPIED TO", "KIT SAVED",
+    "CLEARED", "COPIED", "PASTED", "ROTATED", "DUPLICATED", "RECORDED", "LOADED", "SCRAMBLED", "RANDOMIZED", "RESET",
+    "INSERTED", "DELETED", "REMOVED", "SHIFTED", "DOUBLED", "LANE ADDED", "NEW SCENE", "FORGOTTEN", "UNDO", "REDO"];
+  const MSG_KEYS = Object.keys(MSGS).sort((a, b) => b.length - a.length);
+  function msgOf(raw) {
+    const t = MSG_KEYS.find((k) => raw === k || raw.indexOf(k + " ") === 0);
+    if (t) return { title: t, rest: raw.slice(t.length).trim(), what: MSGS[t] };
+    const d = DONE.find((k) => raw === k || raw.indexOf(k + " ") === 0);   /* LOOM-8's "done" banners */
+    if (d) return { title: d, rest: raw.slice(d.length).trim(), what: "" };
+    return null;
+  }
+
   function onRaw(raw) {
     raw = String(raw || "").trim(); if (!raw) return null;
     const f = parseFront(raw);
@@ -270,6 +302,7 @@
     if (/ button\. /.test(raw) && /^[A-Z+\-/ ]+ button\./.test(raw)) { state.kind = "card"; return "card"; }
     if (/: /.test(raw)) return "hint";                 /* the two hint lines ("white keys: steps. SELECT: page.") */
     if (/^(Play|Stop|Play, count-in|Scene \d+)$/.test(raw)) return "state";
+    const msg = msgOf(raw);
     /* a knob turned: "LENGTH 45", or several: "cutoff 2.1 kHz, reso 30%" */
     const known = state.knobs.map((k) => knobName(k)), slots = known.map(slotOf);
     const parts = raw.replace(/\.$/, "").split(/, (?=[A-Za-z])/);
@@ -280,6 +313,7 @@
       parts.forEach((p) => { const i = slots.indexOf(slotOf(knobName(p, known))); if (i >= 0) state.knobs[i] = p; });
       return "knob";
     }
+    if (msg) { state.msg = msg; state.kind = "msg"; return "msg"; }
     return "other";
   }
 
@@ -294,7 +328,11 @@
     const where = [info && info.btn, p.n ? `page ${p.n} of ${p.of}` : ""].filter(Boolean).join(" · ");
     let h = `<b>${esc(p.name)}</b>${where ? ` <span class="muted">(${esc(where)})</span>` : ""}: ${esc(info ? info.what : "A page of " + (state.engine || "this track") + "'s settings.")}`;
     const names = state.knobs.map((k) => knobName(k));
-    if (state.last) {
+    if (state.kind === "msg" && state.msg) {
+      const m = state.msg;
+      h = `<b>${esc(m.title)}</b>${m.rest ? " " + esc(m.rest) : ""}: ${esc(m.what || "Done: LOOM-8 confirms what you just did.")}` +
+        (full ? "<br>" + h : ` <span class="muted">· on ${esc(p.name)}</span>`);
+    } else if (state.last) {
       const i = names.map(slotOf).indexOf(slotOf(state.last));
       h = `<b>${i >= 0 ? "KNOB " + (i + 1) + " · " : ""}${esc(state.last)}</b>: ${esc(knobInfo(state.last))}` + (full ? "<br>" + h : ` <span class="muted">· on ${esc(p.name)}</span>`);
     }
