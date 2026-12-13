@@ -82,6 +82,7 @@
     });
   });
   // controls and how-to rows are searchable too
+  (LOOM.COMBOS || []).forEach((c) => idx.push({ id: "combos", title: c.does + " (combo)", sub: "Key combos · " + c.place, text: (c.does + " " + c.when + " " + c.keys.map((k) => k[1]).join(" ")).toLowerCase() }));
   Object.keys(LOOM.CONTROLS).forEach((k) => { const c = LOOM.CONTROLS[k]; idx.push({ id: "panel", title: c.name + " (control)", sub: "Panel map", text: (c.name + " " + c.what + " " + (c.tips || []).join(" ") + " " + (c.pages || []).join(" ")).toLowerCase(), ctl: k }); });
   LOOM.HOWTO.forEach((h) => idx.push({ id: "reference", title: "How do I " + h[0].replace(/^…\s*/, ""), sub: "Quick reference", text: (h[0] + " " + h[1]).toLowerCase(), anchor: "howto-sec", q: h[0] }));
   (LOOM.GOALS || []).forEach((g) => idx.push({ id: "coach-sec", title: "I want to: " + g.title.charAt(0).toLowerCase() + g.title.slice(1), sub: "Step by step", text: (g.title + " " + g.steps.map((s) => s.do + " " + s.why).join(" ")).toLowerCase(), goal: g.id }));
@@ -150,6 +151,7 @@
   if (LOOM.initCoach) LOOM.initCoach();
   if (LOOM.initLearn) LOOM.initLearn();
   if (LOOM.initEmu) LOOM.initEmu();
+  if (LOOM.initScreens) LOOM.initScreens();
   // first-time visitors start at Beginner; the switch remembers any other choice
   let d = "novice"; try { d = localStorage.getItem("loom8-depth") || "novice"; } catch (e) { /* private mode */ }
   setDepth(d);

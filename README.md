@@ -23,7 +23,11 @@ Written for LOOM-8 **v0.34** (12 December 2026).
 - **Plain-words notes** at the top of every chapter for beginners, linked to the matching goals.
 - **Clickable FM-1 panel**: every knob, button and key, with what it does on each page (Notes, Steps, Drums, Arrange, Throws, Mix, Weave).
 - **Guided first-beat tour** that lights up the controls step by step.
-- **28 chapters**: learn-from-scratch course, basics, goal coach, install, panel, quick start, core concepts, steps and tricks, recording, players, conductor, weave,
+- **Screen explainer**: 16 real LOOM-8 screens. Hover or tap any part (a step cell, a trick letter, a knob, a hint line)
+  to see what it is, how to change it and which parts go with it, with the matching controls lit on the panel and the Live FM-1.
+- **Combo finder**: 58 key combos from the firmware's own help, searchable and filtered by page, each with when to use it
+  and the keys lit on the Live FM-1.
+- **30 chapters**: learn-from-scratch course, basics, goal coach, install, panel, screen explainer, key combos, quick start, core concepts, steps and tricks, recording, players, conductor, weave,
   all 14 engines, drum kits, envelopes/filters/LFOs, effects, arrange and song, throws, MOD lanes, mixing and the master
   chain, MIDI/Bluetooth/USB audio, saving and files, recipes, internals, version history, troubleshooting, reference.
 - **Interactive labs**: trick simulator, groove and swing player, conductor (follow modes), weave, MOD lane drawer,
@@ -57,7 +61,8 @@ assets/js/basics.js   "from zero" sound labs (waves, keys, scales, rhythm, filte
 assets/js/coach.js    "I want to…" goal coach and the screen map
 assets/js/learn.js    the learn-from-scratch course, the course bar and tap-to-explain words
 assets/js/emu.js      the Live FM-1 dock (lights controls in the real emulator)
-assets/screens/       real LOOM-8 screens, one per coach step
+assets/js/screens.js  the screen explainer and the combo finder
+assets/screens/       real LOOM-8 screens (coach steps, tour steps, x-*: the explainer)
 emu/, words/          LOOM-8 0.34's browser emulator, unchanged (GPL-3.0-only; see emu/SOURCE.md)
 assets/js/app.js      routing, search, depth selector
 ```

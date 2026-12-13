@@ -423,3 +423,42 @@ button.term:hover, button.term:focus-visible { color: var(--accent2); outline: n
 .real-shot { margin: .6em 0 0; display: inline-block; }
 .real-shot img { display: block; width: 240px; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #000; }
 .real-shot figcaption { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+
+/* ---------- Read any screen ---------- */
+.scr-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.scr-body { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.scr-lead { margin: 0 0 8px; min-height: 2.6em; }
+.scr-frame { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; background: #000; border-radius: 10px; border: 8px solid #0b0908; box-shadow: 0 0 0 1px var(--line); }
+.scr-frame img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.scr-map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scr-map .hot { fill: transparent; stroke: transparent; stroke-width: 1.2; cursor: pointer; transition: fill .12s, stroke .12s; }
+.scr-map .hot:hover, .scr-map .hot:focus { fill: #e6b43222; stroke: #e6b432aa; outline: none; }
+.scr-map .hot.on { fill: #e6b43233; stroke: var(--accent); stroke-width: 1.6; }
+.scr-map .hot.rel { stroke: #8fd6cd; stroke-dasharray: 3 2; fill: #46aaa01c; }
+.scr-all .scr-map .hot { stroke: #e6b43266; stroke-dasharray: 2 2; }
+.scr-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.scr-info { min-height: 190px; }
+.scr-info h3 { margin: 4px 0 6px; }
+.scr-panel { margin-top: 12px; }
+.linkish { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; }
+@media (max-width: 860px) { .scr-body { grid-template-columns: 1fr; } }
+
+/* ---------- Key combos ---------- */
+.combo-tools { display: grid; gap: 10px; margin-bottom: 12px; }
+.combo-tools .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.combo-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); gap: 18px; align-items: start; }
+.combo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 640px; overflow: auto; }
+.combo-list li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.combo-list li.on, .combo-list li:hover { border-color: var(--accent); }
+.combo-keys { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.combo-k { display: inline-flex; flex-direction: column; align-items: center; padding: 3px 8px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--line); line-height: 1.2; }
+.combo-k small { font-size: .7em; color: var(--faint); text-transform: lowercase; }
+.combo-k b { font-family: var(--mono); font-size: .82em; color: #8fd6cd; }
+.combo-hold { border-color: #e6b43288; }
+.combo-hold b { color: var(--accent); }
+.combo-then { color: var(--faint); }
+.combo-what b { display: block; }
+.combo-what p { margin: 2px 0 0; }
+.combo-place { display: inline-block; font-size: .72em; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 0 8px; margin-top: 2px; }
+.combo-side { position: sticky; top: 70px; display: grid; gap: 10px; }
+@media (max-width: 860px) { .combo-body { grid-template-columns: 1fr; } .combo-side { position: static; order: -1; } .combo-list li { grid-template-columns: 1fr; } .combo-list { max-height: none; } }

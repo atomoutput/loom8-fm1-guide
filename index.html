@@ -37,6 +37,8 @@
   <a href="#coach-sec"><span class="dot" style="background:var(--novice)"></span>I want to… (step by step)</a>
   <a href="#install"><span class="dot" style="background:var(--t1)"></span>Install &amp; try it</a>
   <a href="#panel"><span class="dot" style="background:var(--t1)"></span>Panel map</a>
+  <a href="#screens"><span class="dot" style="background:var(--t1)"></span>Read any screen</a>
+  <a href="#combos"><span class="dot" style="background:var(--t1)"></span>Key combos</a>
   <a href="#quickstart"><span class="dot" style="background:var(--t1)"></span>First jam (guided)</a>
   <a href="#concepts"><span class="dot" style="background:var(--t1)"></span>How LOOM-8 thinks</a>
   <h4>Making patterns</h4>
@@ -272,7 +274,7 @@
 <!-- ===================================================== PANEL -->
 <section class="chapter" id="panel" data-title="Panel map">
   <div class="chapter-head"><div class="kicker">Start</div><h1>The panel, control by control</h1>
-  <p class="lead">Click any knob, button or key. The right side explains it; the little screen shows roughly what LOOM-8 shows. Change what the keys mean with the chips under the drawing.</p></div>
+  <p class="lead">Click any knob, button or key. The right side explains it; the little screen is a simple drawing (the real screens are in <a href="#screens">Read any screen</a>). Change what the keys mean with the chips under the drawing.</p></div>
   <div class="plain" data-level="novice"><b>In plain words</b><p>The round controls are <b>encoders</b>: they turn forever, with no start or end, so the screen shows the value. The buttons open pages, and the keys change job depending on the page. When unsure, hold any button for a second for LOOM-8's own help.</p><p><a class="goal-link" href="#coach-sec" data-goal="stuck">I'm lost: what does this button do?</a></p></div>
   <div class="filterbar"><input id="panel-find" type="search" placeholder="Find a control by what it does (e.g. tempo, undo, mute)" aria-label="Find a control"></div>
   <div class="panel-layout">
@@ -294,6 +296,7 @@
     <div class="card"><h3>PRESETS = next thing</h3><p>Steps to the next preset, drum key, effect, pattern or scene, whatever the page shows.</p></div>
   </div>
   <h2 id="screen">Reading the screen</h2>
+  <p>A quick drawing is below. For the real screens, every part explained when you point at it, see <a href="#screens">Read any screen</a>; for every hold-and-press, see <a href="#combos">Key combos</a>.</p>
   <div class="lab"><div class="lab-head"><h3>What the screen tells you</h3><span class="lab-tag">click it</span></div><div id="screen-anatomy"></div></div>
   <ol class="steps" data-level="core">
     <li><b>Header:</b> the page, the scene playing ("S3"), tempo and battery. A red dot while recording; "unsaved" when there are changes.</li>
@@ -305,6 +308,21 @@
   <p data-level="core">The screen has three themes (SETTINGS › SCREEN › THEME): <b>b/w</b> (a new FM-1's default), <b>tape deck</b> (warm brown, the look this guide borrows) and <b>blueprint</b>. Each track keeps its own color in every theme.</p>
   <h2 id="lights" data-level="advanced">The lights</h2>
   <p data-level="advanced">PLAY is green while playing and red while recording. REC lights while recording or armed. SAVE lights when there's something to save. On Steps, steps with notes glow and the playing step is bright; on Arrange, used scenes glow and the playing one is bright; on Arrange and Mix a track's black key lights while it plays.</p>
+</section>
+
+<!-- ===================================================== SCREENS & COMBOS -->
+<section class="chapter" id="screens" data-title="Read any screen">
+  <div class="chapter-head"><div class="kicker">Start</div><h1>Read any screen</h1>
+  <p class="lead">Sixteen real LOOM-8 screens, from Steps to a help card. Point at any part, or tap it on a phone: you see what it means, which control changes it (lit on the drawing and on the <button class="btn small-btn" data-emu-open>🎹 Live FM-1</button>), and the parts it goes with, outlined with dashes.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>Every page has the same frame: a header at the top, the page in the middle, then the tag line (where you are), the four knob values and two hint lines. Learn the frame once and every page reads the same way. The hint lines change while you hold a button or a step, so they also tell you what a combo will do.</p></div>
+  <div class="lab"><div class="lab-head"><h3>Screen explainer</h3><span class="lab-tag">point or tap</span></div><div id="scr-explorer"></div></div>
+</section>
+
+<section class="chapter" id="combos" data-title="Key combos">
+  <div class="chapter-head"><div class="kicker">Start</div><h1>Key combos: what, where and when</h1>
+  <p class="lead">Every hold-and-press on LOOM-8 0.34, taken from its own help cards, hint lines and manual. Each says where it works, what it does and when you'd want it. Point at one to light its controls.</p></div>
+  <div class="plain" data-level="novice"><b>How to read a combo</b><p>"Hold HOME → press REC" means: press HOME and keep it down, then press REC, then let go of both. The first control changes what the next one does, like Shift on a computer keyboard. The same combo can do different things on different pages, which is why each one names its place.</p></div>
+  <div class="lab"><div class="lab-head"><h3>Combo finder</h3><span class="lab-tag">search or filter</span></div><div id="combo-finder"></div></div>
 </section>
 
 <!-- ===================================================== QUICK START -->
@@ -1069,6 +1087,7 @@
 <script src="assets/js/coach.js"></script>
 <script src="assets/js/learn.js"></script>
 <script src="assets/js/emu.js"></script>
+<script src="assets/js/screens.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

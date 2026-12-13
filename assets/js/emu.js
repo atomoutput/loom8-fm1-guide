@@ -4,7 +4,7 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const NAMES = { k1: "KNOB 1", k2: "KNOB 2", k3: "KNOB 3", k4: "KNOB 4", select: "SELECT", algorithm: "ALGORITHM", presets: "PRESETS", master: "MASTER" };
+  const NAMES = { k1: "KNOB 1", k2: "KNOB 2", k3: "KNOB 3", k4: "KNOB 4", select: "SELECT", algorithm: "ALGORITHM", presets: "PRESETS", master: "MASTER", octdown: "OCT−", octup: "OCT+" };
   const ENC = { k1: "KNOB1", k2: "KNOB2", k3: "KNOB3", k4: "KNOB4", select: "SELECT", algorithm: "ALGORITHM", presets: "PRESETS", master: "MASTER" };
   let dock, frame, guides = {}, loaded = false, saidTimer = null, lastSaid = "";
 
@@ -82,7 +82,7 @@
     if (m) { const k = P.keys[P.WHITE_K[+m[1] - 1]]; return k && k.hit; }
     m = /^b(\d+)$/.exec(id);
     if (m) { const k = P.keys[P.BLACK_K[+m[1] - 1]]; return k && k.hit; }
-    const b = P.buttons[id.toUpperCase()];
+    const b = P.buttons[{ octdown: "OCT-", octup: "OCT+" }[id] || id.toUpperCase()];
     return b && b.hit;
   }
   function current() {
@@ -118,6 +118,12 @@
       return;
     }
     const { goal, step, n } = cur, total = goal.steps.length;
+    if (cur.noNav) {
+      g.innerHTML = `<div class="emu-step"><span class="kicker">${esc(goal.title)}</span><p>${esc(step.do)}</p>
+        ${(step.hl || []).length ? `<p class="small muted">Lit on the FM-1 below: ${esc(step.hl.map(label).join(", "))}</p>` : ""}</div>`;
+      light();
+      return;
+    }
     const touch = (step.hl || []).map(label);
     g.innerHTML = `<div class="emu-step"><span class="kicker">${esc(goal.title)} · step ${n + 1} of ${total}</span>
       <p>${esc(step.do)}</p>
