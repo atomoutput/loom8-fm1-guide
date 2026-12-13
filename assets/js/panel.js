@@ -172,7 +172,8 @@
       }
     };
     api.setContext(ctx);
-    api.setScreen({ header: "LOOM-8", right: "S1 120", lines: ["eight threads", "of sound"], tag: "T1 kit › P1 › S1", knobs: ["", "", "", ""], help: "click any control" });
+    // start dark: a drawn page would look like something LOOM-8 shows, and it isn't
+    api.setScreen(Panel.BLANK);
     return api;
   }
 
@@ -195,5 +196,11 @@
     select: { header: "EDIT Notes", lines: ["page 2 of 5", "• • ○ ○ ○"], tag: "T3 knit › P1 › S1", knobs: ["mode", "porta", "bend", "octave"], help: "" }
   };
   Panel.SCREENS = SCREENS;
+  Panel.BLANK = { header: "", right: "", lines: [], tag: "", knobs: ["", "", "", ""], help: "" };
+  /* the real LOOM-8 screen each control opens, where one was captured (assets/screens/x-*.png) */
+  Panel.REAL = { seq: "x-steps", play: "x-steps", edit: "x-engine", presets: "x-engine", fx: "x-fx", glo: "x-mix",
+    home: "x-arrange", sel: "x-list", rec: "x-rec" };
+  Panel.REAL_KEYS = { notes: "x-engine", steps: "x-steps", drums: "x-drum", arrange: "x-arrange", throws: "x-throws", mix: "x-mix" };
+  Panel.shot = (name) => (name ? { img: "assets/screens/" + name + ".png" } : Panel.BLANK);
   LOOM.Panel = Panel;
 })();

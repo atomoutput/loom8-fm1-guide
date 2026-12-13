@@ -14,7 +14,10 @@
     return e;
   };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const BTN = (s) => s.replace(/\b(SEQ|EDIT|ENV|FX|LFO|ARP|GLO|HOME|SAVE|SEL|REC|PLAY|OCT−|OCT\+|OCT-|SELECT|ALGORITHM|PRESETS|KNOB [1-4]|MASTER)(?![A-Za-z0-9])/g, '<span class="btn-name">$1</span>');
+  // "FX I", "FX II" and "Master FX" name the send effects and a GLO page, not the FX button, so they stay plain text
+  const BTN = (s) => s.replace(/\b(SEQ|EDIT|ENV|FX|LFO|ARP|GLO|HOME|SAVE|SEL|REC|PLAY|OCT−|OCT\+|OCT-|SELECT|ALGORITHM|PRESETS|KNOB [1-4]|MASTER)(?![A-Za-z0-9])/g,
+    (m, name, at, str) => (name === "FX" && (/^ I{1,2}(?![A-Za-z])/.test(str.slice(at + 2)) || /Master $/i.test(str.slice(Math.max(0, at - 7), at))))
+      ? m : '<span class="btn-name">' + name + "</span>");
   LOOM.fmtButtons = BTN;
 
   /* ---------------- panel explorer ---------------- */
@@ -31,14 +34,14 @@
         const ki = LOOM.keyInfo(ctx, m[1], +m[2]);
         html = `<h3>${esc(ki.title)}</h3><div class="where">${esc(LOOM.KEY_CONTEXTS[ctx].label)}</div><p>${esc(ki.body)}</p>
           <p class="small muted">${esc(LOOM.KEY_CONTEXTS[ctx].desc)}</p>`;
-        panel.setScreen({ header: LOOM.KEY_CONTEXTS[ctx].label, lines: [LOOM.keyLabel(ctx, m[1], +m[2]) || ki.title.split("·")[1].trim()], tag: ki.title.split("·")[0], knobs: ["", "", "", ""], help: "" });
+        panel.setScreen(LOOM.Panel.shot(LOOM.Panel.REAL_KEYS[ctx]));
       } else {
         const c = LOOM.CONTROLS[id];
         if (!c) return;
         html = `<h3>${esc(c.name)}</h3><div class="where">${esc(c.where)} · ${c.kind}</div><p>${BTN(esc(c.what))}</p>`;
         if (c.pages) html += `<h4>Pages (turn SELECT)</h4><div class="pagechips">${c.pages.map((p, i) => `<span class="chip">${i + 1}. ${esc(p)}</span>`).join("")}</div>`;
         if (c.tips && c.tips.length) html += `<h4>Good to know</h4><ul>${c.tips.map((t) => `<li>${BTN(esc(t))}</li>`).join("")}</ul>`;
-        panel.setScreen(LOOM.Panel.SCREENS[id] || { header: c.name, lines: [c.kind], tag: c.where, knobs: ["", "", "", ""], help: "" });
+        panel.setScreen(LOOM.Panel.shot(LOOM.Panel.REAL[id]));
       }
       info.innerHTML = html;
     };
@@ -131,7 +134,7 @@
         <ol>${st.items.map((it, n) => `<li data-n="${n}" class="${n === i ? "cur" : ""}">${BTN(esc(it.t))}</li>`).join("")}</ol>
         <div class="tour-controls"><button class="btn" id="tour-prev">◀ Back</button><button class="btn primary" id="tour-next">Next ▶</button>
         <button class="btn small-btn" data-emu-open>Do it on the live FM-1 ▶</button></div>
-        <p class="small muted">The drawn screen shows the real LOOM-8 0.34 screen after this step.</p>`;
+        <p class="small muted">The little screen shows the real LOOM-8 0.34 screen after this step.</p>`;
       card.querySelectorAll("li").forEach((li) => li.addEventListener("click", () => { i = +li.dataset.n; render(); }));
       $("#tour-prev").disabled = s === 0 && i === 0;
       $("#tour-prev").onclick = () => { if (i > 0) i--; else if (s > 0) { s--; i = TOUR[s].items.length - 1; } render(); };

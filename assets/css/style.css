@@ -133,6 +133,8 @@ tbody tr:hover { background: #ffffff06; }
 .filterbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
 .filterbar input, .filterbar select { background: var(--panel); color: var(--ink); border: 1px solid var(--line);
   border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 14px; }
+/* a search box is wide enough for its own hint (it was cut off at the default width) */
+.filterbar input[type=search] { flex: 1 1 auto; width: 100%; max-width: 440px; }
 .chip { background: var(--panel); border: 1px solid var(--line); color: var(--muted); border-radius: 99px; padding: 5px 12px;
   font: inherit; font-size: 13.5px; cursor: pointer; }
 .chip.on { color: #15110e; background: var(--accent); border-color: var(--accent); }
@@ -563,3 +565,8 @@ nav.side a.on { font-weight: 600; }
 /* touch: holding a key or the play button never opens a callout or selects text; the hold button keeps its touch */
 .minikb .k, #be-play { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 #be-play { touch-action: none; }
+/* the chapter title takes focus on every page change so screen readers announce it; that is no reason to draw a ring round it */
+section.chapter h1[tabindex="-1"]:focus { outline: none; }
+figure.real-screen { margin: 12px 0 16px; }
+figure.real-screen img { display: block; width: 100%; max-width: 420px; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+figure.real-screen img { image-rendering: pixelated; }

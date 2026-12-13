@@ -54,7 +54,7 @@
         { id: "c5", r: cell(5), name: "An empty step", what: "Nothing on it. The number is the step: white keys 1 to 16 are these 16 cells, left to right, top row then bottom row.", how: "Tap white key 5 to put the remembered note here; tap again to clear it.", hl: ["w5"], rel: ["writes"] },
       ].concat(common({ track: true, btn: "SEQ", unsaved: true, knobs: STEP_KNOBS, enc: "SELECT page: a second page (Feel) has quantize, gate, groove and shape. WHITE steps: the white keys write and clear steps.", encHl: ["select"], foot: "SEQ hold to choose notes: while SEQ is held, the keys play the track and set what a tap writes.", footHl: ["seq"] })) },
 
-    { id: "drum", img: "x-drum", title: "Steps (a drum track)", ctx: "steps", lead: "On a kit, the black keys choose which drum sound the white keys write. Here the snare is chosen.",
+    { id: "drum", img: "x-drum", title: "Steps (a drum track)", ctx: "drums", lead: "On a kit, the black keys choose which drum sound the white keys write. Here the snare is chosen.",
       parts: [
         { id: "writes", r: [2, 24, 90, 16], name: "Sound shown", what: "kit snare: the white keys write and show the snare. Only that sound's name shows in the cells.", how: "Press a black key to choose another sound (black 1 kick, 2 snare, 3 closed hat…).", hl: ["b1", "b2", "b3"], rel: ["c5"] },
         { id: "c5", r: cell(5), name: "Step with the shown sound", what: "Step 5 has the snare (sna). The ticks under the name are every sound on the step; the bright one is the snare.", how: "Tap white key 5 to add or remove the snare here.", hl: ["w5"], rel: ["c1", "writes"] },
@@ -337,7 +337,11 @@
           <button class="btn small-btn" data-emu-open>Try it on the live FM-1 ▶</button></div></div>`;
     const list = $(".combo-list", host), inp = $("input", host), side = $(".combo-info", host);
     const panel = LOOM.Panel($(".combo-panel", host), { interactive: false });
-    panel.setScreen({ header: "COMBOS", right: "", lines: ["hold the first,", "then the next"], tag: "", knobs: ["", "", "", ""], help: "" });
+    panel.setScreen(LOOM.Panel.BLANK);
+    // the real screen where the combo is used (none for "Anywhere": it works on every page)
+    const shotOf = (c) => /question/.test(c.place) ? "x-ask" : /SEL list/.test(c.place) ? "x-list" : /step held/.test(c.place) ? "x-held"
+      : /Throws/.test(c.place) ? "x-throws" : /Mix/.test(c.place) ? "x-mix" : /^Song/.test(c.place) ? "x-song" : /Arrange/.test(c.place) ? "x-arrange"
+      : /count-in/.test(c.does) ? "x-rec" : /Steps|Recording/.test(c.place) ? "x-steps" : /[Ss]ound|effect/.test(c.place) ? "x-engine" : "";
     let place = "";
     const VERB = { hold: "Hold", press: "press", turn: "turn", tap: "tap", play: "play", wait: "wait", or: "or" };
     const keysHtml = (c) => c.keys.map((k, i) => `${i ? '<span class="combo-then">→</span>' : ""}<span class="combo-k combo-${k[0]}"><small>${esc(i ? VERB[k[0]] : VERB[k[0]].replace(/^./, (m) => m.toUpperCase()))}</small><b>${esc(k[1])}</b></span>`).join("");
@@ -357,6 +361,7 @@
       list.querySelectorAll("li").forEach((x) => x.classList.toggle("on", x === li));
       panel.setContext(/Arrange|Song/.test(c.place) ? "arrange" : /Mix/.test(c.place) ? "mix" : /Throws/.test(c.place) ? "throws" : /step|Steps/.test(c.place) ? "steps" : "notes");
       panel.highlight(c.hl);
+      panel.setScreen(LOOM.Panel.shot(shotOf(c)));
       side.innerHTML = `<b>${esc(c.does)}</b><br>Where: ${esc(c.place)}.<br>Lit: ${c.hl.map((h) => `<span class="key-name">${esc(NAME(h))}</span>`).join(" ")}`;
       if (LOOM.emuGuide) LOOM.emuGuide({ goal: { title: "Combo", steps: [c] }, step: { do: c.keys.map((k) => VERB[k[0]] + " " + k[1]).join(", then ") + ": " + c.does + ".", hl: c.hl }, n: 0, noNav: true }, "#combos");
     }

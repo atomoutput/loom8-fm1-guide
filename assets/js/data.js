@@ -126,8 +126,8 @@ LOOM.CONTROLS = {
 /* What the 27 keys do in each context. Function receives (type, n) with n = 1-based white/black number. */
 LOOM.KEY_CONTEXTS = {
   notes: { label: "Note names", desc: "The keybed spans F3 to G5 at the default octave. OCT−/OCT+ shift it." },
-  steps: { label: "Steps (SEQ)", desc: "White keys are the 16 steps of the bar on screen. On a kit, black keys pick the drum sound." },
-  drums: { label: "Kit keys", desc: "On a kit track the black keys are the eleven drum keys (in every factory kit's layout)." },
+  steps: { label: "Steps (SEQ)", desc: "White keys are the 16 steps of the bar on screen. On a synth track, hold SEQ and play the keys to choose the note the steps write." },
+  drums: { label: "Kit keys", desc: "On a kit track the black keys are the eleven drum keys (in every factory kit's layout); on Steps the white keys are the steps they go on." },
   arrange: { label: "Arrange (HOME)", desc: "White keys are scenes (OCT+ for 17–32). Black keys mute notes in the playing scene: T1–T8, COND, THROW, MOD." },
   throws: { label: "Throws", desc: "Lower octave throws on the drums, upper octave on the melodic tracks. Hold to play, let go to return." },
   mix: { label: "Mix (GLO)", desc: "Black keys: tap to mute a track's sound, hold to solo, SEL+tap for wet only. 9 and 10 select FX I / FX II." },
@@ -146,7 +146,7 @@ LOOM.keyLabel = function (ctx, type, n) {
   const k = type === "w" ? LOOM.WHITE_K[n - 1] : LOOM.BLACK_K[n - 1];
   switch (ctx) {
     case "notes": return LOOM.noteName(LOOM.KEY_BASE_MIDI + k).replace("♯", "#");
-    case "steps": return type === "w" ? String(n) : (n <= 11 ? LOOM.DRUM_KEYS[n - 1].split(" ")[0] : "");
+    case "steps": return type === "w" ? String(n) : "";   /* drum names belong to a kit: see "drums" */
     case "drums": return type === "b" ? LOOM.DRUM_KEYS[n - 1].replace("closed ", "").replace(" blip", "") : String(n);
     case "arrange": return type === "w" ? "S" + n : (n <= 8 ? "T" + n : ["COND", "THRW", "MOD"][n - 9]);
     case "throws": {
@@ -168,8 +168,8 @@ LOOM.keyInfo = function (ctx, type, n) {
   switch (ctx) {
     case "notes": body = "Plays " + note + " at the default octave (OCT shifts it)."; break;
     case "steps": body = type === "w" ? "Step " + n + " of the bar on screen. Tap to write the remembered notes (or clear), hold to see velocity, length, chance and pitch." :
-      "On a kit track: chooses the " + LOOM.DRUM_KEYS[n - 1] + " key so taps write it. Hold a step and press it to add or remove that sound."; break;
-    case "drums": body = type === "b" ? "Drum key " + n + ": " + LOOM.DRUM_KEYS[n - 1] + " in the factory kit layout." : "On a kit's EDIT pages the white keys put the shown drum on the bar's steps."; break;
+      "On a synth track's Steps page it has no step job: hold SEQ and play it to choose the note the steps write. On a kit it picks a drum sound (choose Kit keys above)."; break;
+    case "drums": body = type === "b" ? "Drum key " + n + ": " + LOOM.DRUM_KEYS[n - 1] + " in the factory kit layout." : "Step " + n + ": on a kit's Steps page (and its EDIT pages) a tap puts the chosen drum on that step."; break;
     case "arrange": body = type === "w" ? "Scene " + n + " (or " + (n + 16) + " after OCT+). Press to cue it for the next bar; press again to switch now; hold a second to clear." :
       (n <= 8 ? "Mutes T" + n + "'s notes in this scene. Hold a kit's key and press white 1–11 to mute single drums." : "Mutes " + ["the conductor", "the throws", "the MOD track"][n - 9] + " in this scene."); break;
     case "throws": {
