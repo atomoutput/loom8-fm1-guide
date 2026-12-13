@@ -6,7 +6,7 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const NAMES = { k1: "KNOB 1", k2: "KNOB 2", k3: "KNOB 3", k4: "KNOB 4", select: "SELECT", algorithm: "ALGORITHM", presets: "PRESETS", master: "MASTER", octdown: "OCT−", octup: "OCT+" };
   const ENC = { k1: "KNOB1", k2: "KNOB2", k3: "KNOB3", k4: "KNOB4", select: "SELECT", algorithm: "ALGORITHM", presets: "PRESETS", master: "MASTER" };
-  let dock, frame, guides = {}, loaded = false, saidTimer = null, lastSaid = "";
+  let dock, frame, guides = {}, loaded = false, saidTimer = null, lastSaid = "", hooked = false;
 
   function build() {
     if (dock) return;
@@ -24,7 +24,11 @@
       </div>
       <p class="emu-rotate small">Turn your phone sideways for bigger knobs and keys.</p>
       <div class="emu-guide" id="emu-guide" aria-live="polite"></div>
-      <div class="emu-said"><span class="coach-lbl">The real screen says</span><span id="emu-said" class="small">Press Switch on below to start it.</span></div>
+      <div class="emu-now" id="emu-now">
+        <div class="emu-said"><span class="coach-lbl"><span class="lbl-long">The real screen says</span><span class="lbl-short">Screen</span></span><span id="emu-said" class="small">Press Switch on below to start it.</span></div>
+        <div class="emu-ex" id="emu-ex"></div>
+        <button type="button" class="small-btn emu-ex-more" id="emu-ex-more" aria-expanded="false" aria-controls="emu-ex">More</button>
+      </div>
       <div class="emu-pad" id="emu-pad" role="group" aria-label="Turn a knob">
         <span class="coach-lbl">Turn</span>
         <select id="emu-pad-knob" aria-label="Knob to turn">
@@ -45,6 +49,59 @@
     sizeLabel();
     window.addEventListener("resize", sizeLabel);
     initPad();
+    const more = $("#emu-ex-more", dock);
+    more.addEventListener("click", () => {
+      const open = !$("#emu-now", dock).classList.contains("open");
+      $("#emu-now", dock).classList.toggle("open", open);
+      more.setAttribute("aria-expanded", String(open)); more.textContent = open ? "Less" : "More";
+      renderEx();
+    });
+    renderEx();
+  }
+  /* the explainer under the real screen's words: the page, the knob just turned, and (More) every knob */
+  function renderEx() {
+    const X = LOOM.liveExplain, el = dock && $("#emu-ex", dock); if (!X || !el) return;
+    el.innerHTML = X.html($("#emu-now", dock).classList.contains("open"));
+  }
+  function showSaid(t) {
+    if (!t || t === lastSaid) return; lastSaid = t;
+    const el = $("#emu-said", dock); if (!el) return;
+    el.textContent = t; el.title = t;
+  }
+  /* every message LOOM-8 gives its screen reader, as the firmware wrote it: the explainer reads it, and the line
+     shows it in words (the hint lines are already on the screen, so they're left out: they made the line jump) */
+  function onRaw(raw) {
+    const X = LOOM.liveExplain, kind = X ? X.onRaw(raw) : "other";
+    if (kind === "hint") return;
+    let t = raw;
+    try { const w = frame.contentWindow, sp = w.eval("spoken"), wd = w.eval("words"); if (typeof sp === "function") t = sp(raw, wd || []); } catch (e) { /* the raw text then */ }
+    showSaid(t);
+    if (kind !== "state" && kind !== "other") renderEx();
+  }
+  function hookSaid() {
+    const w = frame.contentWindow;
+    try {
+      w.__guideSaid = onRaw;
+      return w.eval(`(function () {
+        if (typeof onSaid !== "function") return false;
+        if (onSaid.__guide) return true;
+        var o = onSaid, h = function (b) {
+          try {
+            for (var i = 0; i < b.length; i++) {
+              if (b[i] !== 0xf0) continue;
+              var e = b.indexOf(0xf7, i); if (e < 0) break;
+              var f = b.subarray(i + 1, e); i = e;
+              if (f[0] === 0x7d && f[1] === 0x53 && f[2] === 0x52 && f[3] === 16) {
+                var s = ""; for (var j = 5; j < f.length; j++) if (f[j] < 128) s += String.fromCharCode(f[j]);
+                if (window.__guideSaid) window.__guideSaid(s);
+              }
+            }
+          } catch (x) { /* the guide's: never in the way */ }
+          return o(b);
+        };
+        h.__guide = true; onSaid = h; return true;
+      })()`);
+    } catch (e) { return false; }
   }
   /* the knob pad: on a touch screen a knob is small and a drag can turn into a scroll, so − and + turn the chosen
      knob (hold to keep turning). The other hand can hold a button on the FM-1 at the same time, for combos. */
@@ -102,7 +159,7 @@
     document.querySelectorAll("[data-emu-toggle]").forEach((b) => b.setAttribute("aria-pressed", "true"));
     try { sessionStorage.setItem("loom8-emu", "1"); } catch (e) { /* private window */ }
     renderGuide();
-    if (!saidTimer) saidTimer = setInterval(readSaid, 500);
+    if (!saidTimer && !hooked) saidTimer = setInterval(readSaid, 500);
   }
   function close() {
     if (!dock) return;
@@ -142,6 +199,8 @@
     d.addEventListener("touchmove", (e) => { if (held && e.cancelable) e.preventDefault(); }, { passive: false, capture: true });
     const up = (e) => { if (!e.touches.length) held = 0; };
     d.addEventListener("touchend", up, true); d.addEventListener("touchcancel", up, true);
+    hooked = !!hookSaid();
+    if (hooked && saidTimer) { clearInterval(saidTimer); saidTimer = null; }
     light();
   }
 
@@ -181,7 +240,7 @@
     const s = d.getElementById("said"), live = d.getElementById("status");
     let t = s && s.textContent.trim();
     if (!t && live) t = live.textContent.trim();
-    if (t && t !== lastSaid) { lastSaid = t; const el = $("#emu-said", dock); if (el) el.textContent = t; }
+    if (t) showSaid(t);
   }
 
   const label = (id) => NAMES[id] || (/^w\d+$/.test(id) ? "white key " + id.slice(1) : /^b\d+$/.test(id) ? "black key " + id.slice(1) : id.toUpperCase());

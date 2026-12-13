@@ -425,8 +425,24 @@ button.term:hover, button.term:focus-visible { color: var(--accent2); outline: n
 .emu-step p { font-size: 1.02rem; }
 .emu-step-btns { display: flex; gap: 8px; margin-bottom: 6px; }
 .small-btn.primary { background: var(--accent); color: #15110e; border-color: var(--accent); }
-.emu-said { display: flex; gap: 8px; align-items: baseline; padding: 6px 12px; border-bottom: 1px solid var(--line); min-height: 2.2em; }
+/* the real screen's words and the explainer: a fixed height, so the FM-1 below never moves as the text changes */
+.emu-now { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; align-items: center; padding: 6px 12px 7px; border-bottom: 1px solid var(--line); }
+.emu-said { grid-column: 1; display: flex; gap: 8px; align-items: baseline; min-width: 0; height: 1.5em; overflow: hidden; }
 .emu-said .coach-lbl { flex: none; }
+#emu-said { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.emu-ex { grid-column: 1; font-size: 14px; line-height: 1.4; height: 2.8em; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.emu-ex b { color: var(--accent2); font-weight: 600; }
+.emu-ex .muted { color: var(--muted); }
+.emu-ex-more { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.emu-now.open .emu-said { height: auto; }
+.emu-now.open #emu-said { white-space: normal; }
+.emu-now.open .emu-ex { display: block; height: auto; max-height: 38vh; overflow: auto; -webkit-line-clamp: unset; }
+.emu-ex-knobs { margin: 6px 0 4px; padding-left: 18px; }
+.emu-ex-knobs li { margin: 2px 0; }
+.emu-ex-link { display: inline-block; margin-top: 2px; }
+.emu-said .lbl-short { display: none; }
+@media (max-width: 560px) { .emu-said .lbl-long { display: none; } .emu-said .lbl-short { display: inline; } .emu-now { padding: 5px 10px 6px; } }
 .emu-frame { flex: 1; min-height: 0; }
 .emu-frame iframe { width: 100%; height: 100%; border: 0; background: var(--bg); }
 @media (min-width: 1100px) { body.emu-open .wrap { margin-right: max(min(46vw, 760px), 400px); } body.emu-open.emu-big .wrap { margin-right: 0; }
@@ -456,10 +472,13 @@ button.term:hover, button.term:focus-visible { color: var(--accent2); outline: n
   #emu-dock.big .emu-pad { grid-column: 1; grid-row: 3; padding: 6px 8px; gap: 6px; }
   #emu-dock.big .emu-pad select { max-width: 100%; }
   #emu-dock.big .emu-pad-tip { display: none; }
-  #emu-dock.big .emu-head, #emu-dock.big .emu-said { grid-column: 1; }
+  #emu-dock.big .emu-head, #emu-dock.big .emu-now { grid-column: 1; }
   #emu-dock.big .emu-guide { grid-column: 1; overflow: auto; min-height: 0; font-size: 14px; }
   #emu-dock.big .emu-head .muted { display: none; }
-  #emu-dock.big .emu-said { grid-row: 2; flex-wrap: wrap; font-size: 13px; }
+  #emu-dock.big .emu-now { grid-row: 2; padding: 5px 8px; }
+  #emu-dock.big .emu-said { font-size: 13px; }
+  #emu-dock.big .emu-said .coach-lbl { display: none; }
+  #emu-dock.big .emu-ex { font-size: 13px; height: 4.2em; -webkit-line-clamp: 3; }
   #emu-dock.big .emu-guide { grid-row: 4; }
   #emu-dock.big .emu-frame { grid-column: 2; grid-row: 1 / span 4; border-left: 1px solid var(--line); }
 }
