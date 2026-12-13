@@ -53,7 +53,17 @@
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
     return { g, W: cv.width, H: cv.height, s: dpr };
   }
-  function label(k, txt) { k.g.fillStyle = "#9a8c78"; k.g.font = `${11 * k.s}px system-ui, sans-serif`; k.g.fillText(txt, 8 * k.s, 15 * k.s); }
+  function label(k, txt) {
+    const g = k.g, s = k.s, room = g.canvas.width - 16 * s;
+    g.fillStyle = "#9a8c78"; let px = 11;
+    g.font = `${px * s}px system-ui, sans-serif`;
+    while (px > 9 && g.measureText(txt).width > room) { px -= 0.5; g.font = `${px * s}px system-ui, sans-serif`; }
+    if (g.measureText(txt).width <= room) { g.fillText(txt, 8 * s, 15 * s); return; }
+    // still too long: break onto two lines at a space
+    const w = txt.split(" "); let a = "";
+    while (w.length && g.measureText((a ? a + " " : "") + w[0]).width <= room) a = (a ? a + " " : "") + w.shift();
+    g.fillText(a, 8 * s, 14 * s); g.fillText(w.join(" "), 8 * s, (15 + px + 2) * s);
+  }
   const WAVES = {
     sine: (p) => Math.sin(2 * Math.PI * p),
     triangle: (p) => 1 - 4 * Math.abs(((p + 0.25) % 1) - 0.5),

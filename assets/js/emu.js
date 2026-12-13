@@ -29,7 +29,7 @@
     frame = $("#emu-frame", dock);
     frame.addEventListener("load", onLoad);
     $("#emu-close", dock).addEventListener("click", close);
-    $("#emu-size", dock).addEventListener("click", () => dock.classList.toggle("big"));
+    $("#emu-size", dock).addEventListener("click", () => { const on = dock.classList.toggle("big"); document.body.classList.toggle("emu-big", on); });
   }
 
   function open() {
@@ -55,8 +55,11 @@
 
   function onLoad() {
     const d = doc(); if (!d || !d.head) return;
+    d.documentElement.dataset.theme = "dark";
     const st = d.createElement("style");
     st.textContent = `
+      html, body { background: #15110e !important; }
+      .device { min-width: 0 !important; }
       .lm-top, main > header, .help, p.turn, details.speak { display: none !important; }
       body { margin: 0 !important; padding: 6px 8px !important; }
       main { margin: 0 auto !important; padding: 0 !important; max-width: none !important; }
@@ -113,7 +116,7 @@
     const cur = current();
     if (!cur) {
       g.innerHTML = `<p class="small">Press <b>Switch on</b>, then pick a goal in <a href="#coach-sec">I want to…</a> or follow <a href="#quickstart">First jam</a>: each step lights the control to touch, right here on the real FM-1.
-        Its keys: white keys <kbd>Q</kbd>–<kbd>I</kbd> and <kbd>A</kbd>–<kbd>K</kbd>, black keys <kbd>1</kbd>–<kbd>-</kbd>, <kbd>Esc</kbd> HOME, <kbd>Space</kbd> PLAY (click the FM-1 first).</p>`;
+        <span class="emu-keys">Its keys: white keys <kbd>Q</kbd>–<kbd>I</kbd> and <kbd>A</kbd>–<kbd>K</kbd>, black keys <kbd>1</kbd>–<kbd>-</kbd>, <kbd>Esc</kbd> HOME, <kbd>Space</kbd> PLAY (click the FM-1 first).</span></p>`;
       light();
       return;
     }

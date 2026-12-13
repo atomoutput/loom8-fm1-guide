@@ -163,8 +163,13 @@
           const b = document.createElement("button");
           b.type = "button"; b.className = "term"; b.dataset.t = t[2]; b.dataset.d = t[1]; b.textContent = m[1];
           b.setAttribute("aria-label", m[1] + ": what does it mean?");
-          frag.appendChild(b);
           txt = txt.slice(m.index + m[0].length);
+          const pm = /^[,.;:!?)\]]+/.exec(txt);
+          if (pm) {
+            const nw = document.createElement("span"); nw.className = "term-nw";
+            nw.appendChild(b); nw.appendChild(document.createTextNode(pm[0]));
+            frag.appendChild(nw); txt = txt.slice(pm[0].length);
+          } else frag.appendChild(b);
         }
         if (frag) { frag.appendChild(document.createTextNode(txt)); node.parentNode.replaceChild(frag, node); }
       });

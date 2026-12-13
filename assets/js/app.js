@@ -27,8 +27,8 @@
     const t = (k) => { const c = chapters[k]; return esc(c.dataset.title || c.querySelector("h1").textContent); };
     nav.innerHTML = (i > 0 ? `<a href="#${ids[i - 1]}">◀ ${t(i - 1)}</a>` : "<span></span>") + (i < ids.length - 1 ? `<a href="#${ids[i + 1]}">${t(i + 1)} ▶</a>` : "<span></span>");
     $("nav.side").classList.remove("open"); $(".menu-btn").setAttribute("aria-expanded", "false");
-    if (anchor) { const a = document.getElementById(anchor); if (a) { a.scrollIntoView({ block: "start" }); flash(a); return; } }
-    window.scrollTo(0, 0);
+    if (anchor) { const a = document.getElementById(anchor); if (a) { a.scrollIntoView({ block: "start", behavior: "instant" }); flash(a); return; } }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     const h1 = ch.querySelector("h1"); if (h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
     void inited;
   }
