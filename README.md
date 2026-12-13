@@ -10,9 +10,14 @@ Written for LOOM-8 **v0.34** (12 December 2026).
 
 ## What's inside
 
+- **Sound and music from zero**: for someone who has never made music. What sound, pitch, notes, scales, chords,
+  beats and bars are, and what oscillators, filters, envelopes, LFOs and effects do, each with something to hear and play.
+- **"I want to…" coach**: 17 goals (make a beat, record, add reverb, save…) walked through step by step. The controls
+  to touch light up on a drawn FM-1, the little screen shows roughly what you should see, and each step says why.
+- **Plain-words notes** at the top of every chapter for beginners, linked to the matching goals.
 - **Clickable FM-1 panel**: every knob, button and key, with what it does on each page (Notes, Steps, Drums, Arrange, Throws, Mix, Weave).
 - **Guided first-beat tour** that lights up the controls step by step.
-- **25 chapters**: install, panel, quick start, core concepts, steps and tricks, recording, players, conductor, weave,
+- **27 chapters**: basics, goal coach, install, panel, quick start, core concepts, steps and tricks, recording, players, conductor, weave,
   all 14 engines, drum kits, envelopes/filters/LFOs, effects, arrange and song, throws, MOD lanes, mixing and the master
   chain, MIDI/Bluetooth/USB audio, saving and files, recipes, internals, version history, troubleshooting, reference.
 - **Interactive labs**: trick simulator, groove and swing player, conductor (follow modes), weave, MOD lane drawer,
@@ -42,6 +47,8 @@ assets/js/panel.js    the SVG FM-1 panel
 assets/js/guide.js    tables, engine browser, panel explorer, tour
 assets/js/labs.js     interactive labs
 assets/js/audio.js    Web Audio labs
+assets/js/basics.js   "from zero" sound labs (waves, keys, scales, rhythm, filter, envelope, LFO)
+assets/js/coach.js    "I want to…" goal coach and the screen map
 assets/js/app.js      routing, search, depth selector
 ```
 

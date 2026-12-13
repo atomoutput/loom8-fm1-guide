@@ -31,6 +31,8 @@
 <nav class="side" aria-label="Chapters">
   <h4>Start</h4>
   <a href="#home"><span class="dot" style="background:var(--t1)"></span>Welcome</a>
+  <a href="#basics"><span class="dot" style="background:var(--novice)"></span>Sound &amp; music from zero</a>
+  <a href="#coach-sec"><span class="dot" style="background:var(--novice)"></span>I want to… (step by step)</a>
   <a href="#install"><span class="dot" style="background:var(--t1)"></span>Install &amp; try it</a>
   <a href="#panel"><span class="dot" style="background:var(--t1)"></span>Panel map</a>
   <a href="#quickstart"><span class="dot" style="background:var(--t1)"></span>First jam (guided)</a>
@@ -85,8 +87,8 @@
 
   <h2 id="paths">Where to start</h2>
   <div class="path">
-    <div class="card novice"><span class="badge novice">Beginner</span><h3>Never used a groovebox?</h3>
-      <ul><li><a href="#install">Install LOOM-8 (or try it in the browser)</a></li><li><a href="#panel">Learn the panel by clicking it</a></li><li><a href="#quickstart">Follow the guided first jam</a></li><li><a href="#concepts">How tracks, patterns and scenes fit</a></li></ul></div>
+    <div class="card novice"><span class="badge novice">Beginner</span><h3>Never made music before?</h3>
+      <ul><li><a href="#basics">Sound and music from zero (with sound)</a></li><li><a href="#coach-sec">"I want to…": step-by-step goals</a></li><li><a href="#install">Install LOOM-8 (or try it in the browser)</a></li><li><a href="#panel">Learn the panel by clicking it</a></li><li><a href="#quickstart">Follow the guided first jam</a></li><li><a href="#concepts">How tracks, patterns and scenes fit</a></li></ul></div>
     <div class="card core"><span class="badge core">Core</span><h3>Ready to make tracks</h3>
       <ul><li><a href="#steps">Tricks, chance and locks</a></li><li><a href="#conductor">Chord progressions with the conductor</a></li><li><a href="#engines">Pick and shape sounds</a></li><li><a href="#arrange">Scenes, fills and the song</a></li></ul></div>
     <div class="card advanced"><span class="badge advanced">Everything</span><h3>Going deep</h3>
@@ -108,10 +110,105 @@
   <p class="small muted">Keyboard tips: press <span class="key-name">/</span> to search. Every chapter has Back/Next links at the bottom.</p>
 </section>
 
+<!-- ===================================================== BASICS -->
+<section class="chapter" id="basics" data-title="Sound and music from zero">
+  <div class="chapter-head"><div class="kicker">Start · no experience needed</div><h1>Sound and music from zero</h1>
+  <p class="lead">Never made music or touched a synthesizer? Start here. Each idea comes with something to play with, and you can hear every one of them. About 15 minutes, and everything after this will make sense.</p></div>
+  <div class="callout tip"><b>Turn your volume down a bit first.</b> The play buttons make sound in your browser. On a phone, switch off silent mode.</div>
+
+  <h2 id="what-sound">1. What sound is</h2>
+  <p>Everything you hear is air shaking very fast. A guitar string, a speaker or your voice pushes the air back and forth, and your ear picks up the shaking. Three things describe a sound:</p>
+  <div class="cards">
+    <div class="card"><h3>Pitch</h3><p>How high or low. It depends on how many times per second the air shakes: the <b>frequency</b>, counted in hertz (Hz). 100 Hz is a low hum, 1000 Hz a high beep.</p></div>
+    <div class="card"><h3>Loudness</h3><p>How far the air moves each time: the <b>amplitude</b>. Bigger movement, louder sound.</p></div>
+    <div class="card"><h3>Tone colour</h3><p>Why a piano and a trumpet playing the same note sound different. It comes from the <b>shape</b> of the wave, which decides its <b>harmonics</b>.</p></div>
+  </div>
+  <div class="lab"><div class="lab-head"><h3>Play with a sound wave</h3><span class="lab-tag">sound · try it</span></div><div id="b-wave"></div></div>
+  <p class="small muted">Try this: press Play, then drag pitch slowly up. Switch between sine and saw at the same pitch: same note, different colour.</p>
+
+  <h2 id="notes">2. Notes, keys and octaves</h2>
+  <p>Music doesn't use every possible pitch, just a set of fixed steps called <b>notes</b>. They have letter names: C D E F G A B, plus the "in-between" notes on the black keys (C♯, D♯ and so on; ♯ is "sharp", one step up). After B the names start again at C, but higher.</p>
+  <div class="cards">
+    <div class="card"><h3>Semitone</h3><p>The smallest step: from one key to the very next one, white or black.</p></div>
+    <div class="card"><h3>Octave</h3><p>12 semitones. The same note name, twice the frequency. It sounds like "the same note, higher".</p></div>
+    <div class="card"><h3>The number</h3><p>C4, A3, G5: the number says which octave. Middle C is C4. The FM-1 runs from F3 to G5.</p></div>
+  </div>
+  <div class="lab"><div class="lab-head"><h3>The FM-1's 27 keys</h3><span class="lab-tag">sound · try it</span></div><div id="b-keys"></div></div>
+
+  <h2 id="scales">3. Scales, keys and chords</h2>
+  <p>Some notes sound good together, some clash. A <b>scale</b> is a chosen set of notes that sound good together; the <b>key</b> is its home note. Songs mostly stay inside one scale, which is why they sound "right". A <b>chord</b> is three or more notes of the scale played together; songs move through a few chords, called a <b>chord progression</b>.</p>
+  <div class="lab"><div class="lab-head"><h3>Scales and chords</h3><span class="lab-tag">sound · try it</span></div><div id="b-scale"></div></div>
+  <p class="small muted">LOOM-8 can do this thinking for you: its <a href="#conductor">conductor</a> holds the key and the chords, and the other tracks follow along.</p>
+
+  <h2 id="rhythm">4. Beats, bars, tempo and steps</h2>
+  <p>Rhythm is about <i>when</i> sounds happen. Almost all dance, pop and hip-hop counts in fours.</p>
+  <div class="cards">
+    <div class="card"><h3>Beat</h3><p>The steady pulse you nod to.</p></div>
+    <div class="card"><h3>Tempo (BPM)</h3><p>How fast the beats go: beats per minute.</p></div>
+    <div class="card"><h3>Bar</h3><p>A group of four beats. Music is built from bars: 4, 8, 16 of them.</p></div>
+    <div class="card"><h3>Step</h3><p>A bar cut into 16 equal slots. Each can hold a sound or stay empty.</p></div>
+    <div class="card"><h3>Pattern</h3><p>A row of steps that repeats: a beat, a bass line, a melody.</p></div>
+    <div class="card"><h3>Sequencer</h3><p>The machine that plays your patterns over and over, perfectly in time. LOOM-8 is mostly an eight-track sequencer.</p></div>
+  </div>
+  <div class="lab"><div class="lab-head"><h3>Your first drum machine</h3><span class="lab-tag">sound · try it</span></div><div id="b-rhythm"></div></div>
+  <div class="cards">
+    <div class="card"><h3>The drums, by name</h3><p><b>Kick</b>: the low thump. <b>Snare</b> and <b>clap</b>: the crack on beats 2 and 4. <b>Hi-hats</b>: the ticking (closed = short, open = long). <b>Toms</b>, <b>conga</b>, <b>shaker</b>: extra colour.</p></div>
+    <div class="card"><h3>Swing</h3><p>Pushing every second step slightly late makes a beat feel loose and human. LOOM-8 calls it <a href="#groove">groove</a>.</p></div>
+  </div>
+
+  <h2 id="synth">5. What a synthesizer does</h2>
+  <p>A synthesizer builds sound from scratch with a few simple parts. Almost every synth, including LOOM-8's nine engines, follows this path:</p>
+  <div class="basics-flow" role="img" aria-label="Oscillator, then filter, then amplifier with envelope, then effects">
+    <div class="bf"><b>Oscillator</b><small>makes the wave</small></div><span class="arr">→</span>
+    <div class="bf"><b>Filter</b><small>shapes the tone</small></div><span class="arr">→</span>
+    <div class="bf"><b>Amp + envelope</b><small>shapes loudness over time</small></div><span class="arr">→</span>
+    <div class="bf"><b>Effects</b><small>adds space and colour</small></div>
+  </div>
+  <p>Knobs that move by themselves are <b>modulation</b>: an LFO or an envelope turning a knob for you.</p>
+  <h3 id="filter-basics">The filter</h3>
+  <div class="lab"><div class="lab-head"><h3>Filter: bright to dark</h3><span class="lab-tag">sound · try it</span></div><div id="b-filter"></div></div>
+  <h3 id="env-basics">The envelope</h3>
+  <div class="lab"><div class="lab-head"><h3>Envelope: how a note starts and ends</h3><span class="lab-tag">sound · try it</span></div><div id="b-env"></div></div>
+  <h3 id="lfo-basics">The LFO</h3>
+  <div class="lab"><div class="lab-head"><h3>LFO: a hand that turns a knob for you</h3><span class="lab-tag">sound · try it</span></div><div id="b-lfo"></div></div>
+  <div class="cards">
+    <div class="card"><h3>Voices</h3><p>How many notes can sound at once. One voice (<b>mono</b>) is a bass or lead; many (<b>poly</b>) play chords. LOOM-8 has 16 shared across tracks.</p></div>
+    <div class="card"><h3>Velocity</h3><p>How hard a note is played, 1–127. Usually louder and brighter when higher. Steps store it too.</p></div>
+    <div class="card"><h3>Preset</h3><p>A saved set of knob positions: a ready-made sound. Start from a preset, then change it.</p></div>
+    <div class="card"><h3>Engine</h3><p>The kind of sound-maker on a track: subtractive (knit), FM (rayon), wavetable (jacquard), samples (slice), drums (kit)… See <a href="#engines">the engines</a>.</p></div>
+  </div>
+
+  <h2 id="fx-words">6. What effects do</h2>
+  <div class="cards">
+    <div class="card"><h3>Reverb</h3><p>The sound of a room or hall: notes ring on and blend. Makes things feel far away.</p></div>
+    <div class="card"><h3>Delay (echo)</h3><p>Repeats of the sound, in time with the beat. The dub and techno classic.</p></div>
+    <div class="card"><h3>Drive / distortion</h3><p>Pushes the sound until it breaks up: warmer, grittier, louder-feeling.</p></div>
+    <div class="card"><h3>Chorus</h3><p>Copies that drift slightly out of tune: wide, shimmering, a bit dreamy.</p></div>
+    <div class="card"><h3>Compressor</h3><p>Turns loud parts down so everything sits evenly and punches.</p></div>
+    <div class="card"><h3>Sidechain "pump"</h3><p>Ducks everything on each kick, so the music breathes. LOOM-8 has it on the <a href="#mix">master</a>.</p></div>
+  </div>
+
+  <h2 id="mix-words">7. Mixing in one minute</h2>
+  <p>A <b>mixer</b> sets each track's <b>level</b> (volume) and <b>pan</b> (left or right). <b>Mute</b> silences a track, <b>solo</b> plays it alone. <b>Send</b> means routing a bit of a track to a shared effect, so all tracks can sit in the same reverb. The <b>master</b> is the final mix that comes out of the headphone jack.</p>
+
+  <h2 id="next-basics">You're ready</h2>
+  <p>That's the whole vocabulary. Now try it on the FM-1, one goal at a time:</p>
+  <p><a class="goal-link" href="#coach-sec" data-goal="beat">Make a drum beat</a><a class="goal-link" href="#coach-sec" data-goal="sound">Pick a sound</a><a class="goal-link" href="#coach-sec" data-goal="bass">Add a bass line</a><a class="goal-link" href="#coach-sec">All goals</a></p>
+</section>
+
+<!-- ===================================================== COACH -->
+<section class="chapter" id="coach-sec" data-title="I want to… (step-by-step)">
+  <div class="chapter-head"><div class="kicker">Start</div><h1>I want to…</h1>
+  <p class="lead">Pick what you want to do. Each goal goes one step at a time: the controls to touch light up on the drawn FM-1, and the little screen shows roughly what you should see on yours. Each step says why it works.</p></div>
+  <div class="lab"><div class="lab-head"><h3>Goal coach</h3><span class="lab-tag">step by step</span></div><div id="coach"></div></div>
+  <div class="plain"><b>If something doesn't match</b><p>Check the tag line on your screen: most surprises come from being on another track or page. Hold any button for a second to see LOOM-8's own help. Still lost? The <a href="#trouble">troubleshooting</a> table covers the usual surprises.</p></div>
+</section>
+
 <!-- ===================================================== INSTALL -->
 <section class="chapter" id="install" data-title="Install & try it">
   <div class="chapter-head"><div class="kicker">Start</div><h1>Install LOOM-8, or try it first</h1>
   <p class="lead">You install LOOM-8 from a web page, with the FM-1 on a USB cable. You can also play it in the browser with no FM-1 at all.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>Firmware is the software inside the FM-1. Installing LOOM-8 replaces M-VAVE's own software with this groovebox; you can put the original back later. No FM-1 yet? The emulator runs LOOM-8 in your browser.</p></div>
 
   <h2 id="try">Try it without an FM-1</h2>
   <p>The LOOM-8 site has an <a href="https://charlesvestal.github.io/fm1-loom/emu/" target="_blank" rel="noopener">emulator</a> that runs the real firmware in your browser. It is the safest way to follow this guide before you flash anything. Projects you make there can be saved as a backup and exported to WAV on the export page.</p>
@@ -152,6 +249,7 @@
 <section class="chapter" id="panel" data-title="Panel map">
   <div class="chapter-head"><div class="kicker">Start</div><h1>The panel, control by control</h1>
   <p class="lead">Click any knob, button or key. The right side explains it; the little screen shows roughly what LOOM-8 shows. Change what the keys mean with the chips under the drawing.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>The round controls are <b>encoders</b>: they turn forever, with no start or end, so the screen shows the value. The buttons open pages, and the keys change job depending on the page. When unsure, hold any button for a second for LOOM-8's own help.</p><p><a class="goal-link" href="#coach-sec" data-goal="stuck">I'm lost: what does this button do?</a></p></div>
   <div class="filterbar"><input id="panel-find" type="search" placeholder="Find a control by what it does (e.g. tempo, undo, mute)" aria-label="Find a control"></div>
   <div class="panel-layout">
     <div><div id="panel-explorer" class="panel-svg"></div>
@@ -171,7 +269,8 @@
     <div class="card"><h3>ALGORITHM = track</h3><p>Turn it on any page to choose T1–T8, then COND, THROW, WEAVE and MOD. In a list it changes the row's value.</p></div>
     <div class="card"><h3>PRESETS = next thing</h3><p>Steps to the next preset, drum key, effect, pattern or scene, whatever the page shows.</p></div>
   </div>
-  <h2 id="screen" data-level="core">Reading the screen</h2>
+  <h2 id="screen">Reading the screen</h2>
+  <div class="lab"><div class="lab-head"><h3>What the screen tells you</h3><span class="lab-tag">click it</span></div><div id="screen-anatomy"></div></div>
   <ol class="steps" data-level="core">
     <li><b>Header:</b> the page, the scene playing ("S3"), tempo and battery. A red dot while recording; "unsaved" when there are changes.</li>
     <li><b>Middle:</b> the page itself (steps grid, envelope curve, mixer…).</li>
@@ -188,6 +287,7 @@
 <section class="chapter" id="quickstart" data-title="First jam (guided)">
   <div class="chapter-head"><div class="kicker">Start</div><h1>Your first jam, one press at a time</h1>
   <p class="lead">Eight short steps take you from an empty project to a song with chords, throws and two scenes. The drawing lights the control to use next. Do it on your FM-1 or in the emulator.</p></div>
+  <div class="plain" data-level="novice"><b>Before you start</b><p>New to beats, bars and steps? Spend five minutes on <a href="#rhythm">beats, bars and steps</a> first; the tour will make much more sense.</p><p><a class="goal-link" href="#coach-sec" data-goal="beat">Make a drum beat</a><a class="goal-link" href="#coach-sec" data-goal="sound">Hear a sound and pick one I like</a></p></div>
   <div class="tour">
     <div><div class="tour-steps" id="tour-steps" aria-label="Tour steps"></div><div id="tour-panel" class="panel-svg"></div></div>
     <div class="tour-card card" id="tour-card" aria-live="polite"></div>
@@ -199,6 +299,7 @@
 <section class="chapter" id="concepts" data-title="How LOOM-8 thinks">
   <div class="chapter-head"><div class="kicker">Start</div><h1>How LOOM-8 thinks</h1>
   <p class="lead">One picture explains most of LOOM-8: a project holds a song, the song is a chain of scenes, a scene picks one pattern per track, and a pattern is a row of steps.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>Think of a band of eight players (tracks). Each has up to eight riffs written down (patterns). A scene is one moment of the song: who plays which riff. The song is the order of scenes. Steps are the 16 boxes of one bar.</p><p><a class="goal-link" href="#coach-sec" data-goal="scene">Make a second part and switch between them</a></p></div>
   <div class="lab"><div class="lab-head"><h3>From project to step</h3><span class="lab-tag">diagram</span></div><div id="lab-hier"></div></div>
 
   <h2 id="words">The words, in one line each</h2>
@@ -251,6 +352,7 @@
 <section class="chapter" id="steps" data-title="Steps, tricks & locks">
   <div class="chapter-head"><div class="kicker">Making patterns</div><h1>Steps, tricks and locks</h1>
   <p class="lead">Press <b>SEQ</b> and the 16 white keys become the 16 steps of a bar. Everything else in this chapter is what you can hide inside a step.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>A step is one of 16 slots in a bar; filling a step means "play here". Tricks, chance and locks are ways to make a step do something special as it plays, so the pattern doesn't sound like a loop. New to this? See <a href="#rhythm">beats and steps</a>.</p><p><a class="goal-link" href="#coach-sec" data-goal="beat">Make a drum beat</a><a class="goal-link" href="#coach-sec" data-goal="tricks">Make a step roll or change each time</a></p></div>
 
   <h2 id="write">Writing steps</h2>
   <div class="grid2">
@@ -336,6 +438,7 @@
 <section class="chapter" id="record" data-title="Recording">
   <div class="chapter-head"><div class="kicker">Making patterns</div><h1>Recording</h1>
   <p class="lead">Play it in live, step it in, or record knob moves as locks. There's one level of undo: hold HOME, press REC.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>Recording turns what you play into steps, so the sequencer can repeat it. You can record live along with the beat, one step at a time while stopped, or record knob turns.</p><p><a class="goal-link" href="#coach-sec" data-goal="record">Record what I play, live</a></p></div>
   <div class="cards">
     <div class="card"><h3>Live from the top</h3><p>Hold <b>REC</b>, press <b>PLAY</b>. Every track starts at step 1 (after a count-in if set). Chords land together on one step.</p></div>
     <div class="card"><h3>Overdub while playing</h3><p>Tap <b>REC</b> to toggle recording, or hold it to record only while held (punch-in).</p></div>
@@ -363,6 +466,7 @@
 <section class="chapter" id="players" data-title="Players">
   <div class="chapter-head"><div class="kicker">Making patterns</div><h1>Players: arp, strum, hold, random</h1>
   <p class="lead">Press <b>ARP</b> and turn <b>KNOB 1</b> to choose what the keys do on this track. Players also play the track's steps, so a step with a chord can be arpeggiated or strummed.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>A player plays your notes for you in a pattern: an <b>arpeggio</b> plays a chord one note at a time, a <b>strum</b> plays it like a guitar, <b>random</b> makes up new notes from the ones you give it. Hold a chord and let it run.</p></div>
   <div class="cards">
     <div class="card"><h3>arp</h3><p><b>Page 1:</b> rate (1/4D to 1/64, with triplets and dotted), pattern (up, down, bounce, bounce+, played, random), range.<br><b>Page 2:</b> gate (1–100 %), style, glide, stereo. <b>Page 3:</b> hold.</p><p>A step's notes are arpeggiated for as long as the step lasts: give it a longer length for more notes.</p></div>
     <div class="card"><h3>strum</h3><p>One key plays a chord built in the conductor's key and scale (C major: C, Dm, Em, F, G, Am, Bdim). Hold up to 8 keys to define your own chord; then one key moves it along the scale (C7 → Dm7 on D, G7 on G). Roll strums it, up to a note per step.</p></div>
@@ -386,6 +490,7 @@
 <section class="chapter" id="conductor" data-title="The conductor">
   <div class="chapter-head"><div class="kicker">Making patterns</div><h1>The conductor</h1>
   <p class="lead">COND is an aux track that holds the song's key, scale and chords. Tracks that follow it move their notes when the chord changes, so you can write one bass line and let the progression carry it.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>The conductor knows the song's key and its chord right now. Tracks that follow it change their notes when the chord changes, so you write one bass line and it fits every chord. New to keys and chords? See <a href="#scales">scales and chords</a>.</p><p><a class="goal-link" href="#coach-sec" data-goal="chords">Make the whole band follow a chord change</a></p></div>
   <h2 id="cond-basics">Using it</h2>
   <ol class="steps">
     <li>Turn <b>ALGORITHM</b> to COND and press <b>EDIT</b>. Knobs: <b>key</b>, <b>scale</b>, <b>keys to</b> (a track that also plays the conductor's keys) and <b>snap</b>.</li>
@@ -416,6 +521,7 @@
 <section class="chapter" id="weave" data-title="Weave">
   <div class="chapter-head"><div class="kicker">Making patterns</div><h1>Weave</h1>
   <p class="lead">A weave crosses what a track plays with another pattern, live, without writing anything. Take the rhythm of a drum part and the notes of a melody, and you have a riff nobody wrote.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>A weave borrows parts of one pattern (its rhythm, its notes, or both) and lays them over another. It is a quick way to make variations without writing them.</p></div>
   <h2 id="weave-setup">Setting one up</h2>
   <ol class="steps">
     <li>Go to the track that should change, press <b>ARP</b> and turn <b>SELECT</b> to the last page, <b>Weave</b>.</li>
@@ -441,6 +547,7 @@
 <section class="chapter" id="engines" data-title="The engines">
   <div class="chapter-head"><div class="kicker">Sound</div><h1>The engines</h1>
   <p class="lead">Each track plays one engine: nine synths, three sample engines, the drum kit and MIDI out (LOOM-8 SD adds <b>multi</b>). Click an engine to see its knobs and what each one does.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>An engine is the kind of sound-maker on a track. Most are synthesizers that build sound from waves; some play recorded samples; one is a drum kit. A preset is a ready-made sound for an engine. New to synths? See <a href="#synth">what a synthesizer does</a>.</p><p><a class="goal-link" href="#coach-sec" data-goal="sound">Hear a sound and pick one I like</a></p></div>
   <div class="filterbar" id="engine-filter" aria-label="Filter engines">
     <button class="chip on" data-fam="all">All</button><button class="chip" data-fam="synth">Synths</button><button class="chip" data-fam="sample">Samples</button><button class="chip" data-fam="drums">Drums</button><button class="chip" data-fam="external">External</button>
   </div>
@@ -495,6 +602,7 @@
 <section class="chapter" id="kit" data-title="The drum kit">
   <div class="chapter-head"><div class="kicker">Sound</div><h1>The drum kit</h1>
   <p class="lead">A kit is eleven drum keys on the black keys. Each key has its own model (kick, snare, 909 hat, FM blip…), envelope, filter and sends. Eleven factory kits share one layout, so a beat plays the same parts on every kit.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>A kit is a drum machine on one track: 11 drum sounds, one per black key. Each sound has its own knobs. See <a href="#rhythm">the drums, by name</a>.</p><p><a class="goal-link" href="#coach-sec" data-goal="beat">Make a drum beat</a></p></div>
   <h2 id="kit-layout">The layout</h2>
   <div class="tablewrap"><table><thead><tr><th>Black key</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr></thead>
   <tbody><tr><td>Sound</td><td>kick</td><td>snare</td><td>closed hat</td><td>open hat</td><td>clap</td><td>low tom</td><td>high tom</td><td>conga</td><td>shaker</td><td>string</td><td>fm blip</td></tr></tbody></table></div>
@@ -529,6 +637,7 @@
 <section class="chapter" id="shaping" data-title="Envelopes, filter, LFO">
   <div class="chapter-head"><div class="kicker">Sound</div><h1>Envelopes, filter and LFO</h1>
   <p class="lead">Every synth track shares the same shaping pages, so once you know them you know all nine synths.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>This chapter is about changing a sound over time: the <b>envelope</b> shapes each note (punchy or soft), the <b>filter</b> makes it brighter or darker, the <b>LFO</b> makes it wobble. Hear all three in the <a href="#filter-basics">basics</a>.</p><p><a class="goal-link" href="#coach-sec" data-goal="brightness">Make a sound brighter or darker</a><a class="goal-link" href="#coach-sec" data-goal="length">Make notes short and punchy, or long and soft</a></p></div>
   <h2 id="env">ENV: the pages</h2>
   <div class="tablewrap"><table><thead><tr><th>Page</th><th>KNOB 1</th><th>KNOB 2</th><th>KNOB 3</th><th>KNOB 4</th></tr></thead><tbody>
     <tr><td>Envelope (amp)</td><td>attack</td><td>decay</td><td>sustain</td><td>release</td></tr>
@@ -575,6 +684,7 @@
 <section class="chapter" id="fx" data-title="Effects">
   <div class="chapter-head"><div class="kicker">Sound</div><h1>Effects</h1>
   <p class="lead">One list of 18 effects, used everywhere: each track's two inserts, the two send effects FX I and FX II, and Master FX. An effect has the same three knobs everywhere; <b>KNOB 4</b> is always the mix (or the return on a send).</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>Effects colour the sound after it is made: reverb adds space, delay adds echoes, drive adds grit. Each track has its own two effects, plus two shared ones it can send to. See <a href="#fx-words">what effects do</a>.</p><p><a class="goal-link" href="#coach-sec" data-goal="space">Add echo or reverb</a><a class="goal-link" href="#coach-sec" data-goal="grit">Add distortion or another effect to one track</a></p></div>
   <div class="filterbar" id="fx-filter" aria-label="Filter effects"><button class="chip on" data-g="all">All</button><button class="chip" data-g="dirt">Dirt</button><button class="chip" data-g="color">Color</button><button class="chip" data-g="movement">Movement</button><button class="chip" data-g="space">Space</button></div>
   <div class="cards" id="fx-cards"></div>
 
@@ -599,6 +709,7 @@
 <section class="chapter" id="arrange" data-title="Scenes & the song">
   <div class="chapter-head"><div class="kicker">Song</div><h1>Scenes, throws and the song</h1>
   <p class="lead">Press <b>HOME</b> for Arrange: one row per track with its pattern and playhead. The white keys are scenes, the black keys mute notes. Turn SELECT for the Song page.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>This is where a loop becomes a song. Scenes are the parts (intro, verse, drop); the song page plays them in order; throws are effects you hold down for a moment while performing.</p><p><a class="goal-link" href="#coach-sec" data-goal="scene">Make a second part and switch between them</a><a class="goal-link" href="#coach-sec" data-goal="song">Chain my parts into a song</a><a class="goal-link" href="#coach-sec" data-goal="mute">Drop tracks out and bring them back while playing</a></p></div>
   <h2 id="scenes">Scenes</h2>
   <div class="cards">
     <div class="card"><h3>New scene</h3><p>Press an empty white key: it becomes a copy of the playing scene. OCT+ shows scenes 17–32.</p></div>
@@ -638,6 +749,7 @@
 <section class="chapter" id="mod" data-title="MOD lanes">
   <div class="chapter-head"><div class="kicker">Song</div><h1>MOD lanes</h1>
   <p class="lead">The MOD track moves knobs while the song plays: open a filter over 32 bars, push a send for one bar, close the drums' master filter before a drop. It has no sound and no notes, only lanes.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>A MOD lane is a line you draw that turns a knob over time, across many bars, so a sound can slowly open up or change over a whole section.</p></div>
   <div class="lab"><div class="lab-head"><h3>Lane shapes</h3><span class="lab-tag">interactive model</span></div><div id="lab-lanes"></div></div>
   <h2 id="mod-how">Open a filter over 32 bars</h2>
   <ol class="steps">
@@ -663,6 +775,7 @@
 <section class="chapter" id="mix" data-title="Mix & master">
   <div class="chapter-head"><div class="kicker">Song</div><h1>Mix and master</h1>
   <p class="lead">Press <b>GLO</b> for the mixer. Turn SELECT for the send effects and the master chain: EQ, Master FX, DJ filters, compressor, pump and limiter.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>The mixer sets how loud each track is and where it sits left to right. After it, the master section polishes the whole mix. See <a href="#mix-words">mixing in one minute</a>.</p><p><a class="goal-link" href="#coach-sec" data-goal="mute">Drop tracks out and bring them back while playing</a></p></div>
   <h2 id="mixer">The mixer</h2>
   <div class="tablewrap"><table><thead><tr><th>On Mix</th><th>Does</th></tr></thead><tbody>
     <tr><td>KNOB 1 / 2</td><td>send to FX I / FX II</td></tr><tr><td>KNOB 3 / 4</td><td>pan / level</td></tr>
@@ -693,6 +806,7 @@
 <section class="chapter" id="midi" data-title="MIDI, Bluetooth, USB">
   <div class="chapter-head"><div class="kicker">Connect</div><h1>MIDI, Bluetooth and USB audio</h1>
   <p class="lead">LOOM-8 speaks MIDI over USB, Bluetooth and the TRS input jack, records into a computer as a 10-channel audio interface, and plays through Bluetooth headphones.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>MIDI is a language for notes and knob moves between music gear. With it the FM-1 can play other synths, be played from a bigger keyboard, or stay in time with other machines. USB audio lets you record LOOM-8 straight into a computer.</p></div>
   <h2 id="channels">Channels</h2>
   <div class="tablewrap"><table><thead><tr><th>Channel</th><th>What listens there</th></tr></thead><tbody>
     <tr><td>1–8</td><td>T1–T8 (change with MIDI CHANNEL on each track's EDIT › SEL list)</td></tr>
@@ -724,6 +838,7 @@
 <section class="chapter" id="files" data-title="Saving, samples, backup">
   <div class="chapter-head"><div class="kicker">Connect</div><h1>Saving, samples and backup</h1>
   <p class="lead">Three project slots, 64 user presets, 8 user kits and a 200 KB sample bank live on the FM-1. The companion web pages move them to and from your computer.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>LOOM-8 saves by itself when you stop. It has three project slots; the companion web pages copy everything to your computer so you can keep more.</p><p><a class="goal-link" href="#coach-sec" data-goal="save">Save my work</a><a class="goal-link" href="#coach-sec" data-goal="new">Start a new project</a></p></div>
   <h2 id="saving">Saving</h2>
   <ul>
     <li>LOOM-8 <b>autosaves</b> three seconds after your last change, but only when stopped and silent (writing flash would cut the sound). Until then the header says "unsaved" and SAVE lights.</li>
@@ -926,6 +1041,8 @@
 <script src="assets/js/guide.js"></script>
 <script src="assets/js/labs.js"></script>
 <script src="assets/js/audio.js"></script>
+<script src="assets/js/basics.js"></script>
+<script src="assets/js/coach.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

@@ -302,3 +302,48 @@ pre { background: #0f0c0a; border: 1px solid var(--line); border-radius: 10px; p
 }
 .flow-node:focus { outline: none; }
 .flow-node:focus rect { stroke: var(--accent); stroke-width: 3; }
+
+/* ---------- "I want to…" coach ---------- */
+.coach-pick input[type=search] { width: 100%; max-width: 520px; background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 12px; font-size: 15px; margin: 4px 0 8px; }
+.coach-pick h4 { margin: 16px 0 8px; color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.coach-goals { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.coach-goal { text-align: left; background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 12px;
+  padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; font: inherit; }
+.coach-goal:hover, .coach-goal:focus-visible { border-color: var(--accent); outline: none; }
+.coach-goal .badge { align-self: flex-start; }
+.coach-goal.done { border-color: #5fae6e66; }
+.coach-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.coach-title { font-weight: 700; font-size: 18px; flex: 1; min-width: 200px; }
+.coach-prog { display: flex; gap: 4px; }
+.coach-prog button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; font: 600 12px var(--mono); }
+.coach-prog button.on { background: var(--accent); color: #15110e; border-color: var(--accent); }
+.coach-prog button.done { color: var(--ok); border-color: #5fae6e88; }
+.coach-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.coach-card > div[class^="coach-"] { margin: 8px 0; padding: 8px 10px; border-radius: 10px; background: #00000022; }
+.coach-card p { margin: 4px 0 0; }
+.coach-lbl { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+.coach-do { border-left: 3px solid var(--accent); }
+.coach-do .coach-lbl { color: var(--accent); }
+.coach-do p { font-size: 16.5px; }
+.coach-see { border-left: 3px solid var(--accent2); }
+.coach-see .coach-lbl { color: var(--accent2); }
+.coach-why { border-left: 3px solid #8a7d6b; }
+.coach-why .coach-lbl { color: var(--muted); }
+
+/* ---------- screen anatomy ---------- */
+svg.anat { width: 100%; height: auto; max-width: 520px; }
+.anat-hit { fill: transparent; stroke: #e6b43255; stroke-width: 1.5; stroke-dasharray: 5 4; cursor: pointer; }
+.anat-hit:hover, .anat-hit:focus { fill: #e6b43214; stroke: var(--accent); outline: none; }
+.anat-hit.on { fill: #e6b43226; stroke: var(--accent); stroke-dasharray: none; stroke-width: 2.5; }
+
+/* ---------- plain-words callouts ---------- */
+.plain { border: 1px solid #46aaa055; background: #46aaa012; border-radius: 12px; padding: 10px 14px; margin: 14px 0; }
+.plain > b:first-child { color: var(--accent2); display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+.plain p { margin: 4px 0; }
+.goal-link { display: inline-block; margin: 6px 8px 0 0; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; font-size: 14px; }
+.goal-link:hover { background: var(--accent); color: #15110e; }
+.basics-flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.basics-flow .bf { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; text-align: center; min-width: 110px; }
+.basics-flow .bf small { display: block; color: var(--muted); }
+.basics-flow .arr { color: var(--muted); font-size: 20px; }

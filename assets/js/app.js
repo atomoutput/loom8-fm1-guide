@@ -83,6 +83,7 @@
   // controls and how-to rows are searchable too
   Object.keys(LOOM.CONTROLS).forEach((k) => { const c = LOOM.CONTROLS[k]; idx.push({ id: "panel", title: c.name + " (control)", sub: "Panel map", text: (c.name + " " + c.what + " " + (c.tips || []).join(" ") + " " + (c.pages || []).join(" ")).toLowerCase(), ctl: k }); });
   LOOM.HOWTO.forEach((h) => idx.push({ id: "reference", title: "How do I " + h[0].replace(/^…\s*/, ""), sub: "Quick reference", text: (h[0] + " " + h[1]).toLowerCase(), anchor: "howto-sec", q: h[0] }));
+  (LOOM.GOALS || []).forEach((g) => idx.push({ id: "coach-sec", title: "I want to: " + g.title.charAt(0).toLowerCase() + g.title.slice(1), sub: "Step by step", text: (g.title + " " + g.steps.map((s) => s.do + " " + s.why).join(" ")).toLowerCase(), goal: g.id }));
   const sIn = $("#search"), sOut = $("#results");
   let sel = -1, found = [];
   function snippet(text, q) {
@@ -98,6 +99,7 @@
       if (!words.every((w) => e.text.includes(w) || e.title.toLowerCase().includes(w))) return null;
       let score = 0; words.forEach((w) => { if (e.title.toLowerCase().includes(w)) score += 10; score += Math.min(5, e.text.split(w).length - 1); });
       if (e.sub) score += 2;
+      if (e.goal) score += 3;
       return { e, score };
     }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 12);
     sel = -1;
@@ -109,6 +111,7 @@
   function pick(i) {
     const f = found[i]; if (!f) return;
     sOut.classList.remove("open");
+    if (f.e.goal && LOOM.openGoal) { LOOM.openGoal(f.e.goal); return; }
     if (f.e.ctl) setTimeout(() => { const p = LOOM._explorerPanel; if (p) p.select(f.e.ctl, true); }, 50);
     if (f.e.q) setTimeout(() => { const inp = $("#howto-filter"); if (inp) { inp.value = f.e.q.replace(/^…\s*/, "").slice(0, 30); inp.dispatchEvent(new Event("input")); } }, 50);
   }
@@ -142,6 +145,8 @@
   LOOM.initGuide();
   LOOM.initLabs();
   LOOM.initAudioLabs();
+  if (LOOM.initBasics) LOOM.initBasics();
+  if (LOOM.initCoach) LOOM.initCoach();
   let d = "core"; try { d = localStorage.getItem("loom8-depth") || "core"; } catch (e) { /* private mode */ }
   setDepth(d);
   route();
