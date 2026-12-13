@@ -273,7 +273,8 @@
       svg.innerHTML = parts.map((p) => `<rect class="hot" tabindex="0" role="button" data-p="${p.id}" x="${p.r[0]}" y="${p.r[1]}" width="${p.r[2]}" height="${p.r[3]}" rx="2"><title>${esc(p.name)}</title></rect>`).join("");
       svg.querySelectorAll(".hot").forEach((r) => {
         const go = () => pick(r.dataset.p);
-        r.addEventListener("mouseenter", go); r.addEventListener("focus", go); r.addEventListener("click", go);
+        r.addEventListener("mouseenter", go); r.addEventListener("focus", go);
+        r.addEventListener("click", () => { go(); narrowShow(info); });
         r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
       });
       pick(null);
@@ -334,7 +335,8 @@
         <div class="combo-what"><b>${esc(c.does)}</b><span class="combo-place">${esc(c.place)}</span><p class="small muted">When: ${esc(c.when)}</p></div></li>`).join("") || `<li class="muted">No combo matches. Try another word.</li>`;
       list.querySelectorAll("li[data-i]").forEach((li) => {
         const go = () => pick(+li.dataset.i, li);
-        li.addEventListener("mouseenter", go); li.addEventListener("focus", go); li.addEventListener("click", go);
+        li.addEventListener("mouseenter", go); li.addEventListener("focus", go);
+        li.addEventListener("click", () => { go(); narrowShow(side.closest(".combo-side") || side); });
       });
     }
     function pick(i, li) {
@@ -355,5 +357,12 @@
 
   LOOM.SCREENS_EX = SCREENS;
   LOOM.COMBOS = COMBOS;
+  /* on a phone the explanation sits below (or above) what was tapped: bring it into view */
+  function narrowShow(el) {
+    if (!el || !window.matchMedia || !window.matchMedia("(max-width: 860px)").matches) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < 60 || r.bottom > window.innerHeight) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
   LOOM.initScreens = function () { initScreens(); initCombos(); };
 })();

@@ -1,5 +1,6 @@
 /* LOOM-8 FM-1 Field Guide — styles. Warm "tape deck" palette, eight track colours. */
 :root {
+  color-scheme: dark;
   --bg: #15110e;
   --bg2: #1d1814;
   --panel: #241e19;
@@ -7,7 +8,7 @@
   --line: #3d342c;
   --ink: #f1e6d2;
   --muted: #b9aa92;
-  --faint: #7d7061;
+  --faint: #958774;
   --accent: #e6b432;
   --accent2: #46aaa0;
   --rec: #e0503c;
@@ -462,3 +463,34 @@ button.term:hover, button.term:focus-visible { color: var(--accent2); outline: n
 .combo-place { display: inline-block; font-size: .72em; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 0 8px; margin-top: 2px; }
 .combo-side { position: sticky; top: 70px; display: grid; gap: 10px; }
 @media (max-width: 860px) { .combo-body { grid-template-columns: 1fr; } .combo-side { position: static; order: -1; } .combo-list li { grid-template-columns: 1fr; } .combo-list { max-height: none; } }
+
+/* ---------- polish: reading comfort, phones and touch ---------- */
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+::selection { background: #e6b43255; color: var(--ink); }
+nav.side { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+nav.side a.on { font-weight: 600; }
+.level-note .btn { margin-left: 6px; }
+.nav-level { display: none; }
+@media (max-width: 980px) {
+  .nav-level { display: flex; margin: 2px 6px 6px; justify-content: space-between; }
+  .nav-level button { flex: 1; }
+  nav.side.open { box-shadow: 0 0 0 100vmax #0009; }
+  nav.side a { padding: 9px 10px; }
+}
+@media (max-width: 600px) {
+  .topbar { gap: 8px; padding: 8px 10px; }
+  .brand > span:not(.logo) { display: none; }
+  .search input { font-size: 16px; } /* 16px keeps phones from zooming in on the box */
+  h2 { font-size: 21px; }
+  .lead { font-size: 17px; }
+  .chapter-nav a { max-width: 49%; font-size: 14px; }
+  .scr-frame { border-width: 5px; }
+}
+@media (pointer: coarse) {
+  .chip, .tabs button, .btn, .level-pick button, .tour-steps button, .coach-prog button { min-height: 40px; }
+  .tour-steps button, .coach-prog button { min-width: 40px; }
+  .chip { padding: 8px 14px; }
+}
+.badge.src { background: transparent; color: var(--accent2); border: 1px solid #46aaa088; font-weight: 600; }

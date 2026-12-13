@@ -30,6 +30,11 @@
 </header>
 <div class="wrap">
 <nav class="side" aria-label="Chapters">
+  <div class="level-pick nav-level" role="group" aria-label="How much detail">
+    <button data-depth="novice" title="Only the essentials">Beginner</button>
+    <button data-depth="core" title="Everything you need to make tracks">Core</button>
+    <button data-depth="advanced" title="Every detail and the internals">Everything</button>
+  </div>
   <h4>Start</h4>
   <a href="#home"><span class="dot" style="background:var(--t1)"></span>Welcome</a>
   <a href="#learn"><span class="dot" style="background:var(--novice)"></span><b>Learn from scratch</b></a>
@@ -456,7 +461,7 @@
     <li>Let go. A lock lasts until the next step that plays <i>without</i> one; that step goes back to the knob's own value.</li>
   </ol>
   <div class="callout tip"><b>Clearing locks</b><p>Hold <b>SEL</b> and turn a knob: it clears that knob's locks on the held steps, or in the whole pattern if no step is held (motion too). CLEAR LOCKS on a step's SEL list clears all of them.</p></div>
-  <p data-level="core"><b>SHAPE</b> on the Feel page turns locks from steps into lines. At 0 each lock jumps; as you turn it up, the value holds for part of the gap and then glides straight to the next lock (at 100 it glides all the way). <span class="badge unverified">from source</span> In the firmware the value stays flat for (100 − shape) % of the gap, then moves in a straight line.</p>
+  <p data-level="core"><b>SHAPE</b> on the Feel page turns locks from steps into lines. At 0 each lock jumps; as you turn it up, the value holds for part of the gap and then glides straight to the next lock (at 100 it glides all the way). <span class="badge src" title="Read from the firmware source code">from source</span> In the firmware the value stays flat for (100 − shape) % of the gap, then moves in a straight line.</p>
 
   <h2 id="groove">Groove</h2>
   <p>The groove <b>type</b> belongs to the project (Arrange, KNOB 2). The <b>amount</b> belongs to each track's pattern (Steps KNOB 4, Feel KNOB 3 or Arrange KNOB 3), from −99 to 99, so the hats can swing while the kick stays straight.</p>
@@ -854,7 +859,7 @@
     <tr><td>1–8</td><td>T1–T8 (change with MIDI CHANNEL on each track's EDIT › SEL list)</td></tr>
     <tr><td>9</td><td>FX I</td></tr><tr><td>10</td><td>FX II</td></tr>
     <tr><td>11</td><td>Master and scenes: Program Change 0–31 or notes 36–67 pick scenes 1–32</td></tr>
-    <tr><td>any</td><td>CC 113–116 turn KNOB 1–4 on the page on screen</td></tr>
+    <tr><td>any</td><td>CC 113–116 turn KNOB 1–4 on the page on screen (only LOOM-8's own channels if OTHER CHANNELS is set to ignore)</td></tr>
   </tbody></table></div>
   <p>Notes on a channel no track uses play the selected track. A sustain pedal (CC 64) holds notes on its channel's tracks. The TRS jack is <b>input only</b>; LOOM-8 sends over USB and Bluetooth.</p>
   <h2 id="clock">Clock</h2>
@@ -953,7 +958,7 @@
     <tr><td>Sample bank</td><td>200 KB, 4-bit ADPCM, 32 user samples</td><td>About 17 s at 22 kHz in total.</td></tr>
     <tr><td>Delay time</td><td>1 second max</td><td>Long note values halve at slow tempos.</td></tr>
     <tr><td>Undo</td><td>1 level</td><td>Covers the last change only.</td></tr>
-    <tr><td>Sequencer resolution</td><td>24 ticks per sixteenth (96 per beat) <span class="badge unverified">from source</span></td><td>Groove offsets, flams and nudges are tick-accurate.</td></tr>
+    <tr><td>Sequencer resolution</td><td>24 ticks per sixteenth (96 per beat) <span class="badge src" title="Read from the firmware source code">from source</span></td><td>Groove offsets, flams and nudges are tick-accurate.</td></tr>
   </tbody></table></div>
   <h2 id="hardware" data-level="core">The hardware</h2>
   <p data-level="core">The M-VAVE FM-1 is a 27-key (F3–G5) mini keyboard with a colour TFT screen, 8 encoders (MASTER, SELECT, PRESETS, ALGORITHM, KNOB 1–4), 14 buttons, USB-C (audio, MIDI, power), Bluetooth (MIDI and audio) and a TRS MIDI input. Its chip is a JieLi part with a pi32v2 CPU core. LOOM-8 replaces the whole stock firmware; the FM-1's own sounds are gone until you put M-VAVE's firmware back.</p>

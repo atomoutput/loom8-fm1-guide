@@ -26,7 +26,7 @@
     if (!nav) { nav = document.createElement("div"); nav.className = "chapter-nav"; ch.appendChild(nav); }
     const t = (k) => { const c = chapters[k]; return esc(c.dataset.title || c.querySelector("h1").textContent); };
     nav.innerHTML = (i > 0 ? `<a href="#${ids[i - 1]}">◀ ${t(i - 1)}</a>` : "<span></span>") + (i < ids.length - 1 ? `<a href="#${ids[i + 1]}">${t(i + 1)} ▶</a>` : "<span></span>");
-    $("nav.side").classList.remove("open");
+    $("nav.side").classList.remove("open"); $(".menu-btn").setAttribute("aria-expanded", "false");
     if (anchor) { const a = document.getElementById(anchor); if (a) { a.scrollIntoView({ block: "start" }); flash(a); return; } }
     window.scrollTo(0, 0);
     const h1 = ch.querySelector("h1"); if (h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
@@ -44,10 +44,15 @@
   window.addEventListener("hashchange", route);
 
   /* ---------- mobile menu ---------- */
-  $(".menu-btn").addEventListener("click", () => {
+  const closeNav = () => { $("nav.side").classList.remove("open"); $(".menu-btn").setAttribute("aria-expanded", "false"); };
+  $(".menu-btn").addEventListener("click", (e) => {
+    e.stopPropagation();
     const n = $("nav.side"); n.classList.toggle("open");
     $(".menu-btn").setAttribute("aria-expanded", n.classList.contains("open"));
   });
+  // on a phone the chapter list floats over the page: a tap outside it or Escape closes it
+  document.addEventListener("click", (e) => { if ($("nav.side").classList.contains("open") && !e.target.closest("nav.side")) closeNav(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeNav(); });
 
   /* ---------- depth (how much detail to show) ---------- */
   const ORDER = { novice: 0, core: 1, advanced: 2 };
@@ -57,7 +62,7 @@
     $$(".only-novice").forEach((el) => el.classList.toggle("off", d !== "novice"));
     $$(".level-pick button").forEach((b) => { b.setAttribute("aria-pressed", b.dataset.depth === d); b.classList.toggle("on", b.dataset.depth === d); });
     try { localStorage.setItem("loom8-depth", d); } catch (e) { /* private mode */ }
-    $$(".level-note").forEach((n) => { const hidden = n.closest("section").querySelectorAll(".hide-level").length; n.classList.toggle("show", hidden > 0); n.querySelector("b").textContent = hidden; });
+    $$(".level-note").forEach((n) => { const hidden = n.closest("section").querySelectorAll(".hide-level").length; n.classList.toggle("show", hidden > 0); n.querySelector("b").textContent = hidden; n.querySelector("span").textContent = hidden === 1 ? "deeper part is" : "deeper parts are"; });
   }
   $$(".level-pick button").forEach((b) => b.addEventListener("click", () => setDepth(b.dataset.depth)));
   // a note on each chapter that hides something
@@ -65,7 +70,7 @@
     if (!c.querySelector("[data-level]")) return;
     const n = document.createElement("p");
     n.className = "level-note";
-    n.innerHTML = `<b>0</b> deeper part(s) hidden at this depth. <button class="btn" type="button">Show everything</button>`;
+    n.innerHTML = `<b>0</b> <span>deeper parts are</span> hidden at this level of detail. <button class="btn small-btn" type="button">Show everything</button>`;
     n.querySelector("button").addEventListener("click", () => setDepth("advanced"));
     c.querySelector("h1").after(n);
   });

@@ -368,7 +368,7 @@ LOOM.CC_SYNTH = [
   ["73", "attack", "kit attack"], ["72", "release", "kit length"], ["75", "decay", "–"], ["5", "glide", "–"],
   ["1", "LFO amount", "–"], ["76", "LFO rate (pump: its source)", "–"], ["94 / 95", "Insert 1 / Insert 2 mix", "Insert 1 / Insert 2 mix"],
   ["16–26", "–", "mute sound 1–11"], ["80–90", "–", "pan of sound 1–11"], ["102–112", "–", "level of sound 1–11"],
-  ["113–116", "KNOB 1–4 on the page on screen (any channel)", "same"]
+  ["113–116", "KNOB 1–4 on the page on screen (any channel, unless OTHER CHANNELS is set to ignore)", "same"]
 ];
 LOOM.CC_MASTER = [
   ["7", "return level", "master level"], ["16–18 / 19", "effect knobs 1–3 / return", "EQ low / mid / high / drive"],
@@ -422,7 +422,7 @@ LOOM.HOWTO = [
   ["make a variation", "SEL on Steps → COPY TO EMPTY; or HOME → tap an empty scene key to copy the scene."],
   ["double a pattern's length", "SEL on Steps → DOUBLE PATTERN."],
   ["transpose or rotate a pattern", "SEL on Steps → SHIFT NOTES or ROTATE; turn ALGORITHM for the amount."],
-  ["change how long a step is", "On Steps turn KNOB 3 (track scale): ½, 1, 2, 3, 4, 5, 6, 8 or 16 sixteenths."],
+  ["change how long a step is", "On Steps turn KNOB 3 (track scale): 1, 2, 3, 4, 5, 6, 8 or 16 sixteenths; black key 9 makes it half a sixteenth."],
   ["switch pattern", "On Steps turn KNOB 1; while playing it waits for the bar line."],
   ["record live", "Hold REC and press PLAY (or tap REC while playing)."],
   ["record step by step", "While stopped, tap REC on Steps; play notes; OCT+ skips, OCT− goes back."],

@@ -28,7 +28,7 @@ Written for LOOM-8 **v0.34** (12 December 2026).
 - **Combo finder**: 58 key combos from the firmware's own help, searchable and filtered by page, each with when to use it
   and the keys lit on the Live FM-1.
 - **30 chapters**: learn-from-scratch course, basics, goal coach, install, panel, screen explainer, key combos, quick start, core concepts, steps and tricks, recording, players, conductor, weave,
-  all 14 engines, drum kits, envelopes/filters/LFOs, effects, arrange and song, throws, MOD lanes, mixing and the master
+  all 14 engines (plus multi on LOOM-8 SD), drum kits, envelopes/filters/LFOs, effects, arrange and song, throws, MOD lanes, mixing and the master
   chain, MIDI/Bluetooth/USB audio, saving and files, recipes, internals, version history, troubleshooting, reference.
 - **Interactive labs**: trick simulator, groove and swing player, conductor (follow modes), weave, MOD lane drawer,
   master DJ filter, sample-bank budget, clickable signal flow, project hierarchy, throw map.
