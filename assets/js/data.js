@@ -216,7 +216,7 @@ LOOM.ENGINES = [
       ["width", "Spreads the unison voices across the stereo field."]],
     pages: ["Engine", "Osc 2 (interval, fine, wave, shape)", "Mod (sync, sweep, cross, sub)", "Levels (osc 2, sub, noise, analog)", "Notes", "Output"],
     notes: ["Hard sync + a filter-envelope sweep on osc 2 = the classic sync lead.", "'analog' adds per-oscillator drift, per-note variation and soft saturation.",
-      "SWEEP TO (in SEL) can aim the filter envelope at osc 1's pulse width, Prophet-5 Poly-Mod style.", "At most 6 voices (5 with 7-voice unison)."] },
+      "SWEEP TO (in SEL) can aim the filter envelope at osc 1's pulse width, Prophet-5 Poly-Mod style.", "OSC 1 LEVEL (in SEL, under the Mod page) turns osc 1 down to 0, so a synced patch plays osc 2 alone.", "The Mod page's sub chooses the sub's wave: sine or square an octave down, or low square or low pulse (narrow) two octaves down, as on the SH-101.", "At most 6 voices (5 with 7-voice unison)."] },
   { id: "rayon", family: "synth", presets: 20, color: "--t2", tag: "FM, 2 or 4 operators",
     good: "e-pianos, bells, mallets, clavs, FM basses and growls",
     knobs: [["bright", "How hard the modulator drives the carrier (the FM index). Softer notes get less."],
@@ -343,7 +343,7 @@ LOOM.EFFECTS = [
   { name: "autowah", group: "movement", knobs: ["sense", "reso", "decay"], mem: false, what: "Envelope-following filter." },
   { name: "delay", group: "space", knobs: ["time 1/32–1/4D", "repeats", "tone"], mem: "a lot", what: "Tempo-synced delay; SEL adds fine, width, wobble, smear. Holds at most 1 s." },
   { name: "rumble", group: "space", knobs: ["decay (≈1.8 s start, up to 8 s)", "tone LP 80–320 Hz"], mem: true, what: "Techno rumble: the kick's tail as a ducking, filtered bass." },
-  { name: "reverb", group: "space", knobs: ["size", "decay (plate: motion)", "tone"], mem: "by type", what: "13 types: lush S, 9 PSX types, lush, shimmer, plate." }
+  { name: "reverb", group: "space", knobs: ["size", "decay (plate: motion)", "tone", "(+ type, damp)"], mem: "by type", what: "13 types: lush S, 9 PSX types, lush, shimmer, plate." }
 ];
 LOOM.REVERBS = ["lush S", "PSX room", "PSX studio S", "PSX studio M", "PSX studio L", "PSX hall", "PSX half echo", "PSX space echo", "PSX chaos echo", "PSX one echo", "lush", "shimmer", "plate"];
 

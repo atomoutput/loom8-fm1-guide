@@ -233,8 +233,10 @@
     C("Throws (FX, last page)", [["hold", "white 1–7"]], "Throw an effect on the drums", "Stutter, repeat, build or jumble a fill live.", ["w1", "w2", "w7"]),
     C("Throws (FX, last page)", [["hold", "white 8–14"]], "Throw an effect on the melodic tracks", "Echo a phrase, mute the synths for a drop.", ["w8", "w11"]),
     C("Slices (slice engine)", [["hold", "a slice's key"], ["press", "OCT+ / OCT−"]], "Split a slice / merge it back", "Chop a break exactly where you want.", ["w1", "octup", "octdown"]),
+    C("Slices (slice engine)", [["hold", "HOME"], ["turn", "KNOB 2 or 3"]], "Put a slice's start back where the sample has it", "You moved a start and want the original back (same number of slices only).", ["home", "k2", "k3"]),
     C("A SEL list", [["turn", "SELECT"], ["press", "SEL"]], "Choose a row and run it", "Copy, paste, clear, double a pattern…", ["select", "sel"]),
     C("A SEL list", [["turn", "ALGORITHM"]], "Change the row's value", "Pick where a paste goes, or set a setting.", ["algorithm"]),
+    C("A SEL list", [["press", "HOME"]], "Back one level", "You opened a submenu such as SETTINGS › MIDI and want the list above it.", ["home"]),
     C("A question", [["press", "SEL"], ["or", "HOME"]], "Yes / no", "LOOM-8 asks before it does something you can't easily undo.", ["sel", "home"]),
   ];
 
