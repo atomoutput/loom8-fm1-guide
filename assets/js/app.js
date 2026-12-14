@@ -145,7 +145,7 @@
   // style button names (SEL, GLO, KNOB 2 …) in the chapter text
   const RX = /\b(SEQ|EDIT|ENV|FX|LFO|ARP|GLO|HOME|SAVE|SEL|REC|PLAY|OCT−|OCT\+|SELECT|ALGORITHM|PRESETS|KNOB [1-4]|MASTER)(?![A-Za-z0-9])/;
   chapters.forEach((c) => {
-    const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement.closest("pre,code,script,svg,button,select,option,textarea,.btn-name,.lab,th,h1,a.nobtn") ? NodeFilter.FILTER_REJECT : (RX.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) });
+    const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement.closest("pre,code,script,svg,button,select,option,textarea,.btn-name,.lab,th,h1,a.nobtn,.selrows td + td") ? NodeFilter.FILTER_REJECT : (RX.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) });
     const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
     nodes.forEach((n) => { const span = document.createElement("span"); span.innerHTML = LOOM.fmtButtons(esc(n.nodeValue)); n.replaceWith(...span.childNodes); });
   });

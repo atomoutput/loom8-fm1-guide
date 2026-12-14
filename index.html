@@ -7,7 +7,7 @@
 <meta name="description" content="An interactive, visual guide to LOOM-8, Charles Vestal's groovebox firmware for the M-VAVE FM-1: from first beat to DSP internals.">
 <meta name="theme-color" content="#15110e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2315110e'/%3E%3Crect x='2' y='2' width='5' height='5' rx='1' fill='%23e8b84a'/%3E%3Crect x='9' y='2' width='5' height='5' rx='1' fill='%23c8643c'/%3E%3Crect x='2' y='9' width='5' height='5' rx='1' fill='%233fa59a'/%3E%3Crect x='9' y='9' width='5' height='5' rx='1' fill='%235b8fd6'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css?v=20261214a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261214b">
 </head>
 <body data-depth="novice">
 <header class="topbar">
@@ -1066,7 +1066,7 @@
   </tbody></table></div>
   <h2 id="sel-lists" data-level="advanced">Every SEL list, row by row</h2>
   <p data-level="advanced">Read from LOOM-8's source (<code>app/pages.c</code>, <code>list_build</code>). A row with ↵ is an action: turn <b>ALGORITHM</b> to choose its value first if it shows one, then press <b>SEL</b>. A row with ▸ is a setting that <b>ALGORITHM</b> changes at once. A row with › opens a shorter list, and <b>HOME</b> goes back one level. A dimmed row keeps its place and says why ("nothing copied"). Lists with actions put each page's knobs one level down.</p>
-  <div class="tablewrap" data-level="advanced"><table><thead><tr><th>Where you press SEL</th><th>Rows, by section</th></tr></thead><tbody>
+  <div class="tablewrap" data-level="advanced"><table class="selrows"><thead><tr><th>Where you press SEL</th><th>Rows, by section</th></tr></thead><tbody>
     <tr><td>HOME › Arrange</td><td><b>scenes:</b> SWITCH SCENES AT (next bar or T1 end), COPY SCENE, PASTE SCENE (shows which scene it copies from), CLEAR SCENE. <b>other:</b> RANDOMIZE T2 TO T8, ALL NOTES OFF.</td></tr>
     <tr><td>HOME › Song</td><td><b>song:</b> PLAY SONG (from the top), LOOP LEAD-IN (2, 4 or 8 bars before the looped change), RISER (off, 1, 2 or 4 bars) and RISER TAIL (cut, 1 beat, 1 bar, 2 bars) for the chosen slot, INSERT SLOT (the scene playing), DUPLICATE SLOT, DELETE SLOT, CLEAR SONG. <b>other:</b> RANDOMIZE T2 TO T8, ALL NOTES OFF.</td></tr>
     <tr><td>SEQ › Steps or Bar</td><td><b>pattern:</b> COPY TO EMPTY (shows the first empty pattern, or "all full"), COPY PATTERN, PASTE (the pattern, or turn ALGORITHM to "locks only"), CLEAR (notes, locks, or notes and locks), ROTATE (L16 to R16), SHIFT NOTES (−24 to +24 semitones; not on a kit or THROW), DOUBLE PATTERN. <b>bar n:</b> COPY BAR, PASTE (the bar or locks only), CLEAR BAR, DUPLICATE BAR (into the next bar), DELETE BAR.</td></tr>
@@ -1134,18 +1134,18 @@
 <footer class="footer"><p>An unofficial guide to <a href="https://github.com/charlesvestal/fm1-loom">LOOM-8</a> by Charles Vestal, for the M-VAVE FM-1. Not affiliated with M-VAVE, teenage engineering or the LOOM-8 author. Written for LOOM-8 v0.34.</p></footer>
 </main>
 </div>
-<script src="assets/js/data.js?v=20261214a"></script>
-<script src="assets/js/panel.js?v=20261214a"></script>
-<script src="assets/js/guide.js?v=20261214a"></script>
-<script src="assets/js/labs.js?v=20261214a"></script>
-<script src="assets/js/audio.js?v=20261214a"></script>
-<script src="assets/js/basics.js?v=20261214a"></script>
-<script src="assets/js/coach.js?v=20261214a"></script>
-<script src="assets/js/learn.js?v=20261214a"></script>
-<script src="assets/js/explain.js?v=20261214a"></script>
-<script src="assets/js/idm.js?v=20261214a"></script>
-<script src="assets/js/emu.js?v=20261214a"></script>
-<script src="assets/js/screens.js?v=20261214a"></script>
-<script src="assets/js/app.js?v=20261214a"></script>
+<script src="assets/js/data.js?v=20261214b"></script>
+<script src="assets/js/panel.js?v=20261214b"></script>
+<script src="assets/js/guide.js?v=20261214b"></script>
+<script src="assets/js/labs.js?v=20261214b"></script>
+<script src="assets/js/audio.js?v=20261214b"></script>
+<script src="assets/js/basics.js?v=20261214b"></script>
+<script src="assets/js/coach.js?v=20261214b"></script>
+<script src="assets/js/learn.js?v=20261214b"></script>
+<script src="assets/js/explain.js?v=20261214b"></script>
+<script src="assets/js/idm.js?v=20261214b"></script>
+<script src="assets/js/emu.js?v=20261214b"></script>
+<script src="assets/js/screens.js?v=20261214b"></script>
+<script src="assets/js/app.js?v=20261214b"></script>
 </body>
 </html>
